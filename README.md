@@ -11,7 +11,7 @@ Instead of the stock 20+ wire umbilical and MCU-less pass-through board, this PC
 Work in progress.
 
 - Schematic (`hardware/v1`): drafted in KiCad 10.0.8, passes ERC with 0 errors/warnings.
-- PCB layout (`hardware/v1`): single-sided `F.Cu` placement of all 172 footprints complete (0 courtyard/edge/parity DRC errors); 4-layer routing in progress.
+- PCB layout (`hardware/v1`): single-sided `F.Cu` placement of all 172 footprints and full 4-layer routing complete (`In1.Cu` solid unbroken `GND` plane, `In2.Cu` `+24V` power core + quiet `GNDA` analog island, `F.Cu`/`B.Cu` signals) — passes KiCad 10 DRC with **0 errors**, **0 unconnected items**, and **0 schematic parity errors**.
 - Firmware / Kalico config (`config/`): not added yet.
 - Mechanical mounts (Sovol Zero X-carriage / cover): not added yet.
 
