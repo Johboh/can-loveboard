@@ -1060,7 +1060,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C19334"
+		(property "LCSC" "C19077446"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1084,7 +1084,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Extended"
+		(property "JLCPCB_Type" "Preferred"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3329,7 +3329,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5204734"
+		(property "LCSC" "C22466373"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3353,7 +3353,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Extended"
+		(property "JLCPCB_Type" "Preferred"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5118,7 +5118,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C139797"
+		(property "LCSC" "C720477"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5130,7 +5130,7 @@
 				)
 			)
 		)
-		(property "MPN" "SKRPACE010"
+		(property "MPN" "TS-1088-AR02016"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5142,7 +5142,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Extended"
+		(property "JLCPCB_Type" "Basic"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5839,7 +5839,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C89632"
+		(property "LCSC" "C13585"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5851,7 +5851,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL31B106KBHNNNE"
+		(property "MPN" "CL31A106KBHNNNE"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5863,7 +5863,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Extended"
+		(property "JLCPCB_Type" "Basic"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6620,7 +6620,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C89632"
+		(property "LCSC" "C13585"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6632,7 +6632,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL31B106KBHNNNE"
+		(property "MPN" "CL31A106KBHNNNE"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6644,7 +6644,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Extended"
+		(property "JLCPCB_Type" "Basic"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7090,7 +7090,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C89632"
+		(property "LCSC" "C13585"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7102,7 +7102,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL31B106KBHNNNE"
+		(property "MPN" "CL31A106KBHNNNE"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7114,7 +7114,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Extended"
+		(property "JLCPCB_Type" "Basic"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -10771,7 +10771,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Basic"
+		(property "JLCPCB_Type" "Extended"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12545,7 +12545,7 @@
 				)
 			)
 		)
-		(property "Value" "4.7k 0.1%"
+		(property "Value" "4.7k"
 			(at 0 1.17 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12579,7 +12579,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C281778"
+		(property "LCSC" "C25900"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12591,7 +12591,7 @@
 				)
 			)
 		)
-		(property "MPN" "RT0402BRD074K7L"
+		(property "MPN" "0402WGF4701TCE"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12603,7 +12603,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Extended"
+		(property "JLCPCB_Type" "Basic"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14156,7 +14156,7 @@
 				)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "2k"
 			(at 0 1.17 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14190,7 +14190,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25744"
+		(property "LCSC" "C4109"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14202,7 +14202,7 @@
 				)
 			)
 		)
-		(property "MPN" "0402WGF1002TCE"
+		(property "MPN" "0402WGF2001TCE"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14343,7 +14343,7 @@
 				)
 			)
 		)
-		(property "Value" "1nF C0G"
+		(property "Value" "1nF"
 			(at 0 1.16 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14377,7 +14377,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C53547"
+		(property "LCSC" "C1523"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14389,7 +14389,7 @@
 				)
 			)
 		)
-		(property "MPN" "0402CG102J500NT"
+		(property "MPN" "0402B102K500NT"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14717,7 +14717,7 @@
 				)
 			)
 		)
-		(property "Value" "1nF C0G"
+		(property "Value" "1nF"
 			(at 0 1.16 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14751,7 +14751,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C53547"
+		(property "LCSC" "C1523"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14763,7 +14763,7 @@
 				)
 			)
 		)
-		(property "MPN" "0402CG102J500NT"
+		(property "MPN" "0402B102K500NT"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15312,7 +15312,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Extended"
+		(property "JLCPCB_Type" "Preferred"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16209,7 +16209,7 @@
 				)
 			)
 		)
-		(property "Value" "4.7k 0.1%"
+		(property "Value" "4.7k"
 			(at 0 1.17 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16243,7 +16243,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C281778"
+		(property "LCSC" "C25900"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16255,7 +16255,7 @@
 				)
 			)
 		)
-		(property "MPN" "RT0402BRD074K7L"
+		(property "MPN" "0402WGF4701TCE"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16267,7 +16267,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Extended"
+		(property "JLCPCB_Type" "Basic"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -19237,7 +19237,7 @@
 				)
 			)
 		)
-		(property "Value" "60.4R"
+		(property "Value" "49.9R"
 			(at 0 1.17 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -19271,7 +19271,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C137954"
+		(property "LCSC" "C25120"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -19283,7 +19283,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0760R4L"
+		(property "MPN" "0402WGF499JTCE"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -19295,7 +19295,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Extended"
+		(property "JLCPCB_Type" "Basic"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -21617,7 +21617,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C89632"
+		(property "LCSC" "C13585"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -21629,7 +21629,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL31B106KBHNNNE"
+		(property "MPN" "CL31A106KBHNNNE"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -21641,7 +21641,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Extended"
+		(property "JLCPCB_Type" "Basic"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -23113,7 +23113,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5204734"
+		(property "LCSC" "C22466373"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -23137,7 +23137,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Extended"
+		(property "JLCPCB_Type" "Preferred"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -24147,7 +24147,7 @@
 				)
 			)
 		)
-		(property "Value" "4.7k 0.1%"
+		(property "Value" "4.7k"
 			(at 0 1.17 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -24181,7 +24181,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C281778"
+		(property "LCSC" "C25900"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -24193,7 +24193,7 @@
 				)
 			)
 		)
-		(property "MPN" "RT0402BRD074K7L"
+		(property "MPN" "0402WGF4701TCE"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -24205,7 +24205,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Extended"
+		(property "JLCPCB_Type" "Basic"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -24392,7 +24392,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Extended"
+		(property "JLCPCB_Type" "Preferred"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -24779,7 +24779,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Extended"
+		(property "JLCPCB_Type" "Preferred"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -28449,7 +28449,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5204734"
+		(property "LCSC" "C22466373"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -28473,7 +28473,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Extended"
+		(property "JLCPCB_Type" "Preferred"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -30278,7 +30278,7 @@
 				)
 			)
 		)
-		(property "Value" "USBLC6-2SC6"
+		(property "Value" "SRV05-4"
 			(at 0 2.4 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -30312,7 +30312,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C7519"
+		(property "LCSC" "C7420376"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -30324,7 +30324,7 @@
 				)
 			)
 		)
-		(property "MPN" "USBLC6-2SC6"
+		(property "MPN" "SRV05-4"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -30336,7 +30336,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Basic"
+		(property "JLCPCB_Type" "Preferred"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -32653,7 +32653,7 @@
 				)
 			)
 		)
-		(property "Value" "DSS34"
+		(property "Value" "B5819W"
 			(at 0 2.1 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -32691,7 +32691,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5380710"
+		(property "LCSC" "C8598"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -32703,7 +32703,7 @@
 				)
 			)
 		)
-		(property "MPN" "DSS34"
+		(property "MPN" "B5819W SL"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -32715,7 +32715,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Extended"
+		(property "JLCPCB_Type" "Basic"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -33008,7 +33008,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C123813"
+		(property "LCSC" "C41376091"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -33032,7 +33032,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Extended"
+		(property "JLCPCB_Type" "Preferred"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -33325,7 +33325,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C19334"
+		(property "LCSC" "C19077446"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -33349,7 +33349,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Extended"
+		(property "JLCPCB_Type" "Preferred"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -33628,7 +33628,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C89632"
+		(property "LCSC" "C13585"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -33640,7 +33640,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL31B106KBHNNNE"
+		(property "MPN" "CL31A106KBHNNNE"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -33652,7 +33652,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Extended"
+		(property "JLCPCB_Type" "Basic"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -34017,7 +34017,7 @@
 				)
 			)
 		)
-		(property "Value" "10nF NP0"
+		(property "Value" "10nF"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -34051,7 +34051,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C43106138"
+		(property "LCSC" "C57112"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -34063,7 +34063,7 @@
 				)
 			)
 		)
-		(property "MPN" "CGA3E2NP02A103J080AA"
+		(property "MPN" "0603B103K500NT"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -34075,7 +34075,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Extended"
+		(property "JLCPCB_Type" "Basic"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -34204,7 +34204,7 @@
 				)
 			)
 		)
-		(property "Value" "PESD1CAN"
+		(property "Value" "H24VNT2B"
 			(at 0 2.4 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -34238,7 +34238,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C15771"
+		(property "LCSC" "C20615827"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -34250,7 +34250,7 @@
 				)
 			)
 		)
-		(property "MPN" "PESD1CAN,215"
+		(property "MPN" "H24VNT2B"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -34262,7 +34262,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Extended"
+		(property "JLCPCB_Type" "Preferred"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -35942,7 +35942,7 @@
 				)
 			)
 		)
-		(property "Value" "LMV331IDBVR"
+		(property "Value" "LMV321IDBVR"
 			(at 0 2.4 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -35976,7 +35976,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C34731"
+		(property "LCSC" "C7972"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -35988,7 +35988,7 @@
 				)
 			)
 		)
-		(property "MPN" "LMV331IDBVR"
+		(property "MPN" "LMV321IDBVR"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -36000,7 +36000,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Extended"
+		(property "JLCPCB_Type" "Preferred"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -37520,7 +37520,7 @@
 				)
 			)
 		)
-		(property "Value" "75k"
+		(property "Value" "15k"
 			(at 0 1.17 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -37554,7 +37554,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25798"
+		(property "LCSC" "C25756"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -37566,7 +37566,7 @@
 				)
 			)
 		)
-		(property "MPN" "0402WGF7502TCE"
+		(property "MPN" "0402WGF1502TCE"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -38114,7 +38114,7 @@
 				)
 			)
 		)
-		(property "Value" "60.4R"
+		(property "Value" "49.9R"
 			(at 0 1.17 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -38148,7 +38148,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C137954"
+		(property "LCSC" "C25120"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -38160,7 +38160,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0760R4L"
+		(property "MPN" "0402WGF499JTCE"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -38172,7 +38172,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Extended"
+		(property "JLCPCB_Type" "Basic"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -39028,7 +39028,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C139797"
+		(property "LCSC" "C720477"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -39040,7 +39040,7 @@
 				)
 			)
 		)
-		(property "MPN" "SKRPACE010"
+		(property "MPN" "TS-1088-AR02016"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -39052,7 +39052,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Extended"
+		(property "JLCPCB_Type" "Basic"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -39994,7 +39994,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5204734"
+		(property "LCSC" "C22466373"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -40018,7 +40018,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Extended"
+		(property "JLCPCB_Type" "Preferred"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)

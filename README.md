@@ -28,11 +28,11 @@ Not yet fabricated or tested on a printer.
 - **Extruder driver:** `TMC2209-LA-T` (single-wire UART, `0.10 Ω` 1% `1206` Basic sense resistors)
 - **Load cell ADC:** `CS1237` (`SOIC-8`, 24-bit sigma-delta ADC on dedicated `PB6`/`PB7` 2-wire interface, ratiometric on `3.3V` analog rail, `10 nF`/`1 nF` `NP0/C0G` anti-aliasing filter)
 - **Accelerometer:** `LIS2DW12TR-MS` (dedicated local `SPI1` on `PA4–PA7`)
-- **CAN transceiver:** `TJA1051TK/3/1J` (`HVSON-8`) + `PESD1CAN` + split `120.8 Ω` (`2× 60.4 Ω`) termination (`JP1`)
+- **CAN transceiver:** `TJA1051TK/3/1J` (`HVSON-8`) + `H24VNT2B` + split `100 Ω` (`2× 49.9 Ω` Basic) termination (`JP1`)
 - **Power:** `ZD015PG-C` (`-40 V` reverse-polarity P-FET) + `LMR51430XFDDCR` (24V -> 5.1V 3A, 500 kHz FPWM) + `AP2112K-3.3` with USB/5V Schottky diode-OR
-- **Stock Nextruder headers (all 8 Molex SMT populated by JLCPCB):** Micro-Fit heater (`P1`, `SN74AHCT1G125DCKR` 5V gate driver + `WSD4070DN33` + `DSS34` flyback), hotend/heatbreak NTCs (`J1`, `J12`), Hall filament sensor (`J2`, ADC + `LMV331` comparator), load cell (`J14`), extruder motor (`J4`), and 5V 3-pin vertical high-side print/heatsink fans (`J5`, `J6`)
+- **Stock Nextruder headers (all 8 Molex SMT populated by JLCPCB):** Micro-Fit heater (`P1`, `SN74AHCT1G125DCKR` 5V gate driver + `WSD4070DN33` + `B5819W` flyback), hotend/heatbreak NTCs (`J1`, `J12`), Hall filament sensor (`J2`, ADC + `LMV321` comparator), load cell (`J14`), extruder motor (`J4`), and 5V 3-pin vertical high-side print/heatsink fans (`J5`, `J6`)
 - **Extra optional THT headers (DNP):** vertical `XT30(2+2)` (`J7`), 3-pin `2.54 mm` JST-XH X-endstop (`J10`, `PB2`), 3-pin `2.54 mm` JST-XH 24V high-side aux fan + tach (`J11`, `PB14`/`PB3`), `1.27 mm` SWD (`J9`), CAN termination jumper (`JP1`)
-- **Target assembly:** 100% JLCPCB Economic single-sided SMT (`58` unique lines: `27` Basic + `31` Extended, `165` parts including all 8 stock Molex SMT connectors; 4-layer, `1.6 mm`, `1 oz` outer / `0.5 oz` inner, Lead-Free HASL); only the 5 through-hole headers (`J7`, `J9`, `J10`, `J11`, `JP1`) are hand-soldered
+- **Target assembly:** 100% JLCPCB Economic single-sided SMT (`59` unique lines: `32` Basic + `7` Preferred + `20` Extended, `165` parts including all 8 stock Molex SMT connectors; 4-layer, `1.6 mm`, `1 oz` outer / `0.5 oz` inner, Lead-Free HASL); only the 5 through-hole headers (`J7`, `J9`, `J10`, `J11`, `JP1`) are hand-soldered
 
 ## Repository Layout
 

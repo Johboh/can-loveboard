@@ -11,7 +11,7 @@
 		(company "CORE One Nextruder -> Sovol Zero (Kalico)")
 		(comment 1 "JLCPCB Economic Single-Sided SMT | 4L 1.6mm 1oz/0.5oz LF-HASL | All Stock Molex SMT Populated")
 		(comment 2 "5V 3-Pin High-Side Nextruder Fans (J5/J6) + 24V 3-Pin High-Side Aux Fan (J11)")
-		(comment 3 "STM32G0B1CCU7 (105C) + CS1237 + TMC2209 + TJA1051TK/3 + LMR51430 + LIS2DW12TR-MS + LMV331")
+		(comment 3 "STM32G0B1CCU7 (105C) + CS1237 + TMC2209 + TJA1051TK/3 + LMR51430 + LIS2DW12TR-MS + LMV321")
 	)
 	(lib_symbols
 		(symbol "MCU_ST_STM32G0:STM32G0B1CBUx"
@@ -4608,9 +4608,9 @@
 		(property "Value" "NRST" (at 45.7200 194.6200 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "Button_Switch_SMD:SW_SPST_PTS810" (at 45.7200 198.1200 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 45.7200 198.1200 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "LCSC" "C139797" (at 45.7200 198.1200 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "MPN" "SKRPACE010" (at 45.7200 198.1200 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "JLCPCB_Type" "Extended" (at 45.7200 198.1200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C720477" (at 45.7200 198.1200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "TS-1088-AR02016" (at 45.7200 198.1200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "JLCPCB_Type" "Basic" (at 45.7200 198.1200 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "9b6a18d5-ae1f-5c3b-b5f7-dbb251c4b057"))
 		(pin "2" (uuid "6037708f-0464-537e-b31d-d5a4861cafdf"))
 		(instances
@@ -4706,9 +4706,9 @@
 		(property "Value" "BOOT0" (at 45.7200 232.4000 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "Button_Switch_SMD:SW_SPST_PTS810" (at 45.7200 228.6000 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 45.7200 228.6000 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "LCSC" "C139797" (at 45.7200 228.6000 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "MPN" "SKRPACE010" (at 45.7200 228.6000 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "JLCPCB_Type" "Extended" (at 45.7200 228.6000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C720477" (at 45.7200 228.6000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "TS-1088-AR02016" (at 45.7200 228.6000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "JLCPCB_Type" "Basic" (at 45.7200 228.6000 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "ba9a1d79-3b95-53eb-a8a8-1f1a9544786d"))
 		(pin "2" (uuid "8d2c8ed3-89b5-59e3-a42a-1cad926b71cc"))
 		(instances

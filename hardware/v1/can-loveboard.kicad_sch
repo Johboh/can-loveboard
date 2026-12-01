@@ -47,7 +47,7 @@
 			)
 		)
 	)
-	(text "XT30(2+2) | 5A 0603 Fuse + SMF28A + ZD015PG-C (-40V)\nLMR51430XFDDCR (24V->5.1V 3A) | AP2112K-3.3\nTJA1051TK/3/1J (HVSON-8) + PESD1CAN + Split 120.8R\nVertical USB-C (GT-USB-7051A) + FB1/FB2/NT1"
+	(text "XT30(2+2) | 5A 0603 Fuse + SMF28A + ZD015PG-C (-40V)\nLMR51430XFDDCR (24V->5.1V 3A) | AP2112K-3.3\nTJA1051TK/3/1J (HVSON-8) + H24VNT2B + Split ~100R\nVertical USB-C (GT-USB-7051A, SRV05-4) + FB1/FB2/NT1"
 		(exclude_from_sim no)
 		(at 40.00 55.00 0)
 		(effects (font (size 1.6 1.6)) (justify left top))
@@ -113,7 +113,7 @@
 			)
 		)
 	)
-	(text "CS1237 (SOIC-8, 24-bit 1280SPS) Load Cell (J14)\nHotend (J1), Heatbreak (J12) & PCB NTCs\nHall Filament Sensor (J2, A1304ELHLX-T)\nPA3 ADC Tap + LMV331 -> PB12 (FIL_TRIG)"
+	(text "CS1237 (SOIC-8, 24-bit 1280SPS) Load Cell (J14)\nHotend (J1), Heatbreak (J12) & PCB NTCs\nHall Filament Sensor (J2, A1304ELHLX-T)\nPA3 ADC Tap + LMV321 -> PB12 (FIL_TRIG)"
 		(exclude_from_sim no)
 		(at 40.00 140.00 0)
 		(effects (font (size 1.6 1.6)) (justify left top))
@@ -179,7 +179,7 @@
 			)
 		)
 	)
-	(text "24V Heater (P1 43650-0212 + SN74AHCT1G125 + WSD4070DN33 + DSS34)\nStock 5V High-Side Print Fan (J5 502584-0360)\nStock 5V High-Side Heatsink Fan (J6 502584-0360)\nExtra 24V 3-Pin High-Side Aux Fan (J11, PB14/PB3)"
+	(text "24V Heater (P1 43650-0212 + SN74AHCT1G125 + WSD4070DN33 + B5819W)\nStock 5V High-Side Print Fan (J5 502584-0360)\nStock 5V High-Side Heatsink Fan (J6 502584-0360)\nExtra 24V 3-Pin High-Side Aux Fan (J11, PB14/PB3)"
 		(exclude_from_sim no)
 		(at 130.00 222.00 0)
 		(effects (font (size 1.6 1.6)) (justify left top))

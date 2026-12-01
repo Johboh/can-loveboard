@@ -4,7 +4,7 @@ Drop-in CAN bus replacement PCB for the Prusa CORE One / MK4S Nextruder LoveBoar
 
 ## Manufacturing & Design Targets (`v1`)
 - **EDA:** KiCad 10.0.8 (`v1/can-loveboard.kicad_pro`)
-- **Assembly:** 100% JLCPCB Economic PCBA, strictly **single-sided SMT** on front side (`F.Cu`), `58` unique lines (`27` Basic + `31` Extended, `165` parts), **including all 8 stock Nextruder Molex SMT connectors** (`P1`, `J1`, `J2`, `J4`, `J5`, `J6`, `J12`, `J14`). Only the 5 through-hole headers (`J7`, `J9`, `J10`, `J11`, `JP1`) are marked **DNP** for hand-soldering.
+- **Assembly:** 100% JLCPCB Economic PCBA, strictly **single-sided SMT** on front side (`F.Cu`), `59` unique lines (`32` Basic + `7` Preferred + `20` Extended, `165` parts), **including all 8 stock Nextruder Molex SMT connectors** (`P1`, `J1`, `J2`, `J4`, `J5`, `J6`, `J12`, `J14`). Only the 5 through-hole headers (`J7`, `J9`, `J10`, `J11`, `JP1`) are marked **DNP** for hand-soldering.
 - **Stackup:** 4-layer, 1.6 mm, 1 oz outer / 0.5 oz inner (`JLC04161H-7628`), Lead-Free HASL finish (`F.Cu` / `GND` / `PWR` / `B.Cu`), Economic PCBA eligible and enables `4 mil` (`0.10 mm`) `0.5 mm`-QFN fanout.
 - **Thermal Rating:** High-temp MCU (`STM32G0B1CCU7`, `-40..+105 °C`), `X7R`/`X6S`/`C0G/NP0` MLCCs (no electrolytics, no `Y5V`/`Z5U`).
 
@@ -34,22 +34,22 @@ All connector part numbers and Pin-1 assignments were verified against Prusa's o
 | Pin | Signal | Target |
 |---|---|---|
 | `PF0`, `PF1` | `HSE_IN`, `HSE_OUT` | `12 MHz` crystal (`3225`, JLCPCB Basic `C9002`) |
-| `PF2` | `NRST` | Reset button (`SW2`, `SKRPACE010`) + SWD |
-| `PB8` | `BOOT0` | `10 kΩ` pull-down + DFU recovery button (`SW1`, `SKRPACE010`) |
-| `PB0`, `PB1` | `CAN_RX`, `CAN_TX` | `TJA1051TK/3/1J` (`FDCAN2`) |
-| `PA11`, `PA12` | `USB_DM`, `USB_DP` | Vertical USB-C (`J8`, `GT-USB-7051A`) + `USBLC6-2SC6` |
+| `PF2` | `NRST` | Reset button (`SW2`, `TS-1088-AR02016` Basic) + SWD |
+| `PB8` | `BOOT0` | `10 kΩ` pull-down + DFU recovery button (`SW1`, `TS-1088-AR02016` Basic) |
+| `PB0`, `PB1` | `CAN_RX`, `CAN_TX` | `TJA1051TK/3/1J` (`FDCAN2`) + `H24VNT2B` ESD |
+| `PA11`, `PA12` | `USB_DM`, `USB_DP` | Vertical USB-C (`J8`, `GT-USB-7051A`) + `SRV05-4` ESD |
 | `PA13`, `PA14` | `SWDIO`, `SWCLK` | `J9` (SWD) |
 | `PA5`, `PA6`, `PA7` | `SPI1_SCK/MISO/MOSI` | Dedicated local SPI bus: `LIS2DW12TR-MS` |
 | `PA4` | `ACC_CS` | `LIS2DW12TR-MS` CS |
 | `PB6`, `PB7` | `LC_SCLK`, `LC_DOUT` | `CS1237` 24-bit Load Cell ADC (`SCLK` & `DRDY/DOUT`, Klipper `sensor_type: cs1237`) |
 | `PD0`, `PD1`, `PD2` | `E_STEP`, `E_DIR`, `E_EN` | `TMC2209-LA-T` |
 | `PA15` | `E_UART` | `TMC2209` `PDN_UART` via `1 kΩ` |
-| `PB13` | `HEATER_PWM` | `SN74AHCT1G125DCKR` 5 V gate driver → `WSD4070DN33` 24 V heater MOSFET (`P1`) + `DSS34` flyback |
+| `PB13` | `HEATER_PWM` | `SN74AHCT1G125DCKR` 5 V gate driver → `WSD4070DN33` 24 V heater MOSFET (`P1`) + `B5819W` flyback |
 | `PA8`, `PA10` | `PFAN_PWM`, `PFAN_TACH` | 5 V high-side Print Fan (`J5`) |
 | `PA9`, `PB9` | `HFAN_PWM`, `HFAN_TACH` | 5 V high-side Heatsink Fan (`J6`) |
 | `PB14`, `PB3` | `AUXFAN_PWM`, `AUXFAN_TACH` | Optional 24 V 3-pin high-side Aux Fan (`J11`, DNP) |
-| `PA0`, `PA1`, `PA2` | `TH_HOT`, `TH_HB`, `TH_PCB` | `100 kΩ` NTCs (`4.7 kΩ` 0.1% pull-ups) |
-| `PA3`, `PB12` | `FIL_ANA`, `FIL_TRIG` | Hall filament sensor ADC tap + `LMV331IDBVR` open-drain comparator (`R52` `10 kΩ` pull-up) |
+| `PA0`, `PA1`, `PA2` | `TH_HOT`, `TH_HB`, `TH_PCB` | `100 kΩ` NTCs (`4.7 kΩ` 1% Basic pull-ups) |
+| `PA3`, `PB12` | `FIL_ANA`, `FIL_TRIG` | Hall filament sensor ADC tap + `LMV321IDBVR` comparator |
 | `PB2` | `X_ENDSTOP` | Optional Sovol Zero X-endstop (`J10`, DNP) |
 | `PC13` | `STAT_LED` | Heartbeat / Katapult status LED (`D6`, WHITE Basic `C2290`) |
 
@@ -57,6 +57,6 @@ All connector part numbers and Pin-1 assignments were verified against Prusa's o
 - `v1/bom/can-loveboard_v1_schematic.pdf` - Complete 6-sheet schematic PDF.
 - `v1/bom/can-loveboard_v1_pcb_top.png` - Top-side 3D PCB placement & silkscreen preview.
 - `v1/bom/can-loveboard_v1_pcb_bottom.png` - Bottom-side 3D PCB silkscreen & pinout legend preview.
-- `v1/bom/can-loveboard_jlcpcb_smt_bom.csv` - Ready for JLCPCB Economic PCBA upload (`58` unique lines / `165` parts, including all 8 stock Molex SMT connectors).
+- `v1/bom/can-loveboard_jlcpcb_smt_bom.csv` - Ready for JLCPCB Economic PCBA upload (`59` unique lines / `165` parts, including all 8 stock Molex SMT connectors).
 - `v1/bom/can-loveboard_hand_solder_dnp_bom.csv` - 5 optional/umbilical hand-solder THT headers (`J7`, `J9`, `J10`, `J11`, `JP1`).
 - `v1/bom/can-loveboard_full_bom.csv` - Complete component-by-component reference table.
