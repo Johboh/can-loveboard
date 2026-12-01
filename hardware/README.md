@@ -55,7 +55,8 @@ All connector part numbers and Pin-1 assignments were verified against Prusa's o
 
 ## Outputs & BOM Files (`v1/bom/`)
 - `v1/bom/can-loveboard_v1_schematic.pdf` — Complete 6-sheet schematic PDF.
-- `v1/bom/can-loveboard_v1_pcb_top.png` — Top-side 3D PCB placement preview.
+- `v1/bom/can-loveboard_v1_pcb_top.png` — Top-side 3D PCB placement & silkscreen preview.
+- `v1/bom/can-loveboard_v1_pcb_bottom.png` — Bottom-side 3D PCB silkscreen & pinout legend preview.
 - `v1/bom/can-loveboard_jlcpcb_smt_bom.csv` — Ready for JLCPCB Economic PCBA upload (excludes DNP parts).
 - `v1/bom/can-loveboard_hand_solder_dnp_bom.csv` — Hand-solder Molex, XT30, JST, and jumper headers.
 - `v1/bom/can-loveboard_full_bom.csv` — Complete component-by-component reference table.
