@@ -5,16 +5,16 @@
 	(uuid "fe023c51-980f-53a6-8bf2-e40035c3def8")
 	(paper "A3")
 	(title_block
-		(title "CAN Bus LoveBoard - v1.0 Overview")
+		(title "CAN Bus LoveBoard, v1.0 Overview")
 		(date "2026-11-30")
 		(rev "v1.0")
 		(company "CORE One Nextruder -> Sovol Zero (Kalico)")
-		(comment 1 "JLCPCB Economic Single-Sided SMT | 4L 1.6mm 2oz/0.5oz ENIG | >=105C X7R/C0G")
+		(comment 1 "JLCPCB Economic Single-Sided SMT | 4L 1.6mm 1oz/0.5oz LF-HASL | >=105C X7R/C0G")
 		(comment 2 "Verified against Prusa FDM-MK4-LoveBoard-38 & FDM-xBUDDY-44")
 		(comment 3 "Inter-sheet nets connected via Global Labels & Power Symbols")
 	)
 	(lib_symbols)
-	(text "CAN BUS LOVEBOARD - ARCHITECTURE OVERVIEW (v1.0)\nDrop-in CAN replacement for Prusa CORE One / MK4S Nextruder LoveBoard on Sovol Zero (Kalico + Katapult)"
+	(text "CAN BUS LOVEBOARD, ARCHITECTURE OVERVIEW (v1.0)\nDrop-in CAN replacement for Prusa CORE One / MK4S Nextruder LoveBoard on Sovol Zero (Kalico + Katapult)"
 		(exclude_from_sim no)
 		(at 35.0 25.0 0)
 		(effects (font (size 2.6 2.6) (bold yes)) (justify left top))
@@ -47,7 +47,7 @@
 			)
 		)
 	)
-	(text "XT30(2+2) | 5A 0603 Fuse + SMF28A + ZD015PG-C (-40V)\nLMR51430XFDDCR (24V->5.1V 3A) | AP2112K-3.3\nTJA1051TK/3/1J + PESD1CAN + Split 124R (2x62R)\nVertical USB-C (USB4115-03-C) + FB1/FB2/NT1"
+	(text "XT30(2+2) | 5A 0603 Fuse + SMF28A + ZD015PG-C (-40V)\nLMR51430XFDDCR (24V->5.1V 3A) | AP2112K-3.3\nTJA1051TK/3/1J + PESD1CAN + Split 120.8R (2x60.4R)\nVertical USB-C (USB4115-03-C) + FB1/FB2/NT1"
 		(exclude_from_sim no)
 		(at 40.00 55.00 0)
 		(effects (font (size 1.6 1.6)) (justify left top))
@@ -80,7 +80,7 @@
 			)
 		)
 	)
-	(text "STM32G0B1CBU6 (UFQFPN-48) | 8MHz HSE\nBOOT0 (PB8) + NRST (PF2) + SWD + LED\nLIS2DW12TR Accelerometer (SPI1)\nOptional X-Endstop (PB2, 3-pin JST-XH, DNP)"
+	(text "STM32G0B1CBU6 (UFQFPN-48) | 12MHz HSE (Basic)\nBOOT0 (PB8) + NRST (PF2) + SWD + LED\nLIS2DW12TR Accelerometer (SPI1)\nOptional X-Endstop (PB2, 3-pin JST-XH, DNP)"
 		(exclude_from_sim no)
 		(at 220.00 55.00 0)
 		(effects (font (size 1.6 1.6)) (justify left top))
@@ -146,7 +146,7 @@
 			)
 		)
 	)
-	(text "TMC2209-LA-T (QFN-28 5x5) Single-Wire UART\n0.11R 1% 1W 1206 Sense Resistors\nVerified J4 Motor Pinout (1=B1,2=B2,3=A2,4=A1)"
+	(text "TMC2209-LA-T (QFN-28 5x5) Single-Wire UART\n0.10R 1% 1206 Basic Sense Resistors\nVerified J4 Motor Pinout (1=B1,2=B2,3=A2,4=A1)"
 		(exclude_from_sim no)
 		(at 220.00 140.00 0)
 		(effects (font (size 1.6 1.6)) (justify left top))

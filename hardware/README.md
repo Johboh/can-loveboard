@@ -5,7 +5,7 @@ Drop-in CAN bus replacement PCB for the Prusa CORE One / MK4S Nextruder LoveBoar
 ## Manufacturing & Design Targets (`v1`)
 - **EDA:** KiCad 10.0.8 (`v1/can-loveboard.kicad_pro`)
 - **Assembly:** JLCPCB Economic PCBA, strictly **single-sided SMT** on front side (`F.Cu`), all Molex / XT30 / JST / PinHeader connectors marked **DNP** for hand-soldering.
-- **Stackup:** 4-layer, 1.6 mm, 2 oz outer / 0.5 oz inner, ENIG finish (`F.Cu` / `GND` / `PWR` / `B.Cu`).
+- **Stackup:** 4-layer, 1.6 mm, 1 oz outer / 0.5 oz inner (`JLC04161H-7628`), Lead-Free HASL finish (`F.Cu` / `GND` / `PWR` / `B.Cu`), Economic PCBA eligible and enables `4 mil` (`0.10 mm`) `0.5 mm`-QFN fanout.
 - **Thermal Rating:** All components rated **≥ 105 °C** (`X7R` or `C0G/NP0` MLCCs; no electrolytics, no `Y5V`/`Z5U`).
 
 ## Verified Stock Nextruder Connectors
@@ -33,7 +33,7 @@ All connector part numbers and Pin-1 assignments were verified against Prusa's o
 ## Master STM32G0B1CBU6 Pinout
 | Pin | Signal | Target |
 |---|---|---|
-| `PF0`, `PF1` | `HSE_IN`, `HSE_OUT` | `8 MHz` crystal (`3225`) |
+| `PF0`, `PF1` | `HSE_IN`, `HSE_OUT` | `12 MHz` crystal (`3225`, JLCPCB Basic `C9002`) |
 | `PF2` | `NRST` | Reset button (`SW2`) + SWD |
 | `PB8` | `BOOT0` | `10 kΩ` pull-down + DFU recovery button (`SW1`) |
 | `PB0`, `PB1` | `CAN_RX`, `CAN_TX` | `TJA1051TK/3/1J` (`FDCAN2`) |

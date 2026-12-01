@@ -5,11 +5,11 @@
 	(uuid "b5526f1b-3578-5ccd-98cb-bb7ce1b1e217")
 	(paper "A3")
 	(title_block
-		(title "CAN Bus LoveBoard - Heater & Fans (5V + 24V Aux)")
+		(title "CAN Bus LoveBoard, Heater & Fans (5V + 24V Aux)")
 		(date "2026-11-30")
 		(rev "v1.0")
 		(company "CORE One Nextruder -> Sovol Zero (Kalico)")
-		(comment 1 "JLCPCB Economic Single-Sided SMT | 4L 1.6mm 2oz/0.5oz ENIG | >=105C X7R/X6S/C0G")
+		(comment 1 "JLCPCB Economic Single-Sided SMT | 4L 1.6mm 1oz/0.5oz LF-HASL | >=105C X7R/X6S/C0G")
 		(comment 2 "5V 3-Pin High-Side Nextruder Fans (J5/J6) + 24V 3-Pin High-Side Aux Fan (J11)")
 		(comment 3 "STM32G0B1CBU6 + ADS1220IRVAR + TMC2209 + TJA1051TK/3 + LMR51430 + LIS2DW12TR")
 	)
@@ -4161,7 +4161,7 @@
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 43.1800 76.2000 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 43.1800 76.2000 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "LCSC" "C307331" (at 43.1800 76.2000 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "MPN" "CL05B104KO5NNNC" (at 43.1800 76.2000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "CL05B104KB54PNC" (at 43.1800 76.2000 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "JLCPCB_Type" "Basic" (at 43.1800 76.2000 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "ba1006bb-f32c-5b18-a7bd-66b07e2385a5"))
 		(pin "2" (uuid "707939e2-9cc7-55b4-b32c-e6527d55d249"))
@@ -4560,7 +4560,7 @@
 		(fill (type none))
 		(uuid "a10589fa-6769-5dc1-afff-c7400127f062")
 	)
-	(text "2. Optional 24V 3-Pin High-Side Aux Fan + TACH (J11, DNP - PB14/PB3)"
+	(text "2. Optional 24V 3-Pin High-Side Aux Fan + TACH (J11, DNP, PB14/PB3)"
 		(exclude_from_sim no)
 		(at 213.36 24.82 0)
 		(effects (font (size 2.2 2.2) (bold yes)) (justify left bottom))
@@ -4840,8 +4840,8 @@
 		(property "Value" "100nF/50V" (at 347.8400 80.0400 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 345.4400 78.7400 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 345.4400 78.7400 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "LCSC" "C1525" (at 345.4400 78.7400 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "MPN" "0402B104K500NT" (at 345.4400 78.7400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C307331" (at 345.4400 78.7400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "CL05B104KB54PNC" (at 345.4400 78.7400 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "JLCPCB_Type" "Basic" (at 345.4400 78.7400 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "afda618d-5680-5faf-8c31-8c1c4c84890b"))
 		(pin "2" (uuid "894ce3ab-4c43-5312-bf18-cf1b7a91b876"))
@@ -5082,7 +5082,7 @@
 		(fill (type none))
 		(uuid "937588b0-3c00-5028-a77c-2e75b75b40f0")
 	)
-	(text "3. Stock Print Fan - 5V High-Side PWM (J5: 502584-0360, PA8/PA10)"
+	(text "3. Stock Print Fan, 5V High-Side PWM (J5: 502584-0360, PA8/PA10)"
 		(exclude_from_sim no)
 		(at 22.86 149.28 0)
 		(effects (font (size 2.2 2.2) (bold yes)) (justify left bottom))
@@ -5339,7 +5339,7 @@
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 149.8600 203.2000 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 149.8600 203.2000 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "LCSC" "C307331" (at 149.8600 203.2000 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "MPN" "CL05B104KO5NNNC" (at 149.8600 203.2000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "CL05B104KB54PNC" (at 149.8600 203.2000 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "JLCPCB_Type" "Basic" (at 149.8600 203.2000 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "571238dc-3bad-514e-ac25-980c27e592ff"))
 		(pin "2" (uuid "4a02452e-8417-5195-99be-7abc2689f223"))
@@ -5601,7 +5601,7 @@
 		(fill (type none))
 		(uuid "782a2de5-5e76-5a8f-9f4f-695bf270b007")
 	)
-	(text "4. Stock Heatsink Fan - 5V High-Side PWM (J6: 502584-0360, PA9/PB9)"
+	(text "4. Stock Heatsink Fan, 5V High-Side PWM (J6: 502584-0360, PA9/PB9)"
 		(exclude_from_sim no)
 		(at 213.36 149.28 0)
 		(effects (font (size 2.2 2.2) (bold yes)) (justify left bottom))
@@ -5858,7 +5858,7 @@
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 340.3600 203.2000 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 340.3600 203.2000 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "LCSC" "C307331" (at 340.3600 203.2000 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "MPN" "CL05B104KO5NNNC" (at 340.3600 203.2000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "CL05B104KB54PNC" (at 340.3600 203.2000 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "JLCPCB_Type" "Basic" (at 340.3600 203.2000 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "4945970b-5421-5909-8305-e612162d5071"))
 		(pin "2" (uuid "91fb5a86-39ca-5b6a-851d-c331b99e4ceb"))

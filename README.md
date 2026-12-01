@@ -25,14 +25,14 @@ Not yet fabricated or tested on a printer.
 
 - **Umbilical:** 4 wires via vertical `XT30(2+2)` (`24V`, `GND`, `CAN-H`, `CAN-L`), plus vertical USB-C (`USB4115-03-C`) for Katapult DFU flashing or native USB Klipper operation
 - **MCU:** `STM32G0B1CBU6` (`UFQFPN-48`, native FDCAN + USB FS)
-- **Extruder driver:** `TMC2209-LA-T` (single-wire UART, `0.11 Ω` 1 W sense resistors)
-- **Load cell ADC:** `ADS1220IRVAR` (`VQFN-16`, ratiometric on `3.3V` analog rail, shared `SPI1`)
+- **Extruder driver:** `TMC2209-LA-T` (single-wire UART, `0.10 Ω` 1% `1206` Basic sense resistors)
+- **Load cell ADC:** `ADS1220IRVAR` (`VQFN-16`, ratiometric on `3.3V` analog rail, shared `SPI1`, `10 nF`/`1 nF` `C0G` anti-aliasing filter)
 - **Accelerometer:** `LIS2DW12TR` (shared `SPI1`)
-- **CAN transceiver:** `TJA1051TK/3/1J` (`HVSON-8`) + `PESD1CAN` + split `124 Ω` (`2× 62 Ω`) termination (`JP1`)
+- **CAN transceiver:** `TJA1051TK/3/1J` (`HVSON-8`) + `PESD1CAN` + split `120.8 Ω` (`2× 60.4 Ω`) termination (`JP1`)
 - **Power:** `ZD015PG-C` (`-40 V` reverse-polarity P-FET) + `LMR51430XFDDCR` (24V -> 5.1V 3A, 500 kHz FPWM) + `AP2112K-3.3` with USB/5V Schottky diode-OR
 - **Stock Nextruder headers:** Micro-Fit heater (`P1`, `SN74AHCT1G125DCKR` 5V gate driver + `WSD4070DN33`), hotend/heatbreak NTCs (`J1`, `J12`), Hall filament sensor (`J2`, ADC + `TLV3201` comparator), load cell (`J14`), extruder motor (`J4`), and 5V 3-pin high-side print/heatsink fans (`J5`, `J6`)
 - **Extra optional headers (DNP):** 3-pin `2.54 mm` JST-XH X-endstop (`J10`, `PB2`), 3-pin `2.54 mm` JST-XH 24V high-side aux fan + tach (`J11`, `PB14`/`PB3`), `1.27 mm` SWD (`J9`), CAN termination jumper (`JP1`)
-- **Target assembly:** JLCPCB Economic single-sided SMT (4-layer, 1.6 mm, 2 oz outer / 0.5 oz inner, ENIG, components rated ≥ 105 °C), connectors hand-soldered
+- **Target assembly:** JLCPCB Economic single-sided SMT (4-layer, 1.6 mm, 1 oz outer / 0.5 oz inner, Lead-Free HASL, high-temp `X7R`/`X6S`/`C0G` power/analog caps), connectors hand-soldered (or populated via LCSC/Global Sourcing)
 
 ## Repository Layout
 
