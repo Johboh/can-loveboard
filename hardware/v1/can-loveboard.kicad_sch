@@ -179,7 +179,7 @@
 			)
 		)
 	)
-	(text "24V Heater (P1 43650-0212 + AOD4184A + SS34)\nStock 5V High-Side Print Fan (J5 502584-0360)\nStock 5V High-Side Heatsink Fan (J6 502584-0360)\nExtra 24V DNP Aux Fan (J11, PB14)"
+	(text "24V Heater (P1 43650-0212 + AOD4184A + SS34)\nStock 5V High-Side Print Fan (J5 502584-0360)\nStock 5V High-Side Heatsink Fan (J6 502584-0360)\nExtra 24V 3-Pin High-Side Aux Fan (J11, PB14/PB3)"
 		(exclude_from_sim no)
 		(at 130.00 222.00 0)
 		(effects (font (size 1.6 1.6)) (justify left top))
