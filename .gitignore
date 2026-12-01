@@ -17,6 +17,9 @@ fp-lib-table.bak
 *.drc.rpt
 *.xml
 
+# Generated JLCPCB manufacturing / Gerber / CPL outputs
+hardware/v1/fab/
+
 # OS and editor junk
 .DS_Store
 Thumbs.db
