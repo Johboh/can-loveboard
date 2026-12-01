@@ -6257,7 +6257,7 @@
 		(dnp no)
 		(uuid "be3b9e9a-71e7-5f37-aa95-632160fc9893")
 		(property "Reference" "C6" (at 307.3400 54.6200 90) (effects (font (size 1.27 1.27))))
-		(property "Value" "100nF50" (at 307.3400 62.2200 90) (effects (font (size 1.27 1.27))))
+		(property "Value" "100nF/50V" (at 307.3400 62.2200 90) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 307.3400 58.4200 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 307.3400 58.4200 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "LCSC" "C1525" (at 307.3400 58.4200 0) (effects (font (size 1.27 1.27)) (hide yes)))

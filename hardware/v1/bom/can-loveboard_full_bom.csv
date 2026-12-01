@@ -48,7 +48,7 @@ C51,100nF,C_0402_1005Metric,C307331,CL05B104KO5NNNC,Basic,No,Heater & Fans (5V +
 C52,100nF,C_0402_1005Metric,C307331,CL05B104KO5NNNC,Basic,No,Heater & Fans (5V + 24V Aux),5V fan PWM snubber (Prusa C13/C184)
 C53,100nF 50V,C_0402_1005Metric,C1525,0402B104K500NT,Basic,No,Heater & Fans (5V + 24V Aux),24V aux fan PWM snubber 0402
 C54,100nF,C_0402_1005Metric,C307331,CL05B104KO5NNNC,Basic,No,Heater & Fans (5V + 24V Aux),U10 5V gate driver bypass
-C6,100nF50,C_0402_1005Metric,C1525,0402B104K500NT,Basic,No,"Power, Buck, LDO, USB-C & CAN",Buck bootstrap cap 0402
+C6,100nF 50V,C_0402_1005Metric,C1525,0402B104K500NT,Basic,No,"Power, Buck, LDO, USB-C & CAN",Buck bootstrap cap 0402
 C7,22pF,C_0402_1005Metric,C1555,CL05C220JB5NNNC,Basic,No,"Power, Buck, LDO, USB-C & CAN",Buck feedforward C0G
 C8,22uF 16V 0805,C_0805_2012Metric,C258782,GRM21BC81C226ME44L,Extended,No,"Power, Buck, LDO, USB-C & CAN",Buck output 0805
 C9,22uF 16V 0805,C_0805_2012Metric,C258782,GRM21BC81C226ME44L,Extended,No,"Power, Buck, LDO, USB-C & CAN",Buck output 0805

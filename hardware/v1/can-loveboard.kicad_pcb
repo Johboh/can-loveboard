@@ -16245,7 +16245,7 @@
 			)
 		)
 	 (hide yes))
-		(property "Value" "100nF50"
+		(property "Value" "100nF/50V"
 		(at 0 1.16 0)
 		(layer "F.Fab")
 		(effects
