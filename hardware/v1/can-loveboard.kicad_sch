@@ -5,7 +5,7 @@
 	(uuid "fe023c51-980f-53a6-8bf2-e40035c3def8")
 	(paper "A3")
 	(title_block
-		(title "CAN Bus LoveBoard — v1.0 Overview")
+		(title "CAN Bus LoveBoard - v1.0 Overview")
 		(date "2026-11-30")
 		(rev "v1.0")
 		(company "CORE One Nextruder -> Sovol Zero (Kalico)")
@@ -14,7 +14,7 @@
 		(comment 3 "Inter-sheet nets connected via Global Labels & Power Symbols")
 	)
 	(lib_symbols)
-	(text "CAN BUS LOVEBOARD — ARCHITECTURE OVERVIEW (v1.0)\nDrop-in CAN replacement for Prusa CORE One / MK4S Nextruder LoveBoard on Sovol Zero (Kalico + Katapult)"
+	(text "CAN BUS LOVEBOARD - ARCHITECTURE OVERVIEW (v1.0)\nDrop-in CAN replacement for Prusa CORE One / MK4S Nextruder LoveBoard on Sovol Zero (Kalico + Katapult)"
 		(exclude_from_sim no)
 		(at 35.0 25.0 0)
 		(effects (font (size 2.6 2.6) (bold yes)) (justify left top))

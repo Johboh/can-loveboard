@@ -4,7 +4,7 @@ Drop-in CAN bus replacement PCB for the Prusa CORE One / MK4S Nextruder LoveBoar
 
 ## Manufacturing & Design Targets (`v1`)
 - **EDA:** KiCad 10.0.8 (`v1/can-loveboard.kicad_pro`)
-- **Assembly:** JLCPCB Economic PCBA — strictly **single-sided SMT** on front side (`F.Cu`), all Molex / XT30 / JST / PinHeader connectors marked **DNP** for hand-soldering.
+- **Assembly:** JLCPCB Economic PCBA, strictly **single-sided SMT** on front side (`F.Cu`), all Molex / XT30 / JST / PinHeader connectors marked **DNP** for hand-soldering.
 - **Stackup:** 4-layer, 1.6 mm, 2 oz outer / 0.5 oz inner, ENIG finish (`F.Cu` / `GND` / `PWR` / `B.Cu`).
 - **Thermal Rating:** All components rated **≥ 105 °C** (`X7R` or `C0G/NP0` MLCCs; no electrolytics, no `Y5V`/`Z5U`).
 
@@ -13,14 +13,14 @@ All connector part numbers and Pin-1 assignments were verified against Prusa's o
 
 | Ref | Function | Molex P/N | Type | Pin 1 | Pin 2 | Pin 3 | Pin 4 |
 |---|---|---|---|---|---|---|---|
-| `P1` | Hotend Heater (24 V) | `43650-0212` | Micro-Fit 3.0 R/A 2p | `+24V` | `HEATER_GND` (`PB13`) | — | — |
-| `J1` | Hotend Thermistor | `502584-0260` | CLIK-Mate 1.5 Vert 2p | `TH_HOT` (`PA0`) | `GNDA` | — | — |
-| `J12` | Heatbreak Thermistor | `502584-0260` | CLIK-Mate 1.5 Vert 2p | `TH_HB` (`PA1`) | `GNDA` | — | — |
-| `J2` | Hall Filament Sensor (`A1304`) | `502585-0370` | CLIK-Mate 1.5 R/A 3p | `+3V3_ANA` | `FIL_OUT` (`PA3` + `PB12`) | `GNDA` | — |
+| `P1` | Hotend Heater (24 V) | `43650-0212` | Micro-Fit 3.0 R/A 2p | `+24V` | `HEATER_GND` (`PB13`) | - | - |
+| `J1` | Hotend Thermistor | `502584-0260` | CLIK-Mate 1.5 Vert 2p | `TH_HOT` (`PA0`) | `GNDA` | - | - |
+| `J12` | Heatbreak Thermistor | `502584-0260` | CLIK-Mate 1.5 Vert 2p | `TH_HB` (`PA1`) | `GNDA` | - | - |
+| `J2` | Hall Filament Sensor (`A1304`) | `502585-0370` | CLIK-Mate 1.5 R/A 3p | `+3V3_ANA` | `FIL_OUT` (`PA3` + `PB12`) | `GNDA` | - |
 | `J14` | Load Cell (Strain Gauge) | `502585-0470` | CLIK-Mate 1.5 R/A 4p | `EXC+` (`+3V3_ANA`) | `EXC-` (`GNDA`) | `SIG-` (`AIN1`) | `SIG+` (`AIN0`) |
 | `J4` | Extruder Stepper Motor | `502585-0470` | CLIK-Mate 1.5 R/A 4p | `E_B1` | `E_B2` | `E_A2` | `E_A1` |
-| `J5` | **Print Fan (5 V, 3-pin)** | `502584-0360` | CLIK-Mate 1.5 Vert 3p | `GND` | `+5V_PWM` (`PA8`) | `PFAN_TACH` (`PA10`) | — |
-| `J6` | **Heatsink Fan (5 V, 3-pin)** | `502584-0360` | CLIK-Mate 1.5 Vert 3p | `GND` | `+5V_PWM` (`PA9`) | `HFAN_TACH` (`PB9`) | — |
+| `J5` | **Print Fan (5 V, 3-pin)** | `502584-0360` | CLIK-Mate 1.5 Vert 3p | `GND` | `+5V_PWM` (`PA8`) | `PFAN_TACH` (`PA10`) | - |
+| `J6` | **Heatsink Fan (5 V, 3-pin)** | `502584-0360` | CLIK-Mate 1.5 Vert 3p | `GND` | `+5V_PWM` (`PA9`) | `HFAN_TACH` (`PB9`) | - |
 
 ### Extra Headers (DNP except USB-C)
 - **`J7` (`XT30PB(2+2)-M`, DNP):** Vertical umbilical `+24V`, `GND`, `CAN_H`, `CAN_L`.
@@ -54,9 +54,9 @@ All connector part numbers and Pin-1 assignments were verified against Prusa's o
 | `PC13` | `STAT_LED` | Heartbeat / Katapult status LED (`D6`, GREEN) |
 
 ## Outputs & BOM Files (`v1/bom/`)
-- `v1/bom/can-loveboard_v1_schematic.pdf` — Complete 6-sheet schematic PDF.
-- `v1/bom/can-loveboard_v1_pcb_top.png` — Top-side 3D PCB placement & silkscreen preview.
-- `v1/bom/can-loveboard_v1_pcb_bottom.png` — Bottom-side 3D PCB silkscreen & pinout legend preview.
-- `v1/bom/can-loveboard_jlcpcb_smt_bom.csv` — Ready for JLCPCB Economic PCBA upload (excludes DNP parts).
-- `v1/bom/can-loveboard_hand_solder_dnp_bom.csv` — Hand-solder Molex, XT30, JST, and jumper headers.
-- `v1/bom/can-loveboard_full_bom.csv` — Complete component-by-component reference table.
+- `v1/bom/can-loveboard_v1_schematic.pdf` - Complete 6-sheet schematic PDF.
+- `v1/bom/can-loveboard_v1_pcb_top.png` - Top-side 3D PCB placement & silkscreen preview.
+- `v1/bom/can-loveboard_v1_pcb_bottom.png` - Bottom-side 3D PCB silkscreen & pinout legend preview.
+- `v1/bom/can-loveboard_jlcpcb_smt_bom.csv` - Ready for JLCPCB Economic PCBA upload (excludes DNP parts).
+- `v1/bom/can-loveboard_hand_solder_dnp_bom.csv` - Hand-solder Molex, XT30, JST, and jumper headers.
+- `v1/bom/can-loveboard_full_bom.csv` - Complete component-by-component reference table.

@@ -5,7 +5,7 @@
 	(uuid "338bd944-0816-57d4-92e7-6be056ec2e61")
 	(paper "A3")
 	(title_block
-		(title "CAN Bus LoveBoard — Power, Buck, LDO, USB-C & CAN")
+		(title "CAN Bus LoveBoard - Power, Buck, LDO, USB-C & CAN")
 		(date "2026-11-30")
 		(rev "v1.0")
 		(company "CORE One Nextruder -> Sovol Zero (Kalico)")

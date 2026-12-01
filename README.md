@@ -2,7 +2,7 @@
 
 Custom CAN bus replacement PCB for the Prusa CORE One / MK4S Nextruder LoveBoard, allowing a stock Nextruder to run on any Klipper or Kalico printer (Voron, Sovol Zero, RatRig, custom builds, etc.) with Katapult over CAN.
 
-It is initially being developed for a Sovol Zero, but the PCB and toolhead configuration are printer-agnostic — only the mechanical X-carriage mount differs per printer.
+It is initially being developed for a Sovol Zero, but the PCB and toolhead configuration are printer-agnostic and only the mechanical X-carriage mount differs per printer.
 
 Instead of the stock 20+ wire umbilical and MCU-less pass-through board, this PCB puts an STM32G0B1, TMC2209, ADS1220, LIS2DW12, TJA1051, and 24V-to-5V buck directly on the toolhead while keeping the stock Molex connector pinouts so Nextruder parts plug in without re-crimping.
 
@@ -44,13 +44,13 @@ Not yet fabricated or tested on a printer.
 Connector part numbers, pinouts, fan drive topology, and Nextruder mechanical clearances were cross-checked against Prusa Research's published schematics, firmware, and community CAD assembly. All schematics and PCB files in this repository are original designs.
 
 - **Prusa Schematics (CC BY-SA 4.0):**
-  - [FDM-MK4-LoveBoard-38.pdf](https://www.prusa3d.com/downloads/Electronics_drawings/FDM-MK4-LoveBoard-38.pdf) — Stock Nextruder LoveBoard connector part numbers & Pin-1 assignments (shared across MK4, MK4S, and CORE One)
-  - [FDM-xBUDDY-44.pdf](https://www.prusa3d.com/downloads/Electronics_drawings/FDM-xBUDDY-44.pdf) — Mainboard `extruder` sheet (5 V high-side fan PWM/tach, thermistor, heater, and load cell interface)
-  - [FDM-XL-MKx-FilamentSens-45.pdf](https://www.prusa3d.com/downloads/Electronics_drawings/FDM-XL-MKx-FilamentSens-45.pdf) — Nextruder `A1304ELHLX-T` linear Hall filament sensor schematic
+  - [FDM-MK4-LoveBoard-38.pdf](https://www.prusa3d.com/downloads/Electronics_drawings/FDM-MK4-LoveBoard-38.pdf): Stock Nextruder LoveBoard connector part numbers & Pin-1 assignments (shared across MK4, MK4S, and CORE One)
+  - [FDM-xBUDDY-44.pdf](https://www.prusa3d.com/downloads/Electronics_drawings/FDM-xBUDDY-44.pdf): Mainboard `extruder` sheet (5 V high-side fan PWM/tach, thermistor, heater, and load cell interface)
+  - [FDM-XL-MKx-FilamentSens-45.pdf](https://www.prusa3d.com/downloads/Electronics_drawings/FDM-XL-MKx-FilamentSens-45.pdf): Nextruder `A1304ELHLX-T` linear Hall filament sensor schematic
 - **Prusa Firmware:**
-  - [Prusa-Firmware-Buddy](https://github.com/prusa3d/Prusa-Firmware-Buddy) — Hardware pin definitions (`hwio_pindef.h`) and peripheral behavior
+  - [Prusa-Firmware-Buddy](https://github.com/prusa3d/Prusa-Firmware-Buddy): Hardware pin definitions (`hwio_pindef.h`) and peripheral behavior
 - **Nextruder / CORE One Mechanical CAD:**
-  - [Prusa CORE One L Full CAD Assembly (Printables)](https://www.printables.com/model/1520379-prusa-core-one-l-full-cad-assembly) — Used to verify PCB outline, mounting hole alignment, and connector / umbilical clamp clearances
+  - [Prusa CORE One L Full CAD Assembly (Printables)](https://www.printables.com/model/1520379-prusa-core-one-l-full-cad-assembly): Used to verify PCB outline, mounting hole alignment, and connector / umbilical clamp clearances
 
 ## License
 

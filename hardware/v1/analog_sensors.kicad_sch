@@ -5,7 +5,7 @@
 	(uuid "621483c9-2d32-597f-b2d9-574b719d5142")
 	(paper "A3")
 	(title_block
-		(title "CAN Bus LoveBoard — ADS1220 Load Cell, NTCs & Hall Sensor")
+		(title "CAN Bus LoveBoard - ADS1220 Load Cell, NTCs & Hall Sensor")
 		(date "2026-11-30")
 		(rev "v1.0")
 		(company "CORE One Nextruder -> Sovol Zero (Kalico)")
