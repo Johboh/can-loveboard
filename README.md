@@ -4,14 +4,14 @@ Custom CAN bus replacement PCB for the Prusa CORE One / MK4S Nextruder LoveBoard
 
 It is initially being developed for a Sovol Zero, but the PCB and toolhead configuration are printer-agnostic and only the mechanical X-carriage mount differs per printer.
 
-Instead of the stock 20+ wire umbilical and MCU-less pass-through board, this PCB puts an STM32G0B1, TMC2209, ADS1220, LIS2DW12, TJA1051, and 24V-to-5V buck directly on the toolhead while keeping the stock Molex connector pinouts so Nextruder parts plug in without re-crimping.
+Instead of the stock 20+ wire umbilical and MCU-less pass-through board, this PCB puts an STM32G0B1, TMC2209, CS1237, LIS2DW12, TJA1051, and 24V-to-5V buck directly on the toolhead while keeping the stock Molex connector pinouts so Nextruder parts plug in without re-crimping.
 
 ## Status
 
 Work in progress.
 
 - Schematic (`hardware/v1`): drafted in KiCad 10.0.8, passes ERC with 0 errors/warnings.
-- PCB layout (`hardware/v1`): single-sided `F.Cu` placement of all 172 footprints and full 4-layer routing complete (`In1.Cu` solid unbroken `GND` plane, `In2.Cu` `+24V` power core + quiet `GNDA` analog island, `F.Cu`/`B.Cu` signals) — passes KiCad 10 DRC with **0 errors**, **0 unconnected items**, and **0 schematic parity errors**.
+- PCB layout (`hardware/v1`): single-sided `F.Cu` placement of all 172 footprints and full 4-layer routing complete (`In1.Cu` solid unbroken `GND` plane, `In2.Cu` `+24V` power core + quiet `GNDA` analog island, `F.Cu`/`B.Cu` signals), passing KiCad 10 DRC with **0 errors**, **0 unconnected items**, and **0 schematic parity errors**.
 - Firmware / Kalico config (`config/`): not added yet.
 - Mechanical mounts (Sovol Zero X-carriage / cover): not added yet.
 
@@ -23,16 +23,16 @@ Not yet fabricated or tested on a printer.
 
 ## Overview
 
-- **Umbilical:** 4 wires via vertical `XT30(2+2)` (`24V`, `GND`, `CAN-H`, `CAN-L`), plus vertical USB-C (`USB4115-03-C`) for Katapult DFU flashing or native USB Klipper operation
-- **MCU:** `STM32G0B1CBU6` (`UFQFPN-48`, native FDCAN + USB FS)
+- **Umbilical:** 4 wires via vertical `XT30(2+2)` (`24V`, `GND`, `CAN-H`, `CAN-L`), plus vertical USB-C (`GT-USB-7051A`) for Katapult DFU flashing or native USB Klipper operation
+- **MCU:** `STM32G0B1CCU7` (`UFQFPN-48`, `256 KB` Flash, `144 KB` RAM, `-40..+105 °C`, native FDCAN + USB FS; pin-compatible with `CBU6`/`CEU6`)
 - **Extruder driver:** `TMC2209-LA-T` (single-wire UART, `0.10 Ω` 1% `1206` Basic sense resistors)
-- **Load cell ADC:** `ADS1220IRVAR` (`VQFN-16`, ratiometric on `3.3V` analog rail, shared `SPI1`, `10 nF`/`1 nF` `C0G` anti-aliasing filter)
-- **Accelerometer:** `LIS2DW12TR` (shared `SPI1`)
+- **Load cell ADC:** `CS1237` (`SOIC-8`, 24-bit sigma-delta ADC on dedicated `PB6`/`PB7` 2-wire interface, ratiometric on `3.3V` analog rail, `10 nF`/`1 nF` `NP0/C0G` anti-aliasing filter)
+- **Accelerometer:** `LIS2DW12TR-MS` (dedicated local `SPI1` on `PA4–PA7`)
 - **CAN transceiver:** `TJA1051TK/3/1J` (`HVSON-8`) + `PESD1CAN` + split `120.8 Ω` (`2× 60.4 Ω`) termination (`JP1`)
 - **Power:** `ZD015PG-C` (`-40 V` reverse-polarity P-FET) + `LMR51430XFDDCR` (24V -> 5.1V 3A, 500 kHz FPWM) + `AP2112K-3.3` with USB/5V Schottky diode-OR
-- **Stock Nextruder headers:** Micro-Fit heater (`P1`, `SN74AHCT1G125DCKR` 5V gate driver + `WSD4070DN33`), hotend/heatbreak NTCs (`J1`, `J12`), Hall filament sensor (`J2`, ADC + `TLV3201` comparator), load cell (`J14`), extruder motor (`J4`), and 5V 3-pin high-side print/heatsink fans (`J5`, `J6`)
-- **Extra optional headers (DNP):** 3-pin `2.54 mm` JST-XH X-endstop (`J10`, `PB2`), 3-pin `2.54 mm` JST-XH 24V high-side aux fan + tach (`J11`, `PB14`/`PB3`), `1.27 mm` SWD (`J9`), CAN termination jumper (`JP1`)
-- **Target assembly:** JLCPCB Economic single-sided SMT (4-layer, 1.6 mm, 1 oz outer / 0.5 oz inner, Lead-Free HASL, high-temp `X7R`/`X6S`/`C0G` power/analog caps), connectors hand-soldered (or populated via LCSC/Global Sourcing)
+- **Stock Nextruder headers (all 8 Molex SMT populated by JLCPCB):** Micro-Fit heater (`P1`, `SN74AHCT1G125DCKR` 5V gate driver + `WSD4070DN33` + `DSS34` flyback), hotend/heatbreak NTCs (`J1`, `J12`), Hall filament sensor (`J2`, ADC + `LMV331` comparator), load cell (`J14`), extruder motor (`J4`), and 5V 3-pin vertical high-side print/heatsink fans (`J5`, `J6`)
+- **Extra optional THT headers (DNP):** vertical `XT30(2+2)` (`J7`), 3-pin `2.54 mm` JST-XH X-endstop (`J10`, `PB2`), 3-pin `2.54 mm` JST-XH 24V high-side aux fan + tach (`J11`, `PB14`/`PB3`), `1.27 mm` SWD (`J9`), CAN termination jumper (`JP1`)
+- **Target assembly:** 100% JLCPCB Economic single-sided SMT (`58` unique lines: `27` Basic + `31` Extended, `165` parts including all 8 stock Molex SMT connectors; 4-layer, `1.6 mm`, `1 oz` outer / `0.5 oz` inner, Lead-Free HASL); only the 5 through-hole headers (`J7`, `J9`, `J10`, `J11`, `JP1`) are hand-soldered
 
 ## Repository Layout
 

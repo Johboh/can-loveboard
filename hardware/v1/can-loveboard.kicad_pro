@@ -556,7 +556,7 @@
       },
       {
         "bus_width": 12,
-        "clearance": 0.13,
+        "clearance": 0.125,
         "diff_pair_gap": 0.18,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.18,
@@ -567,10 +567,10 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 3,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.4,
+        "track_width": 0.28,
         "tuning_profile": "",
-        "via_diameter": 0.5,
-        "via_drill": 0.25,
+        "via_diameter": 0.4,
+        "via_drill": 0.2,
         "wire_width": 6
       },
       {
@@ -586,7 +586,7 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 4,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.2,
+        "track_width": 0.16,
         "tuning_profile": "",
         "via_diameter": 0.4,
         "via_drill": 0.2,
@@ -899,7 +899,7 @@
     ],
     [
       "3ec1a579-83a0-5ccf-93f8-ece4241661d9",
-      "2. STM32G0B1CBU6 & LIS2DW12 IMU"
+      "2. STM32G0B1CCU7 & LIS2DW12 IMU"
     ],
     [
       "baf5773e-08e6-54ab-97c4-a4386ce5ce25",

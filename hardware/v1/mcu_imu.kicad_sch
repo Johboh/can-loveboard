@@ -5,13 +5,13 @@
 	(uuid "0c835b00-4d3c-59f4-a626-b0885db630d5")
 	(paper "A3")
 	(title_block
-		(title "CAN Bus LoveBoard, STM32G0B1CBU6 MCU & LIS2DW12 IMU")
-		(date "2026-11-30")
+		(title "CAN Bus LoveBoard - STM32G0B1CCU7 MCU & LIS2DW12 IMU")
+		(date "2026-12-01")
 		(rev "v1.0")
 		(company "CORE One Nextruder -> Sovol Zero (Kalico)")
-		(comment 1 "JLCPCB Economic Single-Sided SMT | 4L 1.6mm 1oz/0.5oz LF-HASL | >=105C X7R/X6S/C0G")
+		(comment 1 "JLCPCB Economic Single-Sided SMT | 4L 1.6mm 1oz/0.5oz LF-HASL | All Stock Molex SMT Populated")
 		(comment 2 "5V 3-Pin High-Side Nextruder Fans (J5/J6) + 24V 3-Pin High-Side Aux Fan (J11)")
-		(comment 3 "STM32G0B1CBU6 + ADS1220IRVAR + TMC2209 + TJA1051TK/3 + LMR51430 + LIS2DW12TR")
+		(comment 3 "STM32G0B1CCU7 (105C) + CS1237 + TMC2209 + TJA1051TK/3 + LMR51430 + LIS2DW12TR-MS + LMV331")
 	)
 	(lib_symbols
 		(symbol "MCU_ST_STM32G0:STM32G0B1CBUx"
@@ -3650,7 +3650,7 @@
 		(uuid "3e20a104-9ea1-5a92-a488-e9cb6669bd21")
 	)
 	(wire
-		(pts (xy 231.14 116.84) (xy 246.38 116.84))
+		(pts (xy 231.14 116.84) (xy 259.08 116.84))
 		(stroke (width 0) (type default))
 		(uuid "4e43c93e-60be-5744-bfb3-dd0e518d23e6")
 	)
@@ -3660,7 +3660,7 @@
 		(uuid "880faf3d-a104-5f5d-8423-00187e489c5c")
 	)
 	(wire
-		(pts (xy 231.14 119.38) (xy 246.38 119.38))
+		(pts (xy 231.14 119.38) (xy 259.08 119.38))
 		(stroke (width 0) (type default))
 		(uuid "68232449-5a0b-5716-bfbf-9e9fed094afd")
 	)
@@ -3670,7 +3670,7 @@
 		(uuid "5c6b78c2-eeab-5967-8007-3028561a8471")
 	)
 	(wire
-		(pts (xy 231.14 121.92) (xy 246.38 121.92))
+		(pts (xy 231.14 121.92) (xy 259.08 121.92))
 		(stroke (width 0) (type default))
 		(uuid "c9766057-7513-543e-b5d0-64e2f323a4f1")
 	)
@@ -3991,7 +3991,7 @@
 		(fill (type none))
 		(uuid "ca1bf2d0-631a-5d15-a5a9-f7e4c1b7665d")
 	)
-	(text "1. STM32G0B1CBU6 MCU (UFQFPN-48, 64 MHz, Native FDCAN & USB FS)"
+	(text "1. STM32G0B1CCU7 MCU (UFQFPN-48, 64 MHz, 105C, Native FDCAN & USB FS)"
 		(exclude_from_sim no)
 		(at 117.54 24.50 0)
 		(effects (font (size 2.2 2.2) (bold yes)) (justify left bottom))
@@ -4007,11 +4007,11 @@
 		(dnp no)
 		(uuid "73316eb5-a876-567d-95ad-0303fa40ddea")
 		(property "Reference" "U4" (at 178.2000 92.7800 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Value" "STM32G0B1CBU6" (at 211.2000 92.7800 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "STM32G0B1CCU7" (at 211.2000 92.7800 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Footprint" "Package_DFN_QFN:QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm_ThermalVias" (at 203.2000 144.7800 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 203.2000 144.7800 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "LCSC" "C5270156" (at 203.2000 144.7800 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "MPN" "STM32G0B1CBU6" (at 203.2000 144.7800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C29759424" (at 203.2000 144.7800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "STM32G0B1CCU7" (at 203.2000 144.7800 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "JLCPCB_Type" "Extended" (at 203.2000 144.7800 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "138eb70f-0f04-5d6b-85f0-2ef2a8c536fb"))
 		(pin "2" (uuid "f1c133cc-4b50-519d-a630-c803aaff1e52"))
@@ -4608,9 +4608,9 @@
 		(property "Value" "NRST" (at 45.7200 194.6200 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "Button_Switch_SMD:SW_SPST_PTS810" (at 45.7200 198.1200 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 45.7200 198.1200 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "LCSC" "C318884" (at 45.7200 198.1200 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "MPN" "TS-1187A-B-A-B" (at 45.7200 198.1200 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "JLCPCB_Type" "Basic" (at 45.7200 198.1200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C139797" (at 45.7200 198.1200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "SKRPACE010" (at 45.7200 198.1200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "JLCPCB_Type" "Extended" (at 45.7200 198.1200 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "9b6a18d5-ae1f-5c3b-b5f7-dbb251c4b057"))
 		(pin "2" (uuid "6037708f-0464-537e-b31d-d5a4861cafdf"))
 		(instances
@@ -4706,9 +4706,9 @@
 		(property "Value" "BOOT0" (at 45.7200 232.4000 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "Button_Switch_SMD:SW_SPST_PTS810" (at 45.7200 228.6000 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 45.7200 228.6000 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "LCSC" "C318884" (at 45.7200 228.6000 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "MPN" "TS-1187A-B-A-B" (at 45.7200 228.6000 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "JLCPCB_Type" "Basic" (at 45.7200 228.6000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C139797" (at 45.7200 228.6000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "SKRPACE010" (at 45.7200 228.6000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "JLCPCB_Type" "Extended" (at 45.7200 228.6000 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "ba9a1d79-3b95-53eb-a8a8-1f1a9544786d"))
 		(pin "2" (uuid "8d2c8ed3-89b5-59e3-a42a-1cad926b71cc"))
 		(instances
@@ -4820,11 +4820,11 @@
 		(dnp no)
 		(uuid "d8dd79d7-4123-5ff7-ae49-41491c4bfb5a")
 		(property "Reference" "D6" (at 61.5000 258.1200 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Value" "GREEN" (at 61.0000 265.1200 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "WHITE" (at 61.0000 265.1200 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Footprint" "LED_SMD:LED_0603_1608Metric" (at 63.5000 261.6200 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 63.5000 261.6200 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "LCSC" "C72043" (at 63.5000 261.6200 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "MPN" "19-217/GHC-YR1S2/3T" (at 63.5000 261.6200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C2290" (at 63.5000 261.6200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "KT-0603W" (at 63.5000 261.6200 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "JLCPCB_Type" "Basic" (at 63.5000 261.6200 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "55a1a640-d81c-5289-a094-a4ad797be69a"))
 		(pin "2" (uuid "d74f680c-b0ad-5a4d-b27a-c8fcdfae8662"))
@@ -4871,7 +4871,7 @@
 		(fill (type none))
 		(uuid "123dce4f-49b2-546d-835c-c5b55e7400c8")
 	)
-	(text "5. LIS2DW12TR Accelerometer (SPI1, LGA-12)"
+	(text "5. LIS2DW12TR-MS Accelerometer (Dedicated SPI1, LGA-12)"
 		(exclude_from_sim no)
 		(at 302.54 24.50 0)
 		(effects (font (size 2.2 2.2) (bold yes)) (justify left bottom))
@@ -4887,11 +4887,11 @@
 		(dnp no)
 		(uuid "f38af489-d91e-51e0-a7ad-f4cd54c6f676")
 		(property "Reference" "U5" (at 343.6000 59.6600 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Value" "LIS2DW12TR" (at 361.6000 59.6600 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "LIS2DW12TR-MS" (at 361.6000 59.6600 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Footprint" "Package_LGA:LGA-12_2x2mm_P0.5mm" (at 355.6000 73.6600 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 355.6000 73.6600 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "LCSC" "C189624" (at 355.6000 73.6600 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "MPN" "LIS2DW12TR" (at 355.6000 73.6600 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C50385411" (at 355.6000 73.6600 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "LIS2DW12TR-MS" (at 355.6000 73.6600 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "JLCPCB_Type" "Extended" (at 355.6000 73.6600 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "8f81c89c-fb3c-54af-9655-403a9a5578a1"))
 		(pin "2" (uuid "7275d239-18e2-582f-9928-ed954fae7f11"))
@@ -4911,28 +4911,25 @@
 			)
 		)
 	)
-	(global_label "SPI1_SCK"
-		(shape input)
+	(label "SPI1_SCK"
 		(at 332.7400 66.0400 180)
-		(effects (font (size 1.27 1.27)) (justify right))
-		(uuid "c177b9cf-49c2-5560-b671-6ef5b98df2e4")
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "3c880011-1626-51c2-8c5e-d98307add6f5")
 	)
 	(label "ACC_CS"
 		(at 317.5000 68.5800 180)
 		(effects (font (size 1.27 1.27)) (justify right bottom))
 		(uuid "53c6eb0f-27cb-5d94-bbd0-1c1735503363")
 	)
-	(global_label "SPI1_MISO"
-		(shape output)
+	(label "SPI1_MISO"
 		(at 332.7400 71.1200 180)
-		(effects (font (size 1.27 1.27)) (justify right))
-		(uuid "f78cca1b-7b3d-5091-ab56-4c8ea5fa91b4")
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "57910efe-fba2-5c07-8796-7a985ae00836")
 	)
-	(global_label "SPI1_MOSI"
-		(shape input)
+	(label "SPI1_MOSI"
 		(at 332.7400 73.6600 180)
-		(effects (font (size 1.27 1.27)) (justify right))
-		(uuid "5f4ed6f7-0a40-5268-ab47-2c5715af356b")
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "dbcdacab-2a24-56dc-b3aa-7db93ce35f5d")
 	)
 	(no_connect
 		(at 368.3000 78.7400)
@@ -5081,7 +5078,7 @@
 		(fill (type none))
 		(uuid "c9b3280e-6e4e-5440-847d-4fe3334d993d")
 	)
-	(text "6. SWD Header & Optional X-Endstop (DNP)"
+	(text "6. SWD Header & Optional X-Endstop PB2 (DNP)"
 		(exclude_from_sim no)
 		(at 302.54 138.50 0)
 		(effects (font (size 2.2 2.2) (bold yes)) (justify left bottom))
@@ -5356,23 +5353,20 @@
 		(effects (font (size 1.27 1.27)) (justify left bottom))
 		(uuid "305bced2-74be-51dc-9fe2-20f0465d135a")
 	)
-	(global_label "SPI1_SCK"
-		(shape output)
-		(at 246.3800 116.8400 0)
-		(effects (font (size 1.27 1.27)) (justify left))
-		(uuid "ce60369d-17f4-586a-ae40-a4db33671b7d")
+	(label "SPI1_SCK"
+		(at 259.0800 116.8400 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "39db6057-6aaa-59fe-8c7e-9ab95020f4c6")
 	)
-	(global_label "SPI1_MISO"
-		(shape input)
-		(at 246.3800 119.3800 0)
-		(effects (font (size 1.27 1.27)) (justify left))
-		(uuid "aaa6aa63-f657-505c-925f-9c6780a2cb57")
+	(label "SPI1_MISO"
+		(at 259.0800 119.3800 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "8ae92ddd-629f-56d4-8d9c-3d526d25aeb2")
 	)
-	(global_label "SPI1_MOSI"
-		(shape output)
-		(at 246.3800 121.9200 0)
-		(effects (font (size 1.27 1.27)) (justify left))
-		(uuid "6373a689-ab95-5222-be39-fdde56b980b0")
+	(label "SPI1_MOSI"
+		(at 259.0800 121.9200 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "8268af9b-4f01-5bdf-8294-472ddc5ac0fb")
 	)
 	(global_label "PFAN_PWM"
 		(shape output)
@@ -5437,14 +5431,14 @@
 		(effects (font (size 1.27 1.27)) (justify left bottom))
 		(uuid "e75bd352-8f4c-55a8-a72a-e62038c91129")
 	)
-	(global_label "ADS_CS"
+	(global_label "CS1237_SCLK"
 		(shape output)
 		(at 246.3800 162.5600 0)
 		(effects (font (size 1.27 1.27)) (justify left))
 		(uuid "a54238b7-a7a1-5a91-85ba-713f0844f784")
 	)
-	(global_label "ADS_DRDY"
-		(shape input)
+	(global_label "CS1237_DOUT"
+		(shape bidirectional)
 		(at 246.3800 165.1000 0)
 		(effects (font (size 1.27 1.27)) (justify left))
 		(uuid "48102cd5-2a63-53f2-a2f8-2e882615936a")
