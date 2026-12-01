@@ -277,7 +277,7 @@
 	(footprint "can-loveboard:Molex_CLIK-Mate_502584-0260_1x02-1MP_P1.50mm_Vertical"
 		(layer "F.Cu")
 		(uuid "b826a0eb-3f62-5439-b721-1d21c676a69d")
-		(at 113.700 116.500 270)
+		(at 112.600 117.800 270)
 		(path "//24ffb670-ae6b-5827-9dba-b4e1d1d74062/")
 		(sheetname "/")
 		(descr "Molex CLIK-Mate 1.50mm pitch Vertical SMT Receptacle 502584-0260 (verify against Molex 5025840000-SD)")
@@ -336,7 +336,7 @@
 	(footprint "Connector_Molex:Molex_Micro-Fit_3.0_43650-0212_1x02-1MP_P3.00mm_Horizontal"
 		(layer "F.Cu")
 		(uuid "9bf58e34-e3cc-5d90-a22c-fb48e1b2f04c")
-		(at 118.300 107.650 90)
+		(at 118.550 107.400 90)
 		(path "//8a5087d5-ca2c-5fcf-8643-5965c812bf70/")
 		(sheetname "/")
 		(descr "Molex Micro-Fit 3.0 Connector System, 43650-0212 (compatible alternatives: 43650-0213, 43650-0214), 2 Pins per row (https://www.molex.com/pdm_docs/sd/436500212_sd.pdf)")
@@ -2190,7 +2190,7 @@
 	(footprint "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12"
 		(layer "F.Cu")
 		(uuid "7db80b0f-f2c5-5a27-b8a3-b62f2bec99c3")
-		(at 145.000 106.200 180)
+		(at 145.000 106.650 180)
 		(path "//fbf53999-5392-5836-b3b1-dfa0d5263889/")
 		(sheetname "/")
 		(descr "USB Type-C receptacle for USB 2.0 and PD, http://www.krhro.com/uploads/soft/180320/1-1P320120243.pdf")
@@ -2561,16 +2561,332 @@
 		)
 	)
 	)
+	(footprint "LED_SMD:LED_0603_1608Metric"
+		(layer "F.Cu")
+		(uuid "1c0245db-d88e-531e-8788-5ed033a9e4f6")
+		(at 152.200 104.400)
+		(path "//3ec1a579-83a0-5ccf-93f8-ece4241661d9/")
+		(sheetname "/")
+		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
+		(tags "LED")
+		(property "Reference" "D6"
+		(at 0.00 1.50 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+		(property "Value" "GREEN"
+		(at 0 1.43 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	 (hide yes))
+		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+		(start -1.485 -0.735)
+		(end -1.485 0.735)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+		(fp_line
+		(start -1.485 0.735)
+		(end 0.8 0.735)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+		(fp_line
+		(start 0.8 -0.735)
+		(end -1.485 -0.735)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+		(fp_rect
+		(start -1.48 -0.73)
+		(end 1.48 0.73)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+	)
+		(fp_line
+		(start -0.8 -0.1)
+		(end -0.8 0.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+		(fp_line
+		(start -0.8 0.4)
+		(end 0.8 0.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+		(fp_line
+		(start -0.5 -0.4)
+		(end -0.8 -0.1)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+		(fp_line
+		(start 0.8 -0.4)
+		(end -0.5 -0.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+		(fp_line
+		(start 0.8 0.4)
+		(end 0.8 -0.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+		(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 0.4 0.4)
+				(thickness 0.06)
+			)
+		)
+	)
+		(pad "1" smd roundrect
+		(at -0.7875 0)
+		(size 0.875 0.95)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+	 (net 35 "GND") (uuid "2d3eab0d-2f78-575b-8abc-787df09987f7"))
+		(pad "2" smd roundrect
+		(at 0.7875 0)
+		(size 0.875 0.95)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+	 (net 44 "Net-(D6-A)") (uuid "3002b6ea-7cfe-5894-9c75-9a356f14a16d"))
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0603_1608Metric.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+	)
+	(footprint "LED_SMD:LED_0603_1608Metric"
+		(layer "F.Cu")
+		(uuid "7cb381a4-1557-5431-9c86-b3859e5d0533")
+		(at 155.600 104.400)
+		(path "//8a5087d5-ca2c-5fcf-8643-5965c812bf70/")
+		(sheetname "/")
+		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
+		(tags "LED")
+		(property "Reference" "D9"
+		(at 0.00 1.50 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+		(property "Value" "RED"
+		(at 0 1.43 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	 (hide yes))
+		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+		(start -1.485 -0.735)
+		(end -1.485 0.735)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+		(fp_line
+		(start -1.485 0.735)
+		(end 0.8 0.735)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+		(fp_line
+		(start 0.8 -0.735)
+		(end -1.485 -0.735)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+		(fp_rect
+		(start -1.48 -0.73)
+		(end 1.48 0.73)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+	)
+		(fp_line
+		(start -0.8 -0.1)
+		(end -0.8 0.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+		(fp_line
+		(start -0.8 0.4)
+		(end 0.8 0.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+		(fp_line
+		(start -0.5 -0.4)
+		(end -0.8 -0.1)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+		(fp_line
+		(start 0.8 -0.4)
+		(end -0.5 -0.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+		(fp_line
+		(start 0.8 0.4)
+		(end 0.8 -0.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+		(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 0.4 0.4)
+				(thickness 0.06)
+			)
+		)
+	)
+		(pad "1" smd roundrect
+		(at -0.7875 0)
+		(size 0.875 0.95)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+	 (net 46 "Net-(D8-A)") (uuid "b32d1000-d7ee-589d-98dc-dee3f943e983"))
+		(pad "2" smd roundrect
+		(at 0.7875 0)
+		(size 0.875 0.95)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+	 (net 47 "Net-(D9-A)") (uuid "5ab9192e-7546-5332-b77c-447e63266cd6"))
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0603_1608Metric.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+	)
 	(footprint "Button_Switch_SMD:SW_SPST_PTS810"
 		(layer "F.Cu")
 		(uuid "352da88c-49ec-5793-8d8b-7cde0f8b5bfb")
-		(at 154.000 107.700)
+		(at 152.600 110.000 90)
 		(path "//3ec1a579-83a0-5ccf-93f8-ece4241661d9/")
 		(sheetname "/")
 		(descr "C&K Components, PTS 810 Series, Microminiature SMT Top Actuated, http://www.ckswitches.com/media/1476/pts810.pdf")
 		(tags "SPST Button Switch")
 		(property "Reference" "SW1"
-		(at 0.00 -2.60 0)
+		(at -3.90 0.00 0)
 		(layer "F.SilkS")
 		(uuid "478b5506-c7cd-4254-b4be-dfe4b1c92fbf")
 		(effects
@@ -2833,25 +3149,25 @@
 		)
 	)
 		(pad "1" smd rect
-		(at -2.075 -1.075)
+		(at -2.075 -1.075 90)
 		(size 1.05 0.65)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "43974883-b9e0-5e70-a483-6987c7296ce8")
 	 (net 1 "+3V3"))
 		(pad "1" smd rect
-		(at 2.075 -1.075)
+		(at 2.075 -1.075 90)
 		(size 1.05 0.65)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "f5da2d37-a0eb-571e-9e61-2809922393f0")
 	 (net 1 "+3V3"))
 		(pad "2" smd rect
-		(at -2.075 1.075)
+		(at -2.075 1.075 90)
 		(size 1.05 0.65)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "cada6045-3457-57c3-bd6c-a7d9e5fdc4ea")
 	 (net 10 "/2. STM32G0B1CBU6 & LIS2DW12 IMU/BOOT0"))
 		(pad "2" smd rect
-		(at 2.075 1.075)
+		(at 2.075 1.075 90)
 		(size 1.05 0.65)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "d5fa0e81-c1b5-58e9-aebf-2bad539f7700")
@@ -2872,13 +3188,13 @@
 	(footprint "Button_Switch_SMD:SW_SPST_PTS810"
 		(layer "F.Cu")
 		(uuid "d73dfeea-e57b-51b4-94bc-733f8a01eb9a")
-		(at 154.000 112.700)
+		(at 157.000 110.000 90)
 		(path "//3ec1a579-83a0-5ccf-93f8-ece4241661d9/")
 		(sheetname "/")
 		(descr "C&K Components, PTS 810 Series, Microminiature SMT Top Actuated, http://www.ckswitches.com/media/1476/pts810.pdf")
 		(tags "SPST Button Switch")
 		(property "Reference" "SW2"
-		(at -4.20 0.00 0)
+		(at -3.90 0.00 0)
 		(layer "F.SilkS")
 		(uuid "478b5506-c7cd-4254-b4be-dfe4b1c92fbf")
 		(effects
@@ -3141,25 +3457,25 @@
 		)
 	)
 		(pad "1" smd rect
-		(at -2.075 -1.075)
+		(at -2.075 -1.075 90)
 		(size 1.05 0.65)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "ad763c7d-11bb-5d37-9605-c836100bd315")
 	 (net 35 "GND"))
 		(pad "1" smd rect
-		(at 2.075 -1.075)
+		(at 2.075 -1.075 90)
 		(size 1.05 0.65)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "faf076ec-f823-5f3d-a964-a3ed569eea4f")
 	 (net 35 "GND"))
 		(pad "2" smd rect
-		(at -2.075 1.075)
+		(at -2.075 1.075 90)
 		(size 1.05 0.65)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "d752a69c-5e23-5361-99d7-477325d3815a")
 	 (net 14 "/2. STM32G0B1CBU6 & LIS2DW12 IMU/NRST"))
 		(pad "2" smd rect
-		(at 2.075 1.075)
+		(at 2.075 1.075 90)
 		(size 1.05 0.65)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "d85fdbf3-c001-561d-abc0-9b57319defe9")
