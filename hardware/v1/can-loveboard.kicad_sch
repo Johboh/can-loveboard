@@ -47,7 +47,7 @@
 			)
 		)
 	)
-	(text "XT30(2+2) | 5A Fuse + SMBJ28A + AO4407A\nLMR33630ADDAR (24V->5V 3A) | AP2112K-3.3\nTJA1051T/3/1J + PESD1CAN + Split 120R\nFB1/FB2/NT1 Analog Isolation"
+	(text "XT30(2+2) | 5A 0603 Fuse + SMF28A + WSD30L40DN33\nLMR51430XFDDCR (24V->5V 3A) | AP2112K-3.3\nTJA1051TK/3/1J + PESD1CAN + Split 120R\nVertical USB-C (USB4115-03-C) + FB1/FB2/NT1"
 		(exclude_from_sim no)
 		(at 40.00 55.00 0)
 		(effects (font (size 1.6 1.6)) (justify left top))
@@ -80,7 +80,7 @@
 			)
 		)
 	)
-	(text "STM32G0B1CBU6 (UFQFPN-48) | 8MHz HSE\nBOOT0 (PB8) + NRST (PF2) + SWD + LED\nLIS2DW12TR Accelerometer (SPI1)\nOptional Sovol Zero X-Endstop (PB2, DNP)"
+	(text "STM32G0B1CBU6 (UFQFPN-48) | 8MHz HSE\nBOOT0 (PB8) + NRST (PF2) + SWD + LED\nLIS2DW12TR Accelerometer (SPI1)\nOptional X-Endstop (PB2, 3-pin JST-XH, DNP)"
 		(exclude_from_sim no)
 		(at 220.00 55.00 0)
 		(effects (font (size 1.6 1.6)) (justify left top))
@@ -113,7 +113,7 @@
 			)
 		)
 	)
-	(text "ADS1220IPWR Ratiometric Load Cell (J14)\nHotend (J1), Heatbreak (J12) & PCB NTCs\nHall Filament Sensor (J2, A1304ELHLX-T)\nPA3 ADC Tap + TLV3201 -> PB12"
+	(text "ADS1220IRVAR (VQFN-16) Load Cell (J14)\nHotend (J1), Heatbreak (J12) & PCB NTCs\nHall Filament Sensor (J2, A1304ELHLX-T)\nPA3 ADC Tap + TLV3201 -> PB12"
 		(exclude_from_sim no)
 		(at 40.00 140.00 0)
 		(effects (font (size 1.6 1.6)) (justify left top))
@@ -179,7 +179,7 @@
 			)
 		)
 	)
-	(text "24V Heater (P1 43650-0212 + AOD4184A + SS34)\nStock 5V High-Side Print Fan (J5 502584-0360)\nStock 5V High-Side Heatsink Fan (J6 502584-0360)\nExtra 24V 3-Pin High-Side Aux Fan (J11, PB14/PB3)"
+	(text "24V Heater (P1 43650-0212 + WSD4070DN33 + SS34F)\nStock 5V High-Side Print Fan (J5 502584-0360)\nStock 5V High-Side Heatsink Fan (J6 502584-0360)\nExtra 24V 3-Pin High-Side Aux Fan (J11, PB14/PB3)"
 		(exclude_from_sim no)
 		(at 130.00 222.00 0)
 		(effects (font (size 1.6 1.6)) (justify left top))

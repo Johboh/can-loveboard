@@ -23,11 +23,11 @@ All connector part numbers and Pin-1 assignments were verified against Prusa's o
 | `J6` | **Heatsink Fan (5 V, 3-pin)** | `502584-0360` | CLIK-Mate 1.5 Vert 3p | `GND` | `+5V_PWM` (`PA9`) | `HFAN_TACH` (`PB9`) | — |
 
 ### Extra Headers (DNP except USB-C)
-- **`J7` (`XT30PB(2+2)-M`, DNP):** Umbilical `+24V`, `GND`, `CAN_H`, `CAN_L`.
-- **`J8` (`TYPE-C-31-M-12`, SMT):** USB-C for initial Katapult DFU flashing.
+- **`J7` (`XT30PB(2+2)-M`, DNP):** Vertical umbilical `+24V`, `GND`, `CAN_H`, `CAN_L`.
+- **`J8` (`USB4115-03-C`, SMT):** Vertical USB-C for Katapult DFU flashing or native USB Klipper operation (clears Nextruder umbilical clamp).
 - **`J9` (`1.27 mm 1x5`, DNP):** SWD debug/recovery (`3V3`, `SWDIO`, `SWCLK`, `NRST`, `GND`).
-- **`J10` (`B3B-XH-A`, DNP):** Optional 3-pin Sovol Zero X-endstop (`+3V3`, `GND`, `PB2`).
-- **`J11` (`B2B-XH-A`, DNP):** Optional 24 V 2-pin auxiliary fan (`AO3400A` low-side on `PB14`).
+- **`J10` (`B3B-XH-A`, DNP):** Optional 3-pin `2.54 mm` JST-XH X-endstop (`+3V3`, `GND`, `PB2`).
+- **`J11` (`B3B-XH-A`, DNP):** Optional 24 V 3-pin `2.54 mm` JST-XH high-side auxiliary fan + tach (`GND`, `+24V_PWM` via `AO3401A` on `PB14`, `TACH` on `PB3`).
 - **`JP1` (`2.54 mm 1x2`, DNP):** CAN 120 Ω split termination jumper (install on end-of-bus toolhead).
 
 ## Master STM32G0B1CBU6 Pinout
@@ -36,24 +36,26 @@ All connector part numbers and Pin-1 assignments were verified against Prusa's o
 | `PF0`, `PF1` | `HSE_IN`, `HSE_OUT` | `8 MHz` crystal (`3225`) |
 | `PF2` | `NRST` | Reset button (`SW2`) + SWD |
 | `PB8` | `BOOT0` | `10 kΩ` pull-down + DFU recovery button (`SW1`) |
-| `PB0`, `PB1` | `CAN_RX`, `CAN_TX` | `TJA1051T/3/1J` (`FDCAN2`) |
-| `PA11`, `PA12` | `USB_DM`, `USB_DP` | USB-C (`J8`) + `USBLC6-2SC6` |
+| `PB0`, `PB1` | `CAN_RX`, `CAN_TX` | `TJA1051TK/3/1J` (`FDCAN2`) |
+| `PA11`, `PA12` | `USB_DM`, `USB_DP` | Vertical USB-C (`J8`) + `USBLC6-2SC6` |
 | `PA13`, `PA14` | `SWDIO`, `SWCLK` | `J9` (SWD) |
-| `PA5`, `PA6`, `PA7` | `SPI1_SCK/MISO/MOSI` | Shared bus: `LIS2DW12TR` + `ADS1220IPWR` |
+| `PA5`, `PA6`, `PA7` | `SPI1_SCK/MISO/MOSI` | Shared bus: `LIS2DW12TR` + `ADS1220IRVAR` |
 | `PA4` | `ACC_CS` | `LIS2DW12TR` CS |
-| `PB6`, `PB7` | `ADS_CS`, `ADS_DRDY` | `ADS1220IPWR` CS & DRDY |
+| `PB6`, `PB7` | `ADS_CS`, `ADS_DRDY` | `ADS1220IRVAR` CS & DRDY |
 | `PD0`, `PD1`, `PD2` | `E_STEP`, `E_DIR`, `E_EN` | `TMC2209-LA-T` |
 | `PA15` | `E_UART` | `TMC2209` `PDN_UART` via `1 kΩ` |
-| `PB13` | `HEATER_PWM` | `AOD4184A` 24 V heater MOSFET (`P1`) |
+| `PB13` | `HEATER_PWM` | `WSD4070DN33` 24 V heater MOSFET (`P1`) |
 | `PA8`, `PA10` | `PFAN_PWM`, `PFAN_TACH` | 5 V high-side Print Fan (`J5`) |
 | `PA9`, `PB9` | `HFAN_PWM`, `HFAN_TACH` | 5 V high-side Heatsink Fan (`J6`) |
-| `PB14` | `AUXFAN_PWM` | Optional 24 V Aux Fan (`J11`, DNP) |
+| `PB14`, `PB3` | `AUXFAN_PWM`, `AUXFAN_TACH` | Optional 24 V 3-pin high-side Aux Fan (`J11`, DNP) |
 | `PA0`, `PA1`, `PA2` | `TH_HOT`, `TH_HB`, `TH_PCB` | `100 kΩ` NTCs (`4.7 kΩ` 0.1% pull-ups) |
 | `PA3`, `PB12` | `FIL_ANA`, `FIL_TRIG` | Hall filament sensor ADC tap + `TLV3201` comparator |
 | `PB2` | `X_ENDSTOP` | Optional Sovol Zero X-endstop (`J10`, DNP) |
-| `PC13` | `STAT_LED` | Heartbeat / Katapult status LED |
+| `PC13` | `STAT_LED` | Heartbeat / Katapult status LED (`D6`, GREEN) |
 
-## BOM Files
+## Outputs & BOM Files (`v1/bom/`)
+- `v1/bom/can-loveboard_v1_schematic.pdf` — Complete 6-sheet schematic PDF.
+- `v1/bom/can-loveboard_v1_pcb_top.png` — Top-side 3D PCB placement preview.
 - `v1/bom/can-loveboard_jlcpcb_smt_bom.csv` — Ready for JLCPCB Economic PCBA upload (excludes DNP parts).
 - `v1/bom/can-loveboard_hand_solder_dnp_bom.csv` — Hand-solder Molex, XT30, JST, and jumper headers.
 - `v1/bom/can-loveboard_full_bom.csv` — Complete component-by-component reference table.

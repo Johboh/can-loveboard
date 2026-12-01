@@ -10,33 +10,45 @@ Instead of the stock 20+ wire umbilical and MCU-less pass-through board, this PC
 
 Work in progress.
 
-- Schematic (`hardware/v1`): drafted in KiCad 10.0.8, passes ERC.
-- PCB layout: not routed yet.
+- Schematic (`hardware/v1`): drafted in KiCad 10.0.8, passes ERC with 0 errors/warnings.
+- PCB layout (`hardware/v1`): single-sided `F.Cu` placement of all 169 footprints complete (0 courtyard/edge DRC errors); 4-layer routing in progress.
 - Firmware / Kalico config (`config/`): not added yet.
 - Mechanical mounts (Sovol Zero X-carriage / cover): not added yet.
 
 Not yet fabricated or tested on a printer.
 
+![CAN Bus LoveBoard v1 Top Preview](hardware/v1/bom/can-loveboard_v1_pcb_top.png)
+
 ## Overview
 
-- **Umbilical:** 4 wires via `XT30(2+2)` (`24V`, `GND`, `CAN-H`, `CAN-L`)
-- **MCU:** `STM32G0B1CBU6` (FDCAN + USB-C DFU for initial Katapult flash)
-- **Extruder driver:** `TMC2209-LA-T` (single-wire UART)
-- **Load cell ADC:** `ADS1220IPWR` (ratiometric on `3.3V` analog rail, shared `SPI1`)
+- **Umbilical:** 4 wires via vertical `XT30(2+2)` (`24V`, `GND`, `CAN-H`, `CAN-L`), plus vertical USB-C (`USB4115-03-C`) for Katapult DFU flashing or native USB Klipper operation
+- **MCU:** `STM32G0B1CBU6` (`UFQFPN-48`, native FDCAN + USB FS)
+- **Extruder driver:** `TMC2209-LA-T` (single-wire UART, `0.11 Ω` 1 W sense resistors)
+- **Load cell ADC:** `ADS1220IRVAR` (`VQFN-16`, ratiometric on `3.3V` analog rail, shared `SPI1`)
 - **Accelerometer:** `LIS2DW12TR` (shared `SPI1`)
-- **Power:** `LMR33630ADDAR` (24V -> 5V 3A) + `AP2112K-3.3`
-- **Stock Nextruder headers:** Micro-Fit heater (`P1`), hotend/heatbreak NTCs (`J1`, `J12`), Hall filament sensor (`J2`, ADC + `TLV3201` comparator), load cell (`J14`), extruder motor (`J4`), and 5V 3-pin high-side print/heatsink fans (`J5`, `J6`)
-- **Extra optional headers (DNP):** 3-pin X-endstop (`J10`), 24V 2-pin aux fan (`J11`), SWD (`J9`), CAN termination jumper (`JP1`)
-- **Target assembly:** JLCPCB single-sided SMT (4-layer, 1.6 mm, 2 oz outer / 0.5 oz inner, ENIG, components rated >= 105 C), connectors hand-soldered
+- **CAN transceiver:** `TJA1051TK/3/1J` (`HVSON-8`) + `PESD1CAN` + split `120 Ω` termination (`JP1`)
+- **Power:** `LMR51430XFDDCR` (24V -> 5V 3A, 500 kHz FPWM) + `AP2112K-3.3` with USB/5V Schottky diode-OR
+- **Stock Nextruder headers:** Micro-Fit heater (`P1`, `WSD4070DN33`), hotend/heatbreak NTCs (`J1`, `J12`), Hall filament sensor (`J2`, ADC + `TLV3201` comparator), load cell (`J14`), extruder motor (`J4`), and 5V 3-pin high-side print/heatsink fans (`J5`, `J6`)
+- **Extra optional headers (DNP):** 3-pin `2.54 mm` JST-XH X-endstop (`J10`, `PB2`), 3-pin `2.54 mm` JST-XH 24V high-side aux fan + tach (`J11`, `PB14`/`PB3`), `1.27 mm` SWD (`J9`), CAN termination jumper (`JP1`)
+- **Target assembly:** JLCPCB Economic single-sided SMT (4-layer, 1.6 mm, 2 oz outer / 0.5 oz inner, ENIG, components rated ≥ 105 °C), connectors hand-soldered
 
 ## Repository Layout
 
-- `hardware/v1/` - KiCad 10.0.8 project, custom symbols/footprints, schematic PDF, and BOM CSVs (see [hardware/README.md](hardware/README.md) for connector pinouts and MCU pin mapping)
+- `hardware/v1/` - KiCad 10.0.8 project, custom symbols/footprints, schematic PDF, PCB top render, and BOM CSVs (see [hardware/README.md](hardware/README.md) for connector pinouts and MCU pin mapping)
 - `config/` - Kalico / Katapult configuration files (planned)
 
-## Reference & Credits
+## References & Credits
 
-Connector part numbers and pinouts were cross-checked against Prusa Research's published `FDM-MK4-LoveBoard` (CC BY-SA 4.0), `FDM-xBUDDY`, `FDM-XL-MKx-FilamentSens` schematics, and `Prusa-Firmware-Buddy`. All schematics and PCB files in this repository are original designs.
+Connector part numbers, pinouts, fan drive topology, and Nextruder mechanical clearances were cross-checked against Prusa Research's published schematics, firmware, and community CAD assembly. All schematics and PCB files in this repository are original designs.
+
+- **Prusa Schematics (CC BY-SA 4.0):**
+  - [FDM-MK4-LoveBoard-38.pdf](https://www.prusa3d.com/downloads/Electronics_drawings/FDM-MK4-LoveBoard-38.pdf) — Stock Nextruder LoveBoard connector part numbers & Pin-1 assignments (shared across MK4, MK4S, and CORE One)
+  - [FDM-xBUDDY-44.pdf](https://www.prusa3d.com/downloads/Electronics_drawings/FDM-xBUDDY-44.pdf) — Mainboard `extruder` sheet (5 V high-side fan PWM/tach, thermistor, heater, and load cell interface)
+  - [FDM-XL-MKx-FilamentSens-45.pdf](https://www.prusa3d.com/downloads/Electronics_drawings/FDM-XL-MKx-FilamentSens-45.pdf) — Nextruder `A1304ELHLX-T` linear Hall filament sensor schematic
+- **Prusa Firmware:**
+  - [Prusa-Firmware-Buddy](https://github.com/prusa3d/Prusa-Firmware-Buddy) — Hardware pin definitions (`hwio_pindef.h`) and peripheral behavior
+- **Nextruder / CORE One Mechanical CAD:**
+  - [Prusa CORE One L Full CAD Assembly (Printables)](https://www.printables.com/model/1520379-prusa-core-one-l-full-cad-assembly) — Used to verify PCB outline, mounting hole alignment, and connector / umbilical clamp clearances
 
 ## License
 
