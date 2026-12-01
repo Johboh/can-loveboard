@@ -47,6 +47,7 @@ C50,22nF,C_0402_1005Metric,C1532,CL05B223KB5NNNC,Basic,No,TMC2209 Extruder Stepp
 C51,100nF,C_0402_1005Metric,C307331,CL05B104KO5NNNC,Basic,No,Heater & Fans (5V + 24V Aux),5V fan PWM snubber (Prusa C13/C184)
 C52,100nF,C_0402_1005Metric,C307331,CL05B104KO5NNNC,Basic,No,Heater & Fans (5V + 24V Aux),5V fan PWM snubber (Prusa C13/C184)
 C53,100nF 50V,C_0402_1005Metric,C1525,0402B104K500NT,Basic,No,Heater & Fans (5V + 24V Aux),24V aux fan PWM snubber 0402
+C54,100nF,C_0402_1005Metric,C307331,CL05B104KO5NNNC,Basic,No,Heater & Fans (5V + 24V Aux),U10 5V gate driver bypass
 C6,100nF50,C_0402_1005Metric,C1525,0402B104K500NT,Basic,No,"Power, Buck, LDO, USB-C & CAN",Buck bootstrap cap 0402
 C7,22pF,C_0402_1005Metric,C1555,CL05C220JB5NNNC,Basic,No,"Power, Buck, LDO, USB-C & CAN",Buck feedforward C0G
 C8,22uF 16V 0805,C_0805_2012Metric,C258782,GRM21BC81C226ME44L,Extended,No,"Power, Buck, LDO, USB-C & CAN",Buck output 0805
@@ -96,8 +97,8 @@ J9,SWD_1x5,PinHeader_1x05_P1.27mm_Vertical,DNP,1.27mm 1x5 SWD,DNP,Yes,STM32G0B1C
 JP1,CAN_120R_TERM,PinHeader_1x02_P2.54mm_Vertical,DNP,2.54mm 1x2 Jumper,DNP,Yes,"Power, Buck, LDO, USB-C & CAN",Install jumper for 120R bus end
 L1,6.8uH (4030 Shielded),L_Sunlord_SWPA4030S,C62684,SWPA4030S6R8MT,Extended,No,"Power, Buck, LDO, USB-C & CAN",6.8uH 4030 shielded 2.75A Isat 125C
 P1,HEATER (43650-0212),Molex_Micro-Fit_3.0_43650-0212_1x02-1MP_P3.00mm_Horizontal,DNP,43650-0212,DNP,Yes,Heater & Fans (5V + 24V Aux),"Nextruder 24V Heater (1=24V, 2=HEATER_GND)"
-Q1,WSD30L40DN33,Diodes_PowerDI3333-8,C148390,WSD30L40DN33,Extended,No,"Power, Buck, LDO, USB-C & CAN",Reverse-polarity P-FET (-30V -40A DFN3x3)
-Q2,WSD4070DN33,Diodes_PowerDI3333-8,C719095,WSD4070DN33,Extended,No,Heater & Fans (5V + 24V Aux),40V 68A Heater N-MOSFET DFN3x3 (4.5mR)
+Q1,ZD015PG-C,Diodes_PowerDI3333-8,C53433534,ZD015PG-C,Extended,No,"Power, Buck, LDO, USB-C & CAN",Reverse-polarity P-FET (-40V -40A <15mR DFN3x3)
+Q2,WSD4070DN33,Diodes_PowerDI3333-8,C719095,WSD4070DN33,Extended,No,Heater & Fans (5V + 24V Aux),40V 68A Heater N-MOSFET DFN3x3 (4.5mR @ 5V)
 Q3,AO3401A,SOT-23,C15127,AO3401A,Basic,No,Heater & Fans (5V + 24V Aux),5V high-side fan P-MOSFET
 Q4,2N7002W,SOT-323_SC-70,C7420322,2N7002W,Extended,No,Heater & Fans (5V + 24V Aux),3.3V->5V P-FET gate driver SOT-323
 Q5,AO3401A,SOT-23,C15127,AO3401A,Basic,No,Heater & Fans (5V + 24V Aux),5V high-side fan P-MOSFET
@@ -110,13 +111,13 @@ R11,1k,R_0402_1005Metric,C11702,0402WGF1001TCE,Basic,No,STM32G0B1CBU6 MCU & LIS2
 R12,10k,R_0402_1005Metric,C25744,0402WGF1002TCE,Basic,No,STM32G0B1CBU6 MCU & LIS2DW12 IMU,X-endstop pull-up
 R13,100R,R_0402_1005Metric,C25076,0402WGF1000TCE,Basic,No,"ADS1220 Load Cell, NTCs & Hall Sensor",Load cell SIG- filter
 R14,100R,R_0402_1005Metric,C25076,0402WGF1000TCE,Basic,No,"ADS1220 Load Cell, NTCs & Hall Sensor",Load cell SIG+ filter
-R15,4.7k 0.1%,R_0402_1005Metric,C25900,ERA-2AEB472X,Extended,No,"ADS1220 Load Cell, NTCs & Hall Sensor",0.1% thermistor pull-up 0402
-R16,4.7k 0.1%,R_0402_1005Metric,C25900,ERA-2AEB472X,Extended,No,"ADS1220 Load Cell, NTCs & Hall Sensor",0.1% thermistor pull-up 0402
-R17,4.7k 0.1%,R_0402_1005Metric,C25900,ERA-2AEB472X,Extended,No,"ADS1220 Load Cell, NTCs & Hall Sensor",0.1% thermistor pull-up 0402
+R15,4.7k 0.1%,R_0402_1005Metric,C281778,RT0402BRD074K7L,Extended,No,"ADS1220 Load Cell, NTCs & Hall Sensor",0.1% thermistor pull-up 0402
+R16,4.7k 0.1%,R_0402_1005Metric,C281778,RT0402BRD074K7L,Extended,No,"ADS1220 Load Cell, NTCs & Hall Sensor",0.1% thermistor pull-up 0402
+R17,4.7k 0.1%,R_0402_1005Metric,C281778,RT0402BRD074K7L,Extended,No,"ADS1220 Load Cell, NTCs & Hall Sensor",0.1% thermistor pull-up 0402
 R18,10k,R_0402_1005Metric,C25744,0402WGF1002TCE,Basic,No,"ADS1220 Load Cell, NTCs & Hall Sensor",Hall RC filter
 R19,10k,R_0402_1005Metric,C25744,0402WGF1002TCE,Basic,No,"ADS1220 Load Cell, NTCs & Hall Sensor",Comparator IN+ hysteresis leg
-R2,100k,R_0402_1005Metric,C25741,0402WGF1003TCE,Basic,No,"Power, Buck, LDO, USB-C & CAN",Buck RFBT 1% (Vout=4.98V)
-R20,220k,R_0402_1005Metric,C25768,0402WGF2203TCE,Basic,No,"ADS1220 Load Cell, NTCs & Hall Sensor",Comparator ~50mV hysteresis
+R2,75k,R_0402_1005Metric,C25798,0402WGF7502TCE,Basic,No,"Power, Buck, LDO, USB-C & CAN",Buck RFBT 1% Basic (Vout=5.10V)
+R20,1M,R_0402_1005Metric,C26083,0402WGF1004TCE,Basic,No,"ADS1220 Load Cell, NTCs & Hall Sensor",Comparator ~65mV positive-feedback hysteresis (Basic)
 R21,20k,R_0402_1005Metric,C25765,0402WGF2002TCE,Basic,No,"ADS1220 Load Cell, NTCs & Hall Sensor",Vref top (Vref=1.10V)
 R22,10k,R_0402_1005Metric,C25744,0402WGF1002TCE,Basic,No,"ADS1220 Load Cell, NTCs & Hall Sensor",Vref bottom
 R23,10k,R_0402_1005Metric,C25744,0402WGF1002TCE,Basic,No,TMC2209 Extruder Stepper Driver,TMC2209 EN pull-up (safe boot)
@@ -125,10 +126,10 @@ R25,10k,R_0402_1005Metric,C25744,0402WGF1002TCE,Basic,No,TMC2209 Extruder Steppe
 R26,10k,R_0402_1005Metric,C25744,0402WGF1002TCE,Basic,No,TMC2209 Extruder Stepper Driver,VREF divider bottom
 R27,0.11R 1W 1%,R_1206_3216Metric,C27119,RL1206FR-070R11L,Extended,No,TMC2209 Extruder Stepper Driver,TMC2209 Coil A sense
 R28,0.11R 1W 1%,R_1206_3216Metric,C27119,RL1206FR-070R11L,Extended,No,TMC2209 Extruder Stepper Driver,TMC2209 Coil B sense
-R29,100R,R_0402_1005Metric,C25076,0402WGF1000TCE,Basic,No,Heater & Fans (5V + 24V Aux),Heater gate resistor
-R3,13.7k,R_0402_1005Metric,C25754,0402WGF1372TCE,Extended,No,"Power, Buck, LDO, USB-C & CAN",Buck RFBB 1%
-R30,10k,R_0402_1005Metric,C25744,0402WGF1002TCE,Basic,No,Heater & Fans (5V + 24V Aux),Heater gate pull-down
-R31,4.7k,R_0402_1005Metric,C25900,0402WGF4701TCE,Basic,No,Heater & Fans (5V + 24V Aux),Heater LED resistor 0402
+R29,100R,R_0402_1005Metric,C25076,0402WGF1000TCE,Basic,No,Heater & Fans (5V + 24V Aux),Heater 5V gate resistor
+R3,10k,R_0402_1005Metric,C25744,0402WGF1002TCE,Basic,No,"Power, Buck, LDO, USB-C & CAN",Buck RFBB 1% Basic
+R30,10k,R_0402_1005Metric,C25744,0402WGF1002TCE,Basic,No,Heater & Fans (5V + 24V Aux),HEATER_PWM reset-safe pull-down
+R31,20k,R_0402_1005Metric,C25765,0402WGF2002TCE,Basic,No,Heater & Fans (5V + 24V Aux),"Heater LED resistor 0402 Basic (1.1mA, 24mW)"
 R32,100R,R_0402_1005Metric,C25076,0402WGF1000TCE,Basic,No,Heater & Fans (5V + 24V Aux),Aux fan driver gate resistor
 R33,10k,R_0402_1005Metric,C25744,0402WGF1002TCE,Basic,No,Heater & Fans (5V + 24V Aux),Aux fan driver gate pull-down
 R34,100R,R_0402_1005Metric,C25076,0402WGF1000TCE,Basic,No,Heater & Fans (5V + 24V Aux),Driver gate resistor
@@ -148,18 +149,20 @@ R46,100R,R_0402_1005Metric,C25076,0402WGF1000TCE,Basic,No,"ADS1220 Load Cell, NT
 R47,10k,R_0402_1005Metric,C25744,0402WGF1002TCE,Basic,No,Heater & Fans (5V + 24V Aux),24V P-FET gate pull-up to +24V
 R48,20k,R_0402_1005Metric,C25765,0402WGF2002TCE,Basic,No,Heater & Fans (5V + 24V Aux),24V P-FET gate divider bottom (Vgs=-8V)
 R49,1k,R_0402_1005Metric,C11702,0402WGF1001TCE,Basic,No,Heater & Fans (5V + 24V Aux),Aux tach series current limit
-R5,60.4R,R_0402_1005Metric,C25128,0402WGF604JTCE,Extended,No,"Power, Buck, LDO, USB-C & CAN",CAN split term 60.4R 1% 0402
+R5,62R,R_0402_1005Metric,C4962,0402WGF620JTCE,Extended,No,"Power, Buck, LDO, USB-C & CAN",CAN split term 62R 1% 0402 (124R total)
 R50,10k,R_0402_1005Metric,C25744,0402WGF1002TCE,Basic,No,Heater & Fans (5V + 24V Aux),Aux tach pull-up to +3V3
-R6,60.4R,R_0402_1005Metric,C25128,0402WGF604JTCE,Extended,No,"Power, Buck, LDO, USB-C & CAN",CAN split term 60.4R 1% 0402
+R51,100k,R_0402_1005Metric,C25741,0402WGF1003TCE,Basic,No,Heater & Fans (5V + 24V Aux),Q2 gate bleed pull-down
+R6,62R,R_0402_1005Metric,C4962,0402WGF620JTCE,Extended,No,"Power, Buck, LDO, USB-C & CAN",CAN split term 62R 1% 0402 (124R total)
 R8,5.1k,R_0402_1005Metric,C25905,0402WGF5101TCE,Basic,No,"Power, Buck, LDO, USB-C & CAN",USB-C CC1 pull-down
 R9,5.1k,R_0402_1005Metric,C25905,0402WGF5101TCE,Basic,No,"Power, Buck, LDO, USB-C & CAN",USB-C CC2 pull-down
 SW1,BOOT0,SW_SPST_PTS810,C318884,TS-1187A-B-A-B,Basic,No,STM32G0B1CBU6 MCU & LIS2DW12 IMU,USB DFU BOOT0 tactile switch
 SW2,NRST,SW_SPST_PTS810,C318884,TS-1187A-B-A-B,Basic,No,STM32G0B1CBU6 MCU & LIS2DW12 IMU,MCU Reset tactile switch
 TH1,100k NTC (B=4250),R_0402_1005Metric,C77130,NCP15WF104F03RC,Extended,No,"ADS1220 Load Cell, NTCs & Hall Sensor",Onboard PCB temperature NTC 0402 125C
 U1,LMR51430XFDDCR,SOT-23-6,C5219260,LMR51430XFDDCR,Extended,No,"Power, Buck, LDO, USB-C & CAN",36V 3A 500kHz FPWM Sync Buck SOT-23-6
+U10,SN74AHCT1G125DCKR,SOT-353_SC-70-5,C350557,SN74AHCT1G125DCKR,Extended,No,Heater & Fans (5V + 24V Aux),3.3V->5V non-inverting heater gate driver SC-70-5
 U2,AP2112K-3.3TRG1,SOT-23-5,C51118,AP2112K-3.3TRG1,Basic,No,"Power, Buck, LDO, USB-C & CAN",3.3V 600mA LDO (Basic)
 U3,TJA1051TK/3/1J,HVSON-8-1EP_3x3mm_P0.65mm_EP1.6x2.4mm,C2875699,TJA1051TK/3/1J,Extended,No,"Power, Buck, LDO, USB-C & CAN","150C CAN transceiver HVSON-8, 3.3V VIO"
-U4,STM32G0B1CBU6,QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm,C5270156,STM32G0B1CBU6,Extended,No,STM32G0B1CBU6 MCU & LIS2DW12 IMU,ARM Cortex-M0+ 128KB FDCAN
+U4,STM32G0B1CBU6,QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm_ThermalVias,C5270156,STM32G0B1CBU6,Extended,No,STM32G0B1CBU6 MCU & LIS2DW12 IMU,ARM Cortex-M0+ 128KB FDCAN (EP->GND thermal vias)
 U5,LIS2DW12TR,LGA-12_2x2mm_P0.5mm,C189624,LIS2DW12TR,Extended,No,STM32G0B1CBU6 MCU & LIS2DW12 IMU,3-Axis Input Shaper IMU
 U6,ADS1220IRVAR,Texas_RVA_VQFN-16-1EP_3.5x3.5mm_P0.5mm_EP2.14x2.14mm_ThermalVias,C2651338,ADS1220IRVAR,Extended,No,"ADS1220 Load Cell, NTCs & Hall Sensor","24-bit 2kSPS Load Cell ADC VQFN-16, 125C"
 U7,TLV3201AIDBVR,SOT-23-5,C105188,TLV3201AIDBVR,Extended,No,"ADS1220 Load Cell, NTCs & Hall Sensor",Hall comparator (125C)

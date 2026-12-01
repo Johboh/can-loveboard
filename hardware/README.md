@@ -44,7 +44,7 @@ All connector part numbers and Pin-1 assignments were verified against Prusa's o
 | `PB6`, `PB7` | `ADS_CS`, `ADS_DRDY` | `ADS1220IRVAR` CS & DRDY |
 | `PD0`, `PD1`, `PD2` | `E_STEP`, `E_DIR`, `E_EN` | `TMC2209-LA-T` |
 | `PA15` | `E_UART` | `TMC2209` `PDN_UART` via `1 kΩ` |
-| `PB13` | `HEATER_PWM` | `WSD4070DN33` 24 V heater MOSFET (`P1`) |
+| `PB13` | `HEATER_PWM` | `SN74AHCT1G125DCKR` 5 V gate driver → `WSD4070DN33` 24 V heater MOSFET (`P1`) |
 | `PA8`, `PA10` | `PFAN_PWM`, `PFAN_TACH` | 5 V high-side Print Fan (`J5`) |
 | `PA9`, `PB9` | `HFAN_PWM`, `HFAN_TACH` | 5 V high-side Heatsink Fan (`J6`) |
 | `PB14`, `PB3` | `AUXFAN_PWM`, `AUXFAN_TACH` | Optional 24 V 3-pin high-side Aux Fan (`J11`, DNP) |

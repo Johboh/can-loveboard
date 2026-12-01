@@ -47,7 +47,7 @@
 			)
 		)
 	)
-	(text "XT30(2+2) | 5A 0603 Fuse + SMF28A + WSD30L40DN33\nLMR51430XFDDCR (24V->5V 3A) | AP2112K-3.3\nTJA1051TK/3/1J + PESD1CAN + Split 120R\nVertical USB-C (USB4115-03-C) + FB1/FB2/NT1"
+	(text "XT30(2+2) | 5A 0603 Fuse + SMF28A + ZD015PG-C (-40V)\nLMR51430XFDDCR (24V->5.1V 3A) | AP2112K-3.3\nTJA1051TK/3/1J + PESD1CAN + Split 124R (2x62R)\nVertical USB-C (USB4115-03-C) + FB1/FB2/NT1"
 		(exclude_from_sim no)
 		(at 40.00 55.00 0)
 		(effects (font (size 1.6 1.6)) (justify left top))
@@ -179,7 +179,7 @@
 			)
 		)
 	)
-	(text "24V Heater (P1 43650-0212 + WSD4070DN33 + SS34F)\nStock 5V High-Side Print Fan (J5 502584-0360)\nStock 5V High-Side Heatsink Fan (J6 502584-0360)\nExtra 24V 3-Pin High-Side Aux Fan (J11, PB14/PB3)"
+	(text "24V Heater (P1 43650-0212 + SN74AHCT1G125 + WSD4070DN33 + SS34F)\nStock 5V High-Side Print Fan (J5 502584-0360)\nStock 5V High-Side Heatsink Fan (J6 502584-0360)\nExtra 24V 3-Pin High-Side Aux Fan (J11, PB14/PB3)"
 		(exclude_from_sim no)
 		(at 130.00 222.00 0)
 		(effects (font (size 1.6 1.6)) (justify left top))

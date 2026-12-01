@@ -11,7 +11,7 @@ Instead of the stock 20+ wire umbilical and MCU-less pass-through board, this PC
 Work in progress.
 
 - Schematic (`hardware/v1`): drafted in KiCad 10.0.8, passes ERC with 0 errors/warnings.
-- PCB layout (`hardware/v1`): single-sided `F.Cu` placement of all 169 footprints complete (0 courtyard/edge DRC errors); 4-layer routing in progress.
+- PCB layout (`hardware/v1`): single-sided `F.Cu` placement of all 172 footprints complete (0 courtyard/edge/parity DRC errors); 4-layer routing in progress.
 - Firmware / Kalico config (`config/`): not added yet.
 - Mechanical mounts (Sovol Zero X-carriage / cover): not added yet.
 
@@ -28,9 +28,9 @@ Not yet fabricated or tested on a printer.
 - **Extruder driver:** `TMC2209-LA-T` (single-wire UART, `0.11 Ω` 1 W sense resistors)
 - **Load cell ADC:** `ADS1220IRVAR` (`VQFN-16`, ratiometric on `3.3V` analog rail, shared `SPI1`)
 - **Accelerometer:** `LIS2DW12TR` (shared `SPI1`)
-- **CAN transceiver:** `TJA1051TK/3/1J` (`HVSON-8`) + `PESD1CAN` + split `120 Ω` termination (`JP1`)
-- **Power:** `LMR51430XFDDCR` (24V -> 5V 3A, 500 kHz FPWM) + `AP2112K-3.3` with USB/5V Schottky diode-OR
-- **Stock Nextruder headers:** Micro-Fit heater (`P1`, `WSD4070DN33`), hotend/heatbreak NTCs (`J1`, `J12`), Hall filament sensor (`J2`, ADC + `TLV3201` comparator), load cell (`J14`), extruder motor (`J4`), and 5V 3-pin high-side print/heatsink fans (`J5`, `J6`)
+- **CAN transceiver:** `TJA1051TK/3/1J` (`HVSON-8`) + `PESD1CAN` + split `124 Ω` (`2× 62 Ω`) termination (`JP1`)
+- **Power:** `ZD015PG-C` (`-40 V` reverse-polarity P-FET) + `LMR51430XFDDCR` (24V -> 5.1V 3A, 500 kHz FPWM) + `AP2112K-3.3` with USB/5V Schottky diode-OR
+- **Stock Nextruder headers:** Micro-Fit heater (`P1`, `SN74AHCT1G125DCKR` 5V gate driver + `WSD4070DN33`), hotend/heatbreak NTCs (`J1`, `J12`), Hall filament sensor (`J2`, ADC + `TLV3201` comparator), load cell (`J14`), extruder motor (`J4`), and 5V 3-pin high-side print/heatsink fans (`J5`, `J6`)
 - **Extra optional headers (DNP):** 3-pin `2.54 mm` JST-XH X-endstop (`J10`, `PB2`), 3-pin `2.54 mm` JST-XH 24V high-side aux fan + tach (`J11`, `PB14`/`PB3`), `1.27 mm` SWD (`J9`), CAN termination jumper (`JP1`)
 - **Target assembly:** JLCPCB Economic single-sided SMT (4-layer, 1.6 mm, 2 oz outer / 0.5 oz inner, ENIG, components rated ≥ 105 °C), connectors hand-soldered
 
