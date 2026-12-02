@@ -1,26 +1,26 @@
 # Mechanical CAD (`can-loveboard v1` + Sovol Zero Nextruder Mount)
 
 This folder contains:
-1. **2-Piece CNC Aluminum Sovol Zero -> Nextruder Carriage** (uniform **`5.0 mm`** 6061-T6 thickness across both parts so both can be machined together from a single `5.0 mm` plate with zero facing, plus 3D-printable fit-test STLs).
+1. **2-Piece CNC Aluminum Sovol Zero -> Nextruder Carriage** (uniform **`5.0 mm`** `6061-T6` / `6082-T6` thickness across both parts so both can be machined together from a single `5.0 mm` plate with zero facing, plus 3D-printable fit-test STLs).
 2. **Modified Prusa CORE One L / Nextruder Rear Printhead Cover** (`C1L_PRINTHEAD_COVER_REAR_E1_v5`) with precision back-wall cutouts for the `B.Cu` headers on `can-loveboard v1`.
 
 ---
 
-## 1. Sovol Zero -> Nextruder 2-Piece CNC Aluminum Carriage (`5.0 mm` 6061-T6)
+## 1. Sovol Zero -> Nextruder 2-Piece CNC Aluminum Carriage (`5.0 mm` `6061-T6` / `6082-T6`)
 
 ### Files
-- `Sovol_Zero_Nextruder_Mount_P1_FrontPlate.step` / `.stl` - **Part 1:** Main vertical Nextruder, belt-anchor, and X-endstop plate (`72.50 x 48.45 x 5.00 mm`, `31.0 g` in 6061-T6). Oriented flat on XY (`Z = 0..5 mm`, front face up).
-- `Sovol_Zero_Nextruder_Mount_P2_TopBridge.step` / `.stl` - **Part 2:** Top `MGN9H` linear-rail bridge (`43.93 x 24.90 x 5.00 mm`, `13.6 g` in 6061-T6). Oriented flat on XY (`Z = 0..5 mm`, top counterbore face up).
-- `Sovol_Zero_Nextruder_Mount_SinglePlate_5mm_Nested.step` - Both Part 1 and Part 2 nested flat side-by-side (`99.90 x 48.45 x 5.00 mm`, `2.5 mm` gap) to machine both parts in one single-plate setup without extra tool changes.
-- `Sovol_Zero_Nextruder_Mount_Assembly.step` - Assembled Part 1 + Part 2 in Sovol Zero world coordinates (`44.6 g` total in 6061-T6).
+- `Sovol_Zero_Nextruder_Mount_P1_FrontPlate.step` / `.stl` - **Part 1:** Main vertical Nextruder, belt-anchor, and X-endstop plate (`72.50 x 48.45 x 5.00 mm`, `31.0 g` in aluminum). Oriented flat on XY (`Z = 0..5 mm`, front face up).
+- `Sovol_Zero_Nextruder_Mount_P2_TopBridge.step` / `.stl` - **Part 2:** Top `MGN9H` linear-rail bridge (`43.93 x 24.90 x 5.00 mm`, `13.6 g` in aluminum). Oriented flat on XY (`Z = 0..5 mm`, top counterbore face up).
+- `Sovol_Zero_Nextruder_Mount_SinglePlate_5mm_Nested.step` - Both Part 1 and Part 2 nested flat together (`72.50 x 77.35 x 5.00 mm`, `4.00 mm` cutter gap) to machine both parts in one single-plate setup without extra tool changes (fits a `100 x 100 x 5 mm` taped blank or `120 x 100 x 5 mm` clamped blank with a `3.175 mm` endmill).
+- `Sovol_Zero_Nextruder_Mount_Assembly.step` - Assembled Part 1 + Part 2 in Sovol Zero world coordinates (`44.6 g` total in aluminum).
 - `Sovol_Zero_Nextruder_Mount_FitTest_1Piece.stl` - Fused 1-piece STL for quick 3D-printed fit testing before CNC machining.
 - `sovol_mount_preview.png` - Side, front, and top verification overlay against `SOVOL_ZERO_3D.step` and `C1P_Head_assembly_A3_v43.step` (**0 hole-to-hole intersections, 0 3D collisions**, both parked and Y-homed).
 
 ![Sovol Zero Nextruder 2-Piece CNC Mount Verification](sovol_mount_preview.png)
 
 ### Key Design & Clearance Metrics (Verified via 3D B-Rep Collision Check)
-- **Uniform `5.0 mm` 6061-T6 Strength & Simplicity:**
-  - Stock Sovol Zero `extruder_slide_panel` is `3.0 mm` bent metal, and Prusa's stock `drzak_hlavy_A4_v42` is `6.0 mm` plastic. In `6061-T6` aluminum (`69 GPa` modulus), `5.0 mm` thickness is `> 20x` stiffer than the stock plastic carriage, weighs only **`44.6 g` combined**, eliminates all thickness-facing operations, and eliminates rear-side flip pockets on both parts.
+- **Uniform `5.0 mm` `6061-T6` / `6082-T6` Strength & Simplicity:**
+  - Stock Sovol Zero `extruder_slide_panel` is `3.0 mm` bent metal, and Prusa's stock `drzak_hlavy_A4_v42` is `6.0 mm` plastic. In **`6061-T6` or `6082-T6`** aluminum (`69-70 GPa` modulus; `6082-T6` is the standard European structural equivalent to `6061-T6` and machines cleanly with crisp `M3` threads; avoid softer `6060-T6` extrusion alloy), `5.0 mm` thickness is `> 20x` stiffer than the stock plastic carriage, weighs only **`44.6 g` combined**, eliminates all thickness-facing operations, and eliminates rear-side flip pockets on both parts.
 - **Nozzle Position vs. Stock Sovol Zero:**
   - Front-to-back overhang (`Z_front`): `384.82 mm` vs. stock `387.64 mm` (**`2.82 mm` LESS overhang** than stock Sovol Zero, preserving full Y travel and front door clearance at `Y_max`).
   - Vertical nozzle height (`Y_up`): `146.00 mm` vs. stock `130.00 mm` (`+16.0 mm` higher, so `C1L_PRINTHEAD_COVER_REAR`, `CXL_Loveboard_mount`, and the extruder motor all sit cleanly above `MGN9H` and `Part 2`, while the top PTFE fitting at `277.65 mm` stays lower than Sovol's stock motor at `280.26 mm`).
@@ -65,14 +65,14 @@ Before machining aluminum, print either:
 
 ---
 
-### CNC Machining Notes (`5.0 mm` `6061-T6` Aluminum Plate)
+### CNC Machining Notes (`5.0 mm` `6061-T6` / `6082-T6` Aluminum Plate)
 
-Both Part 1 and Part 2 use exact **`5.00 mm`** stock thickness (no facing and no rear flip pockets). All internal corner radii are `>= 2.0 mm`, compatible with `2.0 mm` or `3.175 mm` (`1/8"`) single-flute aluminum endmills, `2.5 mm` drill bits, and `M3` thread mills or hand taps.
+Both Part 1 and Part 2 use exact **`5.00 mm`** stock thickness (no facing and no rear flip pockets). Recommended alloys are **`6061-T6`** or **`6082-T6`** (avoid softer `6060-T6`, which tends to gum up small single-flute bits and yields weaker `M3` threads). All internal corner radii are `>= 2.0 mm`, compatible with `2.0 mm` or `3.175 mm` (`1/8"`) single-flute aluminum endmills, `2.5 mm` drill bits, and `M3` thread mills or hand taps.
 
-1. **Op 1 (Single flat setup on a `5.0 mm` 6061-T6 plate, machining both parts together via `Sovol_Zero_Nextruder_Mount_SinglePlate_5mm_Nested.step` or individually):**
+1. **Op 1 (Single flat setup on a `5.0 mm` `6061-T6` / `6082-T6` plate, machining both parts together via `Sovol_Zero_Nextruder_Mount_SinglePlate_5mm_Nested.step` or individually):**
    - Drill `Ø2.50 mm` through holes on Part 1 (`3x` Nextruder standoffs, `2x` LoveBoard mount, `2x` X-limit switch) and thread-mill or tap `M3`.
    - Bore `Ø3.40 mm` through holes + `Ø5.80 x 2.00 mm` deep low-profile counterbores on Part 1 (`4x` joint screws) and Part 2 (`4x` `MGN9H` screws).
-   - Profile outer contours of Part 1 (`72.50 x 48.45 mm`) and Part 2 (`43.93 x 24.90 mm`). In the nested STEP layout, spacing between parts is `2.50 mm` (suitable for a `2.0 mm` endmill; widen spacing in CAM if using a `3.175 mm` endmill).
+   - Profile outer contours of Part 1 (`72.50 x 48.45 mm`) and Part 2 (`43.93 x 24.90 mm`). In the nested STEP layout (`72.50 x 77.35 x 5.00 mm`), spacing between parts is `4.00 mm` (clears a `3.175 mm` endmill; fits a `100 x 100 x 5 mm` taped blank or `120 x 100 x 5 mm` clamped blank).
 2. **Op 2 (Simple edge drill & tap in a vice; all edge holes sit dead-center at `2.50 mm` from each face):**
    - **Part 1 left & right `5.0 mm` edges:** `2x Ø2.50 mm x 5.5 mm` deep per side (`22.00 mm` apart, `Y_up = 175.70 / 197.70`), thread-mill or tap `M3` for the stock Sovol Zero belt blocks.
    - **Part 2 front `5.0 mm` edge:** `4x Ø2.50 mm x 6.0 mm` deep (`8.48, 18.68, 25.28, 34.98 mm` from the left edge), thread-mill or tap `M3` for the 4 joint screws.
