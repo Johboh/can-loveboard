@@ -11,28 +11,28 @@ Instead of the stock 20+ wire umbilical and MCU-less pass-through board, this PC
 Work in progress.
 
 - Schematic (`hardware/v1`): drafted in KiCad 10.0.8, passes ERC with 0 errors/warnings.
-- PCB layout (`hardware/v1`): single-sided `F.Cu` placement of all 172 footprints and full 4-layer routing complete (`In1.Cu` solid unbroken `GND` plane, `In2.Cu` `+24V` power core + quiet `GNDA` analog island, `F.Cu`/`B.Cu` signals), passing KiCad 10 DRC with **0 errors**, **0 unconnected items**, and **0 schematic parity errors**.
+- PCB layout (`hardware/v1`): single-sided `F.Cu` SMT placement (`159` SMT parts) + `7` manual THT headers (`J7` on `F.Cu` + `6` outward-facing headers on `B.Cu` inside the `+8.90 mm` rear cover cavity) and full 4-layer routing complete (`In1.Cu` 100% solid unbroken `GND` plane, locked `1 oz` high-current power buses, `F.Cu`/`In2.Cu`/`B.Cu` signals), passing KiCad 10 DRC with **0 errors**, **0 unconnected items**, and **0 schematic parity errors**.
 - Firmware / Kalico config (`config/`): not added yet.
 - Mechanical mounts (Sovol Zero X-carriage / cover): not added yet.
 
 Not yet fabricated or tested on a printer.
 
-| Top (`F.Cu` / `F.SilkS`) | Bottom (`B.SilkS` Pinout Legend) |
+| Top (`F.Cu` / Inward Nextruder Side) | Bottom (`B.Cu` / Outward Rear Cover Side) |
 | :---: | :---: |
 | ![CAN Bus LoveBoard v1 Top](hardware/v1/bom/can-loveboard_v1_pcb_top.png) | ![CAN Bus LoveBoard v1 Bottom](hardware/v1/bom/can-loveboard_v1_pcb_bottom.png) |
 
 ## Overview
 
-- **Umbilical:** 4 wires via vertical `XT30(2+2)` (`24V`, `GND`, `CAN-H`, `CAN-L`), plus vertical USB-C (`GT-USB-7051A`) for Katapult DFU flashing or native USB Klipper operation
+- **Umbilical:** 4 wires via vertical `XT30(2+2)` (`24V`, `GND`, `CAN-H`, `CAN-L`) on `F.Cu` in the open Main Cable bay, plus a keyed 4-pin JST-XH USB flashing header (`J8`, `B4B-XH-A`) and `BOOT` jumper (`JP2`) on `B.Cu` for initial Katapult DFU flashing
 - **MCU:** `STM32G0B1CCU7` (`UFQFPN-48`, `256 KB` Flash, `144 KB` RAM, `-40..+105 °C`, native FDCAN + USB FS; pin-compatible with `CBU6`/`CEU6`)
 - **Extruder driver:** `TMC2209-LA-T` (single-wire UART, `0.10 Ω` 1% `1206` Basic sense resistors)
 - **Load cell ADC:** `CS1237` (`SOIC-8`, 24-bit sigma-delta ADC on dedicated `PB6`/`PB7` 2-wire interface, ratiometric on `3.3V` analog rail, `10 nF`/`1 nF` `NP0/C0G` anti-aliasing filter)
 - **Accelerometer:** `LIS2DW12TR-MS` (dedicated local `SPI1` on `PA4–PA7`)
 - **CAN transceiver:** `TJA1051TK/3/1J` (`HVSON-8`) + `H24VNT2B` + selectable `120 Ω` Basic termination (`R5 = 120 Ω`, `R6 = 0 Ω`, `JP1`; pads for optional `C20` split termination)
-- **Power:** `ZD015PG-C` (`-40 V` reverse-polarity P-FET) + `LMR51430XFDDCR` (24V -> 5.1V 3A, 500 kHz FPWM) + `AP2112K-3.3` with USB/5V Schottky diode-OR
-- **Stock Nextruder headers (all 8 Molex SMT populated by JLCPCB):** Micro-Fit heater (`P1`, `SN74AHCT1G125DCKR` 5V gate driver + `WSD4070DN33` + `B5819W` flyback), hotend/heatbreak NTCs (`J1`, `J12`), Hall filament sensor (`J2`, ADC + `LMV321` comparator), load cell (`J14`), extruder motor (`J4`), and 5V 3-pin vertical high-side print/heatsink fans (`J5`, `J6`)
-- **Extra THT headers (included in BOM with LCSC codes; toggle in JLCPCB UI):** vertical inline `XT30PB(2+2)-M` (`J7`), 3-pin `2.54 mm` JST-XH X-endstop (`J10`, `PB2`), 3-pin `2.54 mm` JST-XH 24V high-side aux fan + tach (`J11`, `PB14`/`PB3`), `1.27 mm` SWD (`J9`), CAN termination jumper (`JP1`)
-- **Target assembly:** Single-sided `F.Cu` assembly (`63` unique lines / `169` populated parts: `30` Basic + `7` Preferred + `22` Extended SMT lines + `4` THT lines, `C20` DNP; 4-layer, `1.6 mm`, `1 oz` outer / `0.5 oz` inner, Lead-Free HASL). For JLCPCB Economic PCBA, simply uncheck the 4 THT lines (`J7`, `J9`, `J10`/`J11`, `JP1`) on JLCPCB's BOM review screen and hand-solder them, or leave them enabled under Standard PCBA.
+- **Power:** `ZD015PG-C` (`-40 V` reverse-polarity P-FET) + `LMR51430XFDDCR` (24V -> 5.1V 3A, 500 kHz FPWM, `L1` placed in open left bay clear of Prusa mount plate) + `AP2112K-3.3` with USB/5V Schottky diode-OR
+- **Stock Nextruder headers (all 8 Molex SMT populated by JLCPCB on `F.Cu`):** Micro-Fit heater (`P1`, `SN74AHCT1G125DCKR` 5V gate driver + `WSD4070DN33` + `B5819W` flyback), hotend/heatbreak NTCs (`J1`, `J12`), Hall filament sensor (`J2`, ADC + `LMV321` comparator), load cell (`J14`), extruder motor (`J4`), and 5V 3-pin vertical high-side print/heatsink fans (`J5`, `J6`)
+- **Manual THT headers (`7` parts total, `1` combined LCSC order):** vertical inline `XT30PB(2+2)-M` (`J7`, mounted on `F.Cu` in the open Main Cable bay), plus `6` outward-facing `B.Cu` headers verified inside the `+8.90 mm` stock rear cover cavity: 4-pin `2.50 mm` JST-XH USB flashing (`J8`), `2.54 mm` `BOOT0` DFU jumper (`JP2`), `1.27 mm` SWD (`J9`), `2.54 mm` `120 Ω` CAN jumper (`JP1`), and side-by-side 3-pin `2.50 mm` JST-XH 24V high-side aux fan (`J11`, `PB14`/`PB3`) and X-endstop (`J10`, `PB2`)
+- **Target assembly:** 100% single-sided `F.Cu` JLCPCB **Economic Top-Side SMT PCBA** (`56` unique SMT lines / `159` SMT parts: `28` Basic + `7` Preferred + `21` Extended, `C20` DNP; 4-layer, `1.6 mm`, `1 oz` outer / `0.5 oz` inner, Lead-Free HASL). The `7` hand-soldered THT headers (`5` LCSC lines) are split cleanly into `hardware/v1/fab/can-loveboard_v1_manual_tht_lcsc_bom.csv` to avoid JLCPCB Standard 2-sided THT surcharges.
 
 ## Repository Layout
 

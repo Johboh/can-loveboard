@@ -1,6 +1,7 @@
 Comment,Designator,Footprint,Qty,MPN,LCSC_Ref,Sourcing_Note
 1.27mm 1x5 Header,J9,PinHeader_1x05_P1.27mm_Vertical,1,HX PZ1.27-1x5P ZZ,C22438102,"THT header (uncheck in JLCPCB for Economic SMT-only, or check for Standard PCBA)"
-2.54mm 1x2 Header,JP1,PinHeader_1x02_P2.54mm_Vertical,1,254PZ-1x2P-V,C53055672,"THT header (uncheck in JLCPCB for Economic SMT-only, or check for Standard PCBA)"
+2.54mm 1x2 Header,"JP1,JP2",PinHeader_1x02_P2.54mm_Vertical,2,254PZ-1x2P-V,C53055672,"THT header (uncheck in JLCPCB for Economic SMT-only, or check for Standard PCBA)"
 4.7nF 50V,C20,C_0402_1005Metric,1,0402B472K500NT,C1538,"THT header (uncheck in JLCPCB for Economic SMT-only, or check for Standard PCBA)"
 B3B-XH-A,"J10,J11",JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,2,B3B-XH-A(LF)(SN),C144394,"THT header (uncheck in JLCPCB for Economic SMT-only, or check for Standard PCBA)"
+B4B-XH-A,J8,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,1,B4B-XH-A(LF)(SN),C144395,"THT header (uncheck in JLCPCB for Economic SMT-only, or check for Standard PCBA)"
 XT30PB(2+2)-M,J7,AMASS_XT30PB-2plus2-M_Vertical,1,XT30(2+2)PB-M.G.B,C19268029,"THT header (uncheck in JLCPCB for Economic SMT-only, or check for Standard PCBA)"

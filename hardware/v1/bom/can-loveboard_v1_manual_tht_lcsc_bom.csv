@@ -1,0 +1,6 @@
+Designator,Comment,MPN,LCSC Part #,Qty,Mounting Side,Footprint
+J9,1.27mm 1x5 Header,HX PZ1.27-1x5P ZZ,C22438102,1,"Bottom (B.Cu, Rear Cover Cavity)",PinHeader_1x05_P1.27mm_Vertical
+"JP1,JP2",2.54mm 1x2 Header,254PZ-1x2P-V,C53055672,2,"Bottom (B.Cu, Rear Cover Cavity)",PinHeader_1x02_P2.54mm_Vertical
+"J10,J11",B3B-XH-A,B3B-XH-A(LF)(SN),C144394,2,"Bottom (B.Cu, Rear Cover Cavity)",JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical
+J8,B4B-XH-A,B4B-XH-A(LF)(SN),C144395,1,"Bottom (B.Cu, Rear Cover Cavity)",JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical
+J7,XT30PB(2+2)-M,XT30(2+2)PB-M.G.B,C19268029,1,"Top (F.Cu, Main Cable Bay)",AMASS_XT30PB-2plus2-M_Vertical
