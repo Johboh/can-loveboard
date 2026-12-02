@@ -4,7 +4,8 @@ This folder contains:
 1. **2-Piece CNC Aluminum Sovol Zero -> Nextruder Carriage** in **two uniform plate thicknesses**:
    - [`sovol_zero_mount_5mm/`](sovol_zero_mount_5mm/) - Lightweight **`5.0 mm`** variant (`44.6 g` total, zero rear flip pockets).
    - [`sovol_zero_mount_8mm/`](sovol_zero_mount_8mm/) - Heavy-duty **`8.0 mm`** variant (`70.6 g` total, standard `ISO 4762` `M3` SHCS counterbores, `2.5 mm` walls around every side-edge thread).
-2. **Modified Prusa CORE One L / Nextruder Rear Printhead Cover** (`C1L_PRINTHEAD_COVER_REAR_E1_v5`) with precision back-wall cutouts for the `B.Cu` headers on `can-loveboard v1`.
+2. **Full 3D Assembly Example ([`assembly_example/`](assembly_example/))** - Colored hierarchical AP214 STEP showing the Nextruder + `8.0 mm` CNC mount + `can-loveboard v1` PCB + modified rear cover + MK4S front cooling fitted inside the Sovol Zero gantry and frame.
+3. **Modified Prusa CORE One L / Nextruder Rear Printhead Cover** (`C1L_PRINTHEAD_COVER_REAR_E1_v5`) with precision back-wall cutouts for the `B.Cu` headers on `can-loveboard v1`.
 
 ---
 
@@ -134,7 +135,26 @@ All Makera desktop CNC machines share the same `1/8"` (`3.175 mm`) collet ecosys
 
 ---
 
-## 2. Modified Prusa CORE One L Rear Printhead Cover
+## 2. Full 3D Assembly Example ([`assembly_example/`](assembly_example/))
+
+### Files
+- [`assembly_example/Sovol_Zero_Nextruder_Assembly_Example.step`](assembly_example/Sovol_Zero_Nextruder_Assembly_Example.step) - Instanced, colored AP214 STEP assembly (`~41.5 MB`) organized into 6 named sub-assemblies:
+  1. `01_Sovol_Zero_Frame_And_Gantry` - Sovol Zero frame, motors, Y-rails, X-beam, `MGN9H` block, reused stock belt clamp blocks + `M3x12` screws, and reused stock X-limit switch (stock Sovol extruder removed).
+  2. `02_Sovol_Zero_Nextruder_Mount_8mm` - 2-piece `8.0 mm` CNC aluminum carriage (`Part 1` + `Part 2`).
+  3. `03_Prusa_Nextruder_Core` - Prusa Nextruder heatsink, planetary gearbox, extruder motor, heatsink fan, `3x Sloupek M3x12` standoffs, and `CXL Loveboard mount A4 v11`.
+  4. `04_can_loveboard_v1_PCB` - Full 3D `can-loveboard v1` KiCad PCB seated on the LoveBoard mount (`0` interference with the modified rear cover; all 6 `B.Cu` headers aligned behind the 3 rear cutouts).
+  5. `05_C1L_Rear_Cover_Modified_can_loveboard` - Modified rear printhead cover with the 3 back-wall cutouts.
+  6. `06_MK4S_Front_Cooling_And_Nozzle` - Nextruder nozzle, `fan-shroud-mk4s_r1`, `fan-door-cover_r1`, `fan-case-r2`, `fan-case-cover_r1`, fan-door bracket, and `5020` turbine blower.
+- [`assembly_example/assembly_example_preview.png`](assembly_example/assembly_example_preview.png) - Full side, front, and zoomed toolhead verification views.
+
+![Sovol Zero Nextruder Full Assembly Example](assembly_example/assembly_example_preview.png)
+
+> **Front-Door Clearance Note (MK4S Front Blower):**
+> In the parked X-beam position (`Z_rail = 347.92 mm`, `109.1 mm` forward of `Y_homed`), the angled MK4S front `fan-case-r2` reaches `Z_front = 465.9 mm` (`5.5 mm` behind Sovol Zero's front door seal strip at `Z = 471.4 mm`). With the front door closed, the MK4S front fan nose limits usable front Y travel to `~114.6 mm` from `Y_homed` (the top of the Nextruder fits cleanly under the `Y_up = 303..318 mm` top frame, and rear Y-homing clears with `+36 mm` to spare). Full `152 mm` front Y travel requires either opening the front door or using a lower-profile front cooling shroud/blower.
+
+---
+
+## 3. Modified Prusa CORE One L Rear Printhead Cover
 
 ### Files
 - `C1L_PRINTHEAD_COVER_REAR_E1_v5_can_loveboard.step` - Modified B-Rep STEP solid (exact OpenCASCADE boolean cuts).
