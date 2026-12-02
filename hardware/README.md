@@ -4,7 +4,7 @@ Drop-in CAN bus replacement PCB for the Prusa CORE One / MK4S Nextruder LoveBoar
 
 ## Manufacturing & Design Targets (`v1`)
 - **EDA:** KiCad 10.0.8 (`v1/can-loveboard.kicad_pro`)
-- **Assembly:** Strictly **single-sided** on front side (`F.Cu`), `63` unique lines / `170` total parts (`32` Basic + `7` Preferred + `20` Extended SMT lines + `4` THT lines), **including all 8 stock Nextruder Molex SMT connectors** (`P1`, `J1`, `J2`, `J4`, `J5`, `J6`, `J12`, `J14`). All 5 through-hole headers (`J7`, `J9`, `J10`, `J11`, `JP1`) are populated in the schematic/3D model and included in the JLCPCB BOM with real LCSC codes: uncheck those 4 THT lines in JLCPCB's BOM review screen to stay on **Economic PCBA** (hand-solder THT), or leave them checked under **Standard PCBA**.
+- **Assembly:** Strictly **single-sided** on front side (`F.Cu`), `63` unique lines / `169` populated parts (`30` Basic + `7` Preferred + `22` Extended SMT lines + `4` THT lines, `C20` DNP), **including all 8 stock Nextruder Molex SMT connectors** (`P1`, `J1`, `J2`, `J4`, `J5`, `J6`, `J12`, `J14`). All 5 through-hole headers (`J7`, `J9`, `J10`, `J11`, `JP1`) are populated in the schematic/3D model and included in the JLCPCB BOM with real LCSC codes: uncheck those 4 THT lines in JLCPCB's BOM review screen to stay on **Economic PCBA** (hand-solder THT), or leave them checked under **Standard PCBA**.
 - **Official Footprints & 3D Models:** Custom footprints (`Molex 502584-0260`/`0360` vertical CLIK-Mate `7.40 mm` depth and inline `Amass XT30PB(2+2)-M` `5.20 x 15.50 mm`) match official manufacturer sales drawings (`5025840000-SD` Rev D and Amass `C19268029`), with tracked official `.step` models in `v1/3dmodels/` so every component renders in KiCad 3D and exports to `v1/bom/can-loveboard_v1.step`.
 - **Stackup:** 4-layer, 1.6 mm, 1 oz outer / 0.5 oz inner (`JLC04161H-7628`), Lead-Free HASL finish (`F.Cu` / `GND` / `PWR` / `B.Cu`), Economic PCBA eligible and enables `4 mil` (`0.10 mm`) `0.5 mm`-QFN fanout.
 - **Thermal Rating:** High-temp MCU (`STM32G0B1CCU7`, `-40..+105 °C`), `X7R`/`X6S`/`C0G/NP0` MLCCs (no electrolytics, no `Y5V`/`Z5U`).
@@ -59,5 +59,5 @@ All connector part numbers and Pin-1 assignments were verified against Prusa's o
 - `v1/bom/can-loveboard_v1_pcb_top.png` - Top-side 3D PCB placement & silkscreen preview (all 170 components rendered).
 - `v1/bom/can-loveboard_v1_pcb_bottom.png` - Bottom-side 3D PCB silkscreen & pinout legend preview.
 - `v1/bom/can-loveboard_v1.step` - Full 3D board + component STEP assembly for mechanical CAD clearance checks.
-- `v1/bom/can-loveboard_jlcpcb_smt_bom.csv` - Full JLCPCB BOM (`63` unique lines / `170` total parts: `59` SMT + `4` THT lines; uncheck the 4 THT lines in JLCPCB UI for Economic SMT-only).
+- `v1/bom/can-loveboard_jlcpcb_smt_bom.csv` - Full JLCPCB BOM (`63` unique lines / `169` populated parts: `59` SMT + `4` THT lines, `C20` DNP; uncheck the 4 THT lines in JLCPCB UI for Economic SMT-only).
 - `v1/bom/can-loveboard_full_bom.csv` - Complete component-by-component reference table.

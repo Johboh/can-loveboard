@@ -15182,7 +15182,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1523"
+		(property "LCSC" "C113780"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15194,7 +15194,7 @@
 				)
 			)
 		)
-		(property "MPN" "0402B102K500NT"
+		(property "MPN" "CC0402JRNPO9BN102"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15206,7 +15206,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Basic"
+		(property "JLCPCB_Type" "Extended"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15574,7 +15574,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1523"
+		(property "LCSC" "C113780"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15586,7 +15586,7 @@
 				)
 			)
 		)
-		(property "MPN" "0402B102K500NT"
+		(property "MPN" "CC0402JRNPO9BN102"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15598,7 +15598,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Basic"
+		(property "JLCPCB_Type" "Extended"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -20295,7 +20295,7 @@
 				)
 			)
 		)
-		(property "Value" "49.9R"
+		(property "Value" "120R"
 			(at 0 1.17 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -20329,7 +20329,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25120"
+		(property "LCSC" "C25079"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -20341,7 +20341,7 @@
 				)
 			)
 		)
-		(property "MPN" "0402WGF499JTCE"
+		(property "MPN" "0402WGF1200TCE"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -31305,7 +31305,7 @@
 				)
 			)
 		)
-		(property "Value" "4.7nF"
+		(property "Value" "4.7nF (DNP)"
 			(at 0 1.16 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -31397,7 +31397,7 @@
 				(pins "1" "2")
 			)
 		)
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -0.107836 -0.36)
@@ -32887,13 +32887,13 @@
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/3dmodels/Molex_43650-0212.step"
 			(offset
-				(xyz 0 -4.9 0.61)
+				(xyz 0 4.9 0.61)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz 0 0 180)
 			)
 		)
 	)
@@ -35858,7 +35858,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C57112"
+		(property "LCSC" "C2894187"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -35870,7 +35870,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603B103K500NT"
+		(property "MPN" "0603N103J500CT"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -35882,7 +35882,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Basic"
+		(property "JLCPCB_Type" "Extended"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -40134,7 +40134,7 @@
 				)
 			)
 		)
-		(property "Value" "49.9R"
+		(property "Value" "0R"
 			(at 0 1.17 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -40168,7 +40168,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25120"
+		(property "LCSC" "C17168"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -40180,7 +40180,7 @@
 				)
 			)
 		)
-		(property "MPN" "0402WGF499JTCE"
+		(property "MPN" "0402WGF0000TCE"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -44536,12 +44536,12 @@
 		(uuid "b08f9224-33ad-52c6-868d-117c2b3ea881")
 	)
 	(gr_text "P-FAN"
-		(at 104.7 131.48 0)
+		(at 105.2 132.25 0)
 		(layer "F.SilkS")
 		(uuid "b7309a6a-16d0-5c35-8c62-ebd71d12022a")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 0.72 0.72)
 				(thickness 0.15)
 			)
 		)
