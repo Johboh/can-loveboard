@@ -1,35 +1,58 @@
 # Mechanical CAD (`can-loveboard v1` + Sovol Zero Nextruder Mount)
 
 This folder contains:
-1. **2-Piece CNC Aluminum Sovol Zero -> Nextruder Carriage** (uniform **`5.0 mm`** `6061-T6` / `6082-T6` thickness across both parts so both can be machined together from a single `5.0 mm` plate with zero facing, plus 3D-printable fit-test STLs).
+1. **2-Piece CNC Aluminum Sovol Zero -> Nextruder Carriage** in **two uniform plate thicknesses**:
+   - [`sovol_zero_mount_5mm/`](sovol_zero_mount_5mm/) - Lightweight **`5.0 mm`** variant (`44.6 g` total, zero rear flip pockets).
+   - [`sovol_zero_mount_8mm/`](sovol_zero_mount_8mm/) - Heavy-duty **`8.0 mm`** variant (`70.6 g` total, standard `ISO 4762` `M3` SHCS counterbores, `2.5 mm` walls around every side-edge thread).
 2. **Modified Prusa CORE One L / Nextruder Rear Printhead Cover** (`C1L_PRINTHEAD_COVER_REAR_E1_v5`) with precision back-wall cutouts for the `B.Cu` headers on `can-loveboard v1`.
 
 ---
 
-## 1. Sovol Zero -> Nextruder 2-Piece CNC Aluminum Carriage (`5.0 mm` `6061-T6` / `6082-T6`)
+## 1. Sovol Zero -> Nextruder 2-Piece CNC Aluminum Carriage (`5.0 mm` & `8.0 mm`)
 
-### Files
-- `Sovol_Zero_Nextruder_Mount_P1_FrontPlate.step` / `.stl` - **Part 1:** Main vertical Nextruder, belt-anchor, and X-endstop plate (`72.50 x 48.45 x 5.00 mm`, `31.0 g` in aluminum). Oriented flat on XY (`Z = 0..5 mm`, front face up).
-- `Sovol_Zero_Nextruder_Mount_P2_TopBridge.step` / `.stl` - **Part 2:** Top `MGN9H` linear-rail bridge (`43.93 x 24.90 x 5.00 mm`, `13.6 g` in aluminum). Oriented flat on XY (`Z = 0..5 mm`, top counterbore face up).
-- `Sovol_Zero_Nextruder_Mount_SinglePlate_5mm_Nested.step` - Both Part 1 and Part 2 nested flat together (`72.50 x 77.35 x 5.00 mm`, `4.00 mm` cutter gap) to machine both parts in one single-plate setup without extra tool changes (fits a `100 x 100 x 5 mm` taped blank or `120 x 100 x 5 mm` clamped blank with a `3.175 mm` endmill).
-- `Sovol_Zero_Nextruder_Mount_Assembly.step` - Assembled Part 1 + Part 2 in Sovol Zero world coordinates (`44.6 g` total in aluminum).
-- `Sovol_Zero_Nextruder_Mount_FitTest_1Piece.stl` - Fused 1-piece STL for quick 3D-printed fit testing before CNC machining.
-- `sovol_mount_preview.png` - Side, front, and top verification overlay against `SOVOL_ZERO_3D.step` and `C1P_Head_assembly_A3_v43.step` (**0 hole-to-hole intersections, 0 3D collisions**, both parked and Y-homed).
+### Variant Comparison (`6061-T6` / `6082-T6` Aluminum)
 
-![Sovol Zero Nextruder 2-Piece CNC Mount Verification](sovol_mount_preview.png)
+| Feature | `5.0 mm` Variant (`sovol_zero_mount_5mm/`) | `8.0 mm` Variant (`sovol_zero_mount_8mm/`) |
+|---|---|---|
+| **Part 1 (`FrontPlate`)** | `72.50 x 48.45 x 5.00 mm` (`31.0 g`) | `75.50 x 48.45 x 8.00 mm` (`50.1 g`) |
+| **Part 2 (`TopBridge`)** | `43.93 x 24.90 x 5.00 mm` (`13.6 g`) | `43.93 x 23.40 x 8.00 mm` (`20.5 g`) |
+| **Combined Aluminum Mass** | **`44.6 g`** (lowest inertia) | **`70.6 g`** (highest thread/joint margin) |
+| **Single-Plate Nested Size (`4.0 mm` gap)** | `72.50 x 77.35 x 5.00 mm` | `75.50 x 75.85 x 8.00 mm` |
+| **Nozzle `Z_front` vs. Stock Sovol Zero (`387.64 mm`)** | `384.82 mm` (`-2.82 mm` less overhang) | `386.32 mm` (`-1.32 mm` less overhang) |
+| **Nozzle `Y_up` vs. Stock Sovol Zero (`130.00 mm`)** | `146.00 mm` (`+16.0 mm`) | `149.00 mm` (`+19.0 mm`) |
+| **Counterbore Fasteners (Joint & `MGN9H`)** | Low-profile `M3` (`DIN 7984` / `ISO 7380`, `Ø5.8 x 2.0 mm` c'bore, `3.0 mm` web) | Standard `M3` SHCS (`ISO 4762`, `Ø6.0 x 3.2 mm` c'bore, `4.8 mm` web) |
+| **Wall Around `M3` Side-Edge Threads** | `1.00 mm` per side (tighter; thread-mill or tap carefully) | **`2.50 mm` per side** (very forgiving to drill & tap) |
+| **Rear Flip Pocket on Part 1** | **None** (zero rear flip required) | 2 shallow rear relief steps (`2.0 mm` top LoveBoard clearance + `0.73 mm` X-switch ear clearance) |
+| **3D Audit (`SOVOL_ZERO_3D` + `C1P_Head`)** | `0` hole clashes, `0` 3D collisions | `0` hole clashes, `0` 3D collisions |
 
-### Key Design & Clearance Metrics (Verified via 3D B-Rep Collision Check)
-- **Uniform `5.0 mm` `6061-T6` / `6082-T6` Strength & Simplicity:**
-  - Stock Sovol Zero `extruder_slide_panel` is `3.0 mm` bent metal, and Prusa's stock `drzak_hlavy_A4_v42` is `6.0 mm` plastic. In **`6061-T6` or `6082-T6`** aluminum (`69-70 GPa` modulus; `6082-T6` is the standard European structural equivalent to `6061-T6` and machines cleanly with crisp `M3` threads; avoid softer `6060-T6` extrusion alloy), `5.0 mm` thickness is `> 20x` stiffer than the stock plastic carriage, weighs only **`44.6 g` combined**, eliminates all thickness-facing operations, and eliminates rear-side flip pockets on both parts.
-- **Nozzle Position vs. Stock Sovol Zero:**
-  - Front-to-back overhang (`Z_front`): `384.82 mm` vs. stock `387.64 mm` (**`2.82 mm` LESS overhang** than stock Sovol Zero, preserving full Y travel and front door clearance at `Y_max`).
-  - Vertical nozzle height (`Y_up`): `146.00 mm` vs. stock `130.00 mm` (`+16.0 mm` higher, so `C1L_PRINTHEAD_COVER_REAR`, `CXL_Loveboard_mount`, and the extruder motor all sit cleanly above `MGN9H` and `Part 2`, while the top PTFE fitting at `277.65 mm` stays lower than Sovol's stock motor at `280.26 mm`).
-  - Horizontal center (`X`): `30.50 mm` (places the right Nextruder standoff holes at `X = 58.50 mm`, keeping solid aluminum walls clear of the `5.5 mm`-deep right belt-clamp M3 threads with **zero cross-hole interference**).
-- **Zero Rear Y-Homing Collisions:**
-  - At `Y_homed` (X-beam rear touching the Sovol Zero Y-limit switch at `Z = 231.36 mm`), `can-loveboard` + modified rear cover sit cleanly above Sovol's `back middle profile` (`Y_up = 151..166 mm`) and `+36 mm` in front of `back top profile` (`Z = 189.9 mm`).
+### Files in Each Variant Subfolder (`sovol_zero_mount_5mm/` & `sovol_zero_mount_8mm/`)
+- `*_P1_FrontPlate.step` / `.stl` - Part 1 oriented flat on XY (front face up).
+- `*_P2_TopBridge.step` / `.stl` - Part 2 oriented flat on XY (top `MGN9H` counterbore face up).
+- `*_SinglePlate_Nested.step` - Both Part 1 and Part 2 nested flat together (`4.00 mm` gap) for single-plate machining in one setup.
+- `*_Assembly.step` - Assembled Part 1 + Part 2 in Sovol Zero world coordinates.
+- `*_FitTest_1Piece.stl` - Fused 1-piece STL for quick 3D-printed fit testing before machining aluminum.
+- `sovol_mount_*_preview.png` - Side, front, and top verification overlay against `SOVOL_ZERO_3D.step` and `C1P_Head_assembly_A3_v43.step`.
+
+| `5.0 mm` Variant Verification | `8.0 mm` Variant Verification |
+| :---: | :---: |
+| ![5mm Mount Verification](sovol_zero_mount_5mm/sovol_mount_5mm_preview.png) | ![8mm Mount Verification](sovol_zero_mount_8mm/sovol_mount_8mm_preview.png) |
+
+---
+
+### Recommended Aluminum Alloy & Ideal Stock Size (`10 mm` Increments)
+
+- **Recommended Alloys:** **`6061-T6`** or **`6082-T6`** (`6082-T6` is the standard European structural equivalent to `6061-T6`, breaks chips cleanly, and holds crisp `M3` threads). Avoid softer architectural `6060-T6`, which tends to gum up small single-flute bits and strips `M3` threads more easily.
+- **Best Stock Sizes (when picking freely in `10 mm` steps, to machine BOTH Part 1 and Part 2 together on one plate with a `3.175 mm` / `1/8"` endmill):**
+  - **Superglue + painter's tape workholding:** **`100 x 100 x 5 mm`** (or **`100 x 100 x 8 mm`**) - gives `~11-14 mm` perimeter margin on all four sides around the `~75 x 77 mm` nested layout with minimal material waste.
+  - **Toe/step clamp workholding (recommended universal blank size):** **`120 x 100 x 5 mm`** (or **`120 x 100 x 8 mm`**) - gives `~22-24 mm` clamping zones on the left and right edges plus `~11-12 mm` top/bottom margin (also cuts cleanly from standard `100 mm`-wide flat bar stock).
+
+---
+
+### Key Design & Clearance Notes
+- **Zero Rear Y-Homing Collisions:** At `Y_homed` (X-beam rear touching the Sovol Zero Y-limit switch at `Z = 231.36 mm`), `can-loveboard` + modified rear cover sit cleanly above Sovol's `back middle profile` (`Y_up = 151..166 mm`) and `+36 mm` in front of `back top profile` (`Z = 189.9 mm`).
 - **Stock Sovol Zero Hardware Reused Unchanged:**
-  - **2x Stock Belt Clamp Blocks (`JXHSV05P-06025-d`):** Bolt directly to the left (`X = 23.52`) and right (`X = 67.45`) `5.0 mm` side faces of Part 1 (`2x M3` tapped holes per side, `5.5 mm` deep, centered dead-middle at `Z = 365.32`, `Y_up = 175.70 / 197.70`), keeping factory CoreXY belt planes and tension untouched.
-  - **Stock X-Limit Switch (`JXHMP4602-12019-g`):** Bolts flat against the rear face of Part 1's lower-left ear (`2x Ø2.50 mm` holes, `9.50 mm` vertical spacing at `(22.55, 152.90)` and `(22.58, 143.40)`), triggering the factory `X = 0` plane with a short wire run to `J10` (`ENDSTOP`) on `can-loveboard`.
+  - **2x Stock Belt Clamp Blocks (`JXHSV05P-06025-d`):** Bolt directly to the left (`X = 23.52`) and right (`X = 67.45`) side faces of Part 1 (`2x M3` tapped holes per side, `5.5 mm` deep, centered dead-middle on the plate thickness at `Z = 365.32`, `Y_up = 175.70 / 197.70`), keeping factory CoreXY belt planes and tension untouched.
+  - **Stock X-Limit Switch (`JXHMP4602-12019-g`):** Bolts to the rear of Part 1's lower-left ear (`2x Ø2.50 mm` holes, `9.50 mm` vertical spacing at `(22.55, 152.90)` and `(22.58, 143.40)`), triggering the factory `X = 0` plane with a short wire run to `J10` (`ENDSTOP`) on `can-loveboard`.
 
 ---
 
@@ -45,37 +68,69 @@ Download from [Prusa MK4S/MK3.9S Printable Parts (Printables #451500)](https://w
 - **MK4S high-flow `fan-shroud`** (`fan-shroud-mk4s`, **must be printed in PCCF, ASA, or ABS** due to nozzle proximity).
 - **MK4S front print-fan holder / `fan-door-cover`** (PETG, ASA, or PCCF) that mounts the `5 V` MK4S high-flow blower to the Nextruder heatsink.
 
-*(Printables #451500 contains the full MK4S extruder folder; only the print-fan shroud and front fan holder/door parts are needed when keeping the stock Nextruder core and `CXL_Loveboard_mount`.)*
-
 ---
 
 ### Hardware List (Carriage Assembly)
-- **Part 1 <-> Part 2 joint:** `4x M3x10` low-profile SHCS (`DIN 7984`, `2.0 mm` head) or `ISO 7380` button-head screws (recessed flush in `Ø5.80 x 2.00 mm` counterbores, leaving `3.00 mm` aluminum web).
-- **Part 2 -> `MGN9H` rail block:** `4x M3x6` or `M3x8` low-profile SHCS (`DIN 7984`) or `ISO 7380` button-head screws (recessed flush in `Ø5.80 x 2.00 mm` counterbores, leaving `3.00 mm` aluminum web).
+- **Part 1 <-> Part 2 joint:**
+  - `5.0 mm` variant: `4x M3x10` low-profile SHCS (`DIN 7984`) or `ISO 7380` button-head screws.
+  - `8.0 mm` variant: `4x M3x10` or `M3x12` standard SHCS (`ISO 4762`).
+- **Part 2 -> `MGN9H` rail block:**
+  - `5.0 mm` variant: `4x M3x6` or `M3x8` low-profile SHCS (`DIN 7984`) or `ISO 7380` button-head screws.
+  - `8.0 mm` variant: `4x M3x10` standard SHCS (`ISO 4762`).
 - **Stock Sovol Zero parts reused:** `2x` belt clamp blocks (`JXHSV05P-06025-d`) + `4x M3x12` SHCS, `1x` X-limit switch (`JXHMP4602-12019-g`) + mounting screws (`M3` tapped or `M2.5` + nut).
-- **Stock Prusa Nextruder parts reused:** `3x` `Sloupek M3x12` stainless hex standoffs (`4.5 mm` male M3 thread sits flush inside the `5.0 mm` plate) + `3x M3x10` heatsink screws, `2x M3x10` screws for `CXL_Loveboard_mount_A4_v11`, plus the MK4S high-flow fan & shroud fasteners.
+- **Stock Prusa Nextruder parts reused:** `3x` `Sloupek M3x12` stainless hex standoffs + `3x M3x10` heatsink screws, `2x M3x10` screws for `CXL_Loveboard_mount_A4_v11`, plus the MK4S high-flow fan & shroud fasteners.
 
 ---
 
 ### 3D-Printed Fit Test (Before CNC Machining)
 Before machining aluminum, print either:
-- **`Sovol_Zero_Nextruder_Mount_FitTest_1Piece.stl`** (single fused part for the fastest verification of `MGN9H` holes, belt alignment, X-limit switch triggering, Nextruder standoffs, rear cover clearance, and Y-homing clearance), **OR**
-- **`Sovol_Zero_Nextruder_Mount_P1_FrontPlate.stl` + `Sovol_Zero_Nextruder_Mount_P2_TopBridge.stl`** separately to verify the 2-piece bolted joint as well.
+- **`*_FitTest_1Piece.stl`** (single fused part for the fastest verification of `MGN9H` holes, belt alignment, X-limit switch triggering, Nextruder standoffs, rear cover clearance, and Y-homing clearance), **OR**
+- **`*_P1_FrontPlate.stl` + `*_P2_TopBridge.stl`** separately to verify the 2-piece bolted joint as well.
 - Suggested test-print settings: PLA or PETG, `0.20 mm` layer height, `3` perimeters, `20%` infill.
 
 ---
 
-### CNC Machining Notes (`5.0 mm` `6061-T6` / `6082-T6` Aluminum Plate)
+### Step-by-Step CNC Operation Sequence
 
-Both Part 1 and Part 2 use exact **`5.00 mm`** stock thickness (no facing and no rear flip pockets). Recommended alloys are **`6061-T6`** or **`6082-T6`** (avoid softer `6060-T6`, which tends to gum up small single-flute bits and yields weaker `M3` threads). All internal corner radii are `>= 2.0 mm`, compatible with `2.0 mm` or `3.175 mm` (`1/8"`) single-flute aluminum endmills, `2.5 mm` drill bits, and `M3` thread mills or hand taps.
+Every internal corner radius is `>= 2.0 mm` and all holes use a single unified `M3` fastener size (`Ø2.50 mm` tap pilot / `Ø3.40 mm` clearance / `Ø5.8-6.0 mm` counterbore).
 
-1. **Op 1 (Single flat setup on a `5.0 mm` `6061-T6` / `6082-T6` plate, machining both parts together via `Sovol_Zero_Nextruder_Mount_SinglePlate_5mm_Nested.step` or individually):**
-   - Drill `Ø2.50 mm` through holes on Part 1 (`3x` Nextruder standoffs, `2x` LoveBoard mount, `2x` X-limit switch) and thread-mill or tap `M3`.
-   - Bore `Ø3.40 mm` through holes + `Ø5.80 x 2.00 mm` deep low-profile counterbores on Part 1 (`4x` joint screws) and Part 2 (`4x` `MGN9H` screws).
-   - Profile outer contours of Part 1 (`72.50 x 48.45 mm`) and Part 2 (`43.93 x 24.90 mm`). In the nested STEP layout (`72.50 x 77.35 x 5.00 mm`), spacing between parts is `4.00 mm` (clears a `3.175 mm` endmill; fits a `100 x 100 x 5 mm` taped blank or `120 x 100 x 5 mm` clamped blank).
-2. **Op 2 (Simple edge drill & tap in a vice; all edge holes sit dead-center at `2.50 mm` from each face):**
-   - **Part 1 left & right `5.0 mm` edges:** `2x Ø2.50 mm x 5.5 mm` deep per side (`22.00 mm` apart, `Y_up = 175.70 / 197.70`), thread-mill or tap `M3` for the stock Sovol Zero belt blocks.
-   - **Part 2 front `5.0 mm` edge:** `4x Ø2.50 mm x 6.0 mm` deep (`8.48, 18.68, 25.28, 34.98 mm` from the left edge), thread-mill or tap `M3` for the 4 joint screws.
+1. **Op 1 - Primary Flat Face (Both Part 1 & Part 2 together on one plate using `*_SinglePlate_Nested.step`):**
+   - Clamp or tape a `100 x 100` or `120 x 100 mm` plate (`5.0 mm` or `8.0 mm` thick) flat on the spoilboard/fixture plate with zero thickness facing needed.
+   - Drill/bore all `Ø2.50 mm` through holes on Part 1 (`3x` Nextruder standoffs, `2x` LoveBoard mount, `2x` X-limit switch) and thread-mill (or hand-tap later) `M3`.
+   - Bore all `Ø3.40 mm` through holes and counterbores on Part 1 (`4x` joint holes) and Part 2 (`4x` `MGN9H` holes).
+   - Chamfer top hole edges (`0.2-0.3 mm`), then run the outer 2D contour cutouts for both Part 1 and Part 2 (use holding tabs or bolt through the cleared holes into a sacrificial fixture).
+2. **Op 2 - Part 1 Rear Relief Steps (`8.0 mm` variant ONLY; skip completely on `5.0 mm` variant):**
+   - Flip Part 1 `180°` (rear face up) in a vice or soft jaws and probe the corner.
+   - Mill the `2.00 mm` deep LoveBoard clearance step across the top rear (`Y_up >= 206.25 mm`, leaving `6.00 mm` wall) and the `0.73 mm` deep X-switch relief step on the lower-left ear (`Y_up <= 160.00 mm`).
+3. **Op 3 - Part 1 Left Side Edge (Belt Clamp Holes):**
+   - Stand Part 1 vertically in a vice with the **left `44 mm`-span side edge** (`X = 23.52`) facing up, leveled on parallels.
+   - Probe the exact thickness centerline (`2.50 mm` from each face on `5 mm` plate, `4.00 mm` on `8 mm` plate).
+   - Drill `2x Ø2.50 mm x 5.5 mm` deep (`22.00 mm` apart), chamfer, and thread-mill or hand-tap `M3`.
+4. **Op 4 - Part 1 Right Side Edge (Rotate `180°` in Vice):**
+   - Rotate Part 1 `180°` so the **right side edge** (`X = 67.45`) faces up on parallels.
+   - Probe centerline and drill `2x Ø2.50 mm x 5.5 mm` deep (`22.00 mm` apart), chamfer, and thread-mill or hand-tap `M3`.
+5. **Op 5 - Part 2 Front Mating Edge (Rotate Edge Up in Vice):**
+   - Stand Part 2 vertically in a vice with the **front `43.93 mm` mating edge** facing up (the edge closer to the `MGN9H` front holes).
+   - Probe the thickness centerline (`2.50 mm` on `5 mm` plate, `4.00 mm` on `8 mm` plate).
+   - Drill `4x Ø2.50 mm x 6.0 mm` deep (`8.48, 18.68, 25.28, 34.98 mm` from the left edge), chamfer, and thread-mill or hand-tap `M3`.
+
+---
+
+### Makera CNC Section (Carvera / Carvera Air / Z1) - Recommended Operations & Endmills
+
+All Makera desktop CNC machines share the same `1/8"` (`3.175 mm`) collet ecosystem and standard metal bit kit. The operations below are tailored directly to Makera's standard aluminum tooling on `6061-T6` / `6082-T6`:
+
+| Operation | Recommended Makera Bit | Practical Strategy Notes (`6061-T6` / `6082-T6`) |
+|---|---|---|
+| **Outer Contours & `8 mm` Rear Steps** | **Single-Flute 'O' Metal Bit `3.175 x 12 mm`** | Use adaptive / helical entry (`2°` ramp), shallow axial DOC (`0.20-0.30 mm`), `25-35%` stepover (`~0.8-1.1 mm`), and a light `0.10 mm` radial spring finishing pass. Leave `3-4` tabs (`0.8 mm` tall) on Op 1 cutouts. |
+| **Tight Counterbores (`Ø5.8-6.0 mm`) & `Ø3.4 mm` Holes** | **Single-Flute 'O' Metal Bit `2.0 x 8 mm`** | Helical bore `Ø3.40 mm` holes (`0.15-0.20 mm` pitch per rev) and circular-pocket counterbores (`Ø5.80 x 2.00 mm` for `5 mm` or `Ø6.00 x 3.20 mm` for `8 mm`) with a light spring finish pass for crisp screw seating. |
+| **`M3` Tap Pilot Holes (`Ø2.50 mm`)** | **TiN Coating Drill Bit `2.5 mm`** *(or helical bore w/ `2.0 x 8 mm`)* | Peck drill (`0.5-1.0 mm` peck depth, full retract) to evacuate aluminum chips cleanly, especially on blind `5.5-6.0 mm` side-edge holes in Ops 3-5. |
+| **`M3` Internal Threads** | **Thread Milling Bit `M3 (d2.4 mm) x 9 mm`** *(or manual `M3x0.5` tap)* | Climb-mill from bottom up in `2-3` radial passes (`0.50 mm` pitch) for smooth, zero-breakage `M3` threads in aluminum. Alternatively, hand-tap after Op 5 using cutting oil/WD-40 (`1/2` turn in, `1/4` turn back). |
+| **Edge Deburring & Hole Lead-In** | **Chamfering Bit `90°`** | Run a `0.25-0.30 mm` chamfer pass on all top contours and drilled holes before thread milling so screws start cleanly and edges are safe to handle. |
+
+**General Makera Aluminum Tips:**
+- **Chip evacuation:** Keep air assist/vacuum running and apply a light mist/spritz of IPA or WD-40 during slotting and blind drilling to prevent Built-Up Edge (BUE) on single-flute cutters.
+- **Workholding for Ops 3-5:** Use a low-profile precision vice with step parallels so the `5.0 mm` / `8.0 mm` edge sits dead-level and protrudes only `~2-3 mm` above the jaws for maximum rigidity.
 
 ---
 
