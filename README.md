@@ -12,8 +12,8 @@ Work in progress.
 
 - Schematic (`hardware/v1`): drafted in KiCad 10.0.8, passes ERC with 0 errors/warnings.
 - PCB layout (`hardware/v1`): single-sided `F.Cu` SMT placement (`159` SMT parts) + `7` manual THT headers (`J7` on `F.Cu` + `6` outward-facing headers on `B.Cu` inside the `+8.90 mm` rear cover cavity) and full 4-layer routing complete (`In1.Cu` 100% solid unbroken `GND` plane, locked `1 oz` high-current power buses, `F.Cu`/`In2.Cu`/`B.Cu` signals), passing KiCad 10 DRC with **0 errors**, **0 unconnected items**, and **0 schematic parity errors**.
-- Firmware / Kalico config (`config/`): not added yet.
-- Mechanical mounts (Sovol Zero X-carriage / cover): not added yet.
+- Firmware / Klipper & Kalico config (`config/`): Katapult + Klipper/Kalico `make menuconfig` guide ([config/README.md](config/README.md)) and netlist-verified sample toolhead config ([config/toolhead.cfg](config/toolhead.cfg)) added.
+- Mechanical CAD (`cad/`): modified `C1L_PRINTHEAD_COVER_REAR_E1_v5` rear cover STEP/STL with backside connector cutouts ([cad/README.md](cad/README.md)) added; printer-specific X-carriage mount not added yet.
 
 Not yet fabricated or tested on a printer.
 
@@ -36,8 +36,9 @@ Not yet fabricated or tested on a printer.
 
 ## Repository Layout
 
-- `hardware/v1/` - KiCad 10.0.8 project, custom symbols/footprints, official manufacturer 3D STEP models (`3dmodels/`), schematic PDF, full board 3D STEP (`bom/can-loveboard_v1.step`), PCB renders, and BOM CSVs (see [hardware/README.md](hardware/README.md) for connector pinouts and MCU pin mapping)
-- `config/` - Kalico / Katapult configuration files (planned)
+- `hardware/v1/` - KiCad 10.0.8 project, custom symbols/footprints, official manufacturer 3D STEP models (`3dmodels/`), schematic PDF, full board 3D STEP (`bom/can-loveboard_v1.step`), PCB renders, BOM CSVs, and JLCPCB manufacturing package (`fab/`) (see [hardware/README.md](hardware/README.md) for connector pinouts and MCU pin mapping)
+- `cad/` - Modified Prusa CORE One L rear printhead cover (`STEP` & `STL`) with backside connector cutouts (see [cad/README.md](cad/README.md))
+- `config/` - Katapult & Klipper/Kalico `make menuconfig` / flashing guide and netlist-verified sample `toolhead.cfg` (see [config/README.md](config/README.md))
 
 ## References & Credits
 
