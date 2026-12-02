@@ -31,12 +31,12 @@ Not yet fabricated or tested on a printer.
 - **CAN transceiver:** `TJA1051TK/3/1J` (`HVSON-8`) + `H24VNT2B` + split `100 Ω` (`2× 49.9 Ω` Basic) termination (`JP1`)
 - **Power:** `ZD015PG-C` (`-40 V` reverse-polarity P-FET) + `LMR51430XFDDCR` (24V -> 5.1V 3A, 500 kHz FPWM) + `AP2112K-3.3` with USB/5V Schottky diode-OR
 - **Stock Nextruder headers (all 8 Molex SMT populated by JLCPCB):** Micro-Fit heater (`P1`, `SN74AHCT1G125DCKR` 5V gate driver + `WSD4070DN33` + `B5819W` flyback), hotend/heatbreak NTCs (`J1`, `J12`), Hall filament sensor (`J2`, ADC + `LMV321` comparator), load cell (`J14`), extruder motor (`J4`), and 5V 3-pin vertical high-side print/heatsink fans (`J5`, `J6`)
-- **Extra optional THT headers (DNP):** vertical `XT30(2+2)` (`J7`), 3-pin `2.54 mm` JST-XH X-endstop (`J10`, `PB2`), 3-pin `2.54 mm` JST-XH 24V high-side aux fan + tach (`J11`, `PB14`/`PB3`), `1.27 mm` SWD (`J9`), CAN termination jumper (`JP1`)
-- **Target assembly:** 100% JLCPCB Economic single-sided SMT (`59` unique lines: `32` Basic + `7` Preferred + `20` Extended, `165` parts including all 8 stock Molex SMT connectors; 4-layer, `1.6 mm`, `1 oz` outer / `0.5 oz` inner, Lead-Free HASL); only the 5 through-hole headers (`J7`, `J9`, `J10`, `J11`, `JP1`) are hand-soldered
+- **Extra THT headers (included in BOM with LCSC codes; toggle in JLCPCB UI):** vertical inline `XT30PB(2+2)-M` (`J7`), 3-pin `2.54 mm` JST-XH X-endstop (`J10`, `PB2`), 3-pin `2.54 mm` JST-XH 24V high-side aux fan + tach (`J11`, `PB14`/`PB3`), `1.27 mm` SWD (`J9`), CAN termination jumper (`JP1`)
+- **Target assembly:** Single-sided `F.Cu` assembly (`63` unique lines / `170` total parts: `32` Basic + `7` Preferred + `20` Extended SMT lines + `4` THT lines; 4-layer, `1.6 mm`, `1 oz` outer / `0.5 oz` inner, Lead-Free HASL). For JLCPCB Economic PCBA, simply uncheck the 4 THT lines (`J7`, `J9`, `J10`/`J11`, `JP1`) on JLCPCB's BOM review screen and hand-solder them, or leave them enabled under Standard PCBA.
 
 ## Repository Layout
 
-- `hardware/v1/` - KiCad 10.0.8 project, custom symbols/footprints, schematic PDF, PCB top render, and BOM CSVs (see [hardware/README.md](hardware/README.md) for connector pinouts and MCU pin mapping)
+- `hardware/v1/` - KiCad 10.0.8 project, custom symbols/footprints, official manufacturer 3D STEP models (`3dmodels/`), schematic PDF, full board 3D STEP (`bom/can-loveboard_v1.step`), PCB renders, and BOM CSVs (see [hardware/README.md](hardware/README.md) for connector pinouts and MCU pin mapping)
 - `config/` - Kalico / Katapult configuration files (planned)
 
 ## References & Credits

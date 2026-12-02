@@ -4,7 +4,8 @@ Drop-in CAN bus replacement PCB for the Prusa CORE One / MK4S Nextruder LoveBoar
 
 ## Manufacturing & Design Targets (`v1`)
 - **EDA:** KiCad 10.0.8 (`v1/can-loveboard.kicad_pro`)
-- **Assembly:** 100% JLCPCB Economic PCBA, strictly **single-sided SMT** on front side (`F.Cu`), `59` unique lines (`32` Basic + `7` Preferred + `20` Extended, `165` parts), **including all 8 stock Nextruder Molex SMT connectors** (`P1`, `J1`, `J2`, `J4`, `J5`, `J6`, `J12`, `J14`). Only the 5 through-hole headers (`J7`, `J9`, `J10`, `J11`, `JP1`) are marked **DNP** for hand-soldering.
+- **Assembly:** Strictly **single-sided** on front side (`F.Cu`), `63` unique lines / `170` total parts (`32` Basic + `7` Preferred + `20` Extended SMT lines + `4` THT lines), **including all 8 stock Nextruder Molex SMT connectors** (`P1`, `J1`, `J2`, `J4`, `J5`, `J6`, `J12`, `J14`). All 5 through-hole headers (`J7`, `J9`, `J10`, `J11`, `JP1`) are populated in the schematic/3D model and included in the JLCPCB BOM with real LCSC codes: uncheck those 4 THT lines in JLCPCB's BOM review screen to stay on **Economic PCBA** (hand-solder THT), or leave them checked under **Standard PCBA**.
+- **Official Footprints & 3D Models:** Custom footprints (`Molex 502584-0260`/`0360` vertical CLIK-Mate `7.40 mm` depth and inline `Amass XT30PB(2+2)-M` `5.20 x 15.50 mm`) match official manufacturer sales drawings (`5025840000-SD` Rev D and Amass `C19268029`), with tracked official `.step` models in `v1/3dmodels/` so every component renders in KiCad 3D and exports to `v1/bom/can-loveboard_v1.step`.
 - **Stackup:** 4-layer, 1.6 mm, 1 oz outer / 0.5 oz inner (`JLC04161H-7628`), Lead-Free HASL finish (`F.Cu` / `GND` / `PWR` / `B.Cu`), Economic PCBA eligible and enables `4 mil` (`0.10 mm`) `0.5 mm`-QFN fanout.
 - **Thermal Rating:** High-temp MCU (`STM32G0B1CCU7`, `-40..+105 °C`), `X7R`/`X6S`/`C0G/NP0` MLCCs (no electrolytics, no `Y5V`/`Z5U`).
 
@@ -22,13 +23,13 @@ All connector part numbers and Pin-1 assignments were verified against Prusa's o
 | `J5` | **Print Fan (5 V, 3-pin)** | `502584-0360` | CLIK-Mate 1.5 Vert 3p | `GND` | `+5V_PWM` (`PA8`) | `PFAN_TACH` (`PA10`) | - |
 | `J6` | **Heatsink Fan (5 V, 3-pin)** | `502584-0360` | CLIK-Mate 1.5 Vert 3p | `GND` | `+5V_PWM` (`PA9`) | `HFAN_TACH` (`PB9`) | - |
 
-### Extra Headers (DNP THT except Vertical USB-C)
-- **`J7` (`XT30PB(2+2)-M`, DNP THT):** Vertical umbilical `+24V`, `GND`, `CAN_H`, `CAN_L`.
+### Extra Headers (THT Headers Included in BOM; Toggle in JLCPCB UI)
+- **`J7` (`XT30PB(2+2)-M`, THT `C19268029`):** Vertical inline umbilical `+24V`, `GND`, `CAN_H`, `CAN_L`.
 - **`J8` (`GT-USB-7051A`, SMT `C2843970`):** Vertical USB-C for Katapult DFU flashing or native USB Klipper operation (clears Nextruder umbilical clamp).
-- **`J9` (`1.27 mm 1x5`, DNP THT):** SWD debug/recovery (`3V3`, `SWDIO`, `SWCLK`, `NRST`, `GND`).
-- **`J10` (`B3B-XH-A`, DNP THT):** Optional 3-pin `2.54 mm` JST-XH X-endstop (`+3V3`, `GND`, `PB2`).
-- **`J11` (`B3B-XH-A`, DNP THT):** Optional 24 V 3-pin `2.54 mm` JST-XH high-side auxiliary fan + tach (`GND`, `+24V_PWM` via `AO3401A` on `PB14`, `TACH` on `PB3`).
-- **`JP1` (`2.54 mm 1x2`, DNP THT):** CAN 120 Ω split termination jumper (install on end-of-bus toolhead).
+- **`J9` (`1.27 mm 1x5`, THT `C22438102`):** SWD debug/recovery (`3V3`, `SWDIO`, `SWCLK`, `NRST`, `GND`).
+- **`J10` (`B3B-XH-A`, THT `C144394`):** Optional 3-pin `2.54 mm` JST-XH X-endstop (`+3V3`, `GND`, `PB2`).
+- **`J11` (`B3B-XH-A`, THT `C144394`):** Optional 24 V 3-pin `2.54 mm` JST-XH high-side auxiliary fan + tach (`GND`, `+24V_PWM` via `AO3401A` on `PB14`, `TACH` on `PB3`).
+- **`JP1` (`2.54 mm 1x2`, THT `C53055672`):** CAN 120 Ω split termination jumper (install on end-of-bus toolhead).
 
 ## Master STM32G0B1CCU7 Pinout
 | Pin | Signal | Target |
@@ -55,8 +56,8 @@ All connector part numbers and Pin-1 assignments were verified against Prusa's o
 
 ## Outputs & BOM Files (`v1/bom/`)
 - `v1/bom/can-loveboard_v1_schematic.pdf` - Complete 6-sheet schematic PDF.
-- `v1/bom/can-loveboard_v1_pcb_top.png` - Top-side 3D PCB placement & silkscreen preview.
+- `v1/bom/can-loveboard_v1_pcb_top.png` - Top-side 3D PCB placement & silkscreen preview (all 170 components rendered).
 - `v1/bom/can-loveboard_v1_pcb_bottom.png` - Bottom-side 3D PCB silkscreen & pinout legend preview.
-- `v1/bom/can-loveboard_jlcpcb_smt_bom.csv` - Ready for JLCPCB Economic PCBA upload (`59` unique lines / `165` parts, including all 8 stock Molex SMT connectors).
-- `v1/bom/can-loveboard_hand_solder_dnp_bom.csv` - 5 optional/umbilical hand-solder THT headers (`J7`, `J9`, `J10`, `J11`, `JP1`).
+- `v1/bom/can-loveboard_v1.step` - Full 3D board + component STEP assembly for mechanical CAD clearance checks.
+- `v1/bom/can-loveboard_jlcpcb_smt_bom.csv` - Full JLCPCB BOM (`63` unique lines / `170` total parts: `59` SMT + `4` THT lines; uncheck the 4 THT lines in JLCPCB UI for Economic SMT-only).
 - `v1/bom/can-loveboard_full_bom.csv` - Complete component-by-component reference table.

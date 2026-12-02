@@ -1,6 +1,5 @@
 Comment,Designator,Footprint,Qty,MPN,LCSC_Ref,Sourcing_Note
-AUX_FAN_24V,J11,JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,1,B3B-XH-A,C144394,"In LCSC catalog (JST B3B-XH-A(LF)(SN) 3p 2.5mm THT, optional)"
-CAN_120R_TERM,JP1,PinHeader_1x02_P2.54mm_Vertical,1,2.54mm 1x2 Jumper,Optional,2.54mm 1x2 jumper header
-SWD_1x5,J9,PinHeader_1x05_P1.27mm_Vertical,1,1.27mm 1x5 SWD,Optional,1.27mm 1x5 header (optional)
-XT30PB(2+2)-M,J7,AMASS_XT30PB-2plus2-M_Vertical,1,XT30PB(2+2)-M,C19268029,In LCSC catalog (Amass XT30(2+2)PB-M.G.B THT)
-X_ENDSTOP,J10,JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,1,B3B-XH-A,C144394,"In LCSC catalog (JST B3B-XH-A(LF)(SN) 3p 2.5mm THT, optional)"
+1.27mm 1x5 Header,J9,PinHeader_1x05_P1.27mm_Vertical,1,HX PZ1.27-1x5P ZZ,C22438102,"THT header (uncheck in JLCPCB for Economic SMT-only, or check for Standard PCBA)"
+2.54mm 1x2 Header,JP1,PinHeader_1x02_P2.54mm_Vertical,1,254PZ-1x2P-V,C53055672,"THT header (uncheck in JLCPCB for Economic SMT-only, or check for Standard PCBA)"
+B3B-XH-A,"J10,J11",JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,2,B3B-XH-A(LF)(SN),C144394,"THT header (uncheck in JLCPCB for Economic SMT-only, or check for Standard PCBA)"
+XT30PB(2+2)-M,J7,AMASS_XT30PB-2plus2-M_Vertical,1,XT30(2+2)PB-M.G.B,C19268029,"THT header (uncheck in JLCPCB for Economic SMT-only, or check for Standard PCBA)"

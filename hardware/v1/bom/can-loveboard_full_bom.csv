@@ -82,18 +82,18 @@ FB7,120R@100MHz,L_0402_1005Metric,C85812,BLM15AG121SN1D,Extended,No,"CS1237 Load
 FB8,120R@100MHz,L_0402_1005Metric,C85812,BLM15AG121SN1D,Extended,No,"CS1237 Load Cell, NTCs & Hall Sensor",TH_HOT EMI bead
 FB9,120R@100MHz,L_0402_1005Metric,C85812,BLM15AG121SN1D,Extended,No,"CS1237 Load Cell, NTCs & Hall Sensor",TH_HOT return bead
 J1,502584-0260,Molex_CLIK-Mate_502584-0260_1x02-1MP_P1.50mm_Vertical,C3743091,502584-0260,Extended,No,"CS1237 Load Cell, NTCs & Hall Sensor",Nextruder TH_HOT
-J10,X_ENDSTOP,JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,DNP,B3B-XH-A,DNP,Yes,STM32G0B1CCU7 MCU & LIS2DW12 IMU,Optional Sovol Zero X-endstop (PB2)
-J11,AUX_FAN_24V,JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,DNP,B3B-XH-A,DNP,Yes,Heater & Fans (5V + 24V Aux),"Optional 24V 3-pin fan (1=GND,2=24V_PWM,3=TACH)"
+J10,B3B-XH-A,JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,C144394,B3B-XH-A(LF)(SN),THT,No,STM32G0B1CCU7 MCU & LIS2DW12 IMU,"Optional Sovol Zero X-endstop (PB2, THT)"
+J11,B3B-XH-A,JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,C144394,B3B-XH-A(LF)(SN),THT,No,Heater & Fans (5V + 24V Aux),"Optional 24V 3-pin fan (1=GND,2=24V_PWM,3=TACH, THT)"
 J12,502584-0260,Molex_CLIK-Mate_502584-0260_1x02-1MP_P1.50mm_Vertical,C3743091,502584-0260,Extended,No,"CS1237 Load Cell, NTCs & Hall Sensor",Nextruder TH_HB
 J14,502585-0470,Molex_CLIK-Mate_502585-0470_1x04-1MP_P1.50mm_Horizontal,C724099,502585-0470,Extended,No,"CS1237 Load Cell, NTCs & Hall Sensor","Nextruder Load Cell (1=E+,2=E-,3=S-,4=S+)"
 J2,502585-0370,Molex_CLIK-Mate_502585-0370_1x03-1MP_P1.50mm_Horizontal,C277602,502585-0370,Extended,No,"CS1237 Load Cell, NTCs & Hall Sensor","Nextruder Hall sensor (1=3V3,2=OUT,3=GND)"
 J4,502585-0470,Molex_CLIK-Mate_502585-0470_1x04-1MP_P1.50mm_Horizontal,C724099,502585-0470,Extended,No,TMC2209 Extruder Stepper Driver,"Verified Prusa E-motor: 1=B1,2=B2,3=A2,4=A1"
 J5,502584-0360,Molex_CLIK-Mate_502584-0360_1x03-1MP_P1.50mm_Vertical,C587934,502584-0360,Extended,No,Heater & Fans (5V + 24V Aux),"Prusa 5V 3-pin fan (1=GND,2=5V_PWM,3=TACH)"
 J6,502584-0360,Molex_CLIK-Mate_502584-0360_1x03-1MP_P1.50mm_Vertical,C587934,502584-0360,Extended,No,Heater & Fans (5V + 24V Aux),"Prusa 5V 3-pin fan (1=GND,2=5V_PWM,3=TACH)"
-J7,XT30PB(2+2)-M,AMASS_XT30PB-2plus2-M_Vertical,DNP,XT30PB(2+2)-M,DNP,Yes,"Power, Buck, LDO, USB-C & CAN",Umbilical 24V + CAN
+J7,XT30PB(2+2)-M,AMASS_XT30PB-2plus2-M_Vertical,C19268029,XT30(2+2)PB-M.G.B,THT,No,"Power, Buck, LDO, USB-C & CAN","Umbilical 24V + CAN (THT, toggle in JLCPCB)"
 J8,GT-USB-7051A,USB_C_Receptacle_G-Switch_GT-USB-7051x,C2843970,GT-USB-7051A,Extended,No,"Power, Buck, LDO, USB-C & CAN",Vertical 16P USB-C receptacle (8k+ stk ECON)
-J9,SWD_1x5,PinHeader_1x05_P1.27mm_Vertical,DNP,1.27mm 1x5 SWD,DNP,Yes,STM32G0B1CCU7 MCU & LIS2DW12 IMU,SWD debug/recovery pads
-JP1,CAN_120R_TERM,PinHeader_1x02_P2.54mm_Vertical,DNP,2.54mm 1x2 Jumper,DNP,Yes,"Power, Buck, LDO, USB-C & CAN",Install jumper for 120R bus end
+J9,1.27mm 1x5 Header,PinHeader_1x05_P1.27mm_Vertical,C22438102,HX PZ1.27-1x5P ZZ,THT,No,STM32G0B1CCU7 MCU & LIS2DW12 IMU,"SWD debug/recovery pads (THT, optional)"
+JP1,2.54mm 1x2 Header,PinHeader_1x02_P2.54mm_Vertical,C53055672,254PZ-1x2P-V,THT,No,"Power, Buck, LDO, USB-C & CAN","Install jumper for 120R bus end (THT, optional)"
 L1,6.8uH (4030 Shielded),L_Sunlord_SWPA4030S,C62684,SWPA4030S6R8MT,Extended,No,"Power, Buck, LDO, USB-C & CAN",6.8uH 4030 shielded 2.75A Isat 125C
 P1,43650-0212,Molex_Micro-Fit_3.0_43650-0212_1x02-1MP_P3.00mm_Horizontal,C240839,43650-0212,Extended,No,Heater & Fans (5V + 24V Aux),"Nextruder 24V Heater (1=24V, 2=HEATER_GND)"
 Q1,ZD015PG-C,Diodes_PowerDI3333-8,C53433534,ZD015PG-C,Extended,No,"Power, Buck, LDO, USB-C & CAN",Reverse-polarity P-FET (-40V -40A <15mR DFN3x3)
