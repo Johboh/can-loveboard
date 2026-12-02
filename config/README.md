@@ -20,7 +20,7 @@ This folder contains the firmware build instructions (`make menuconfig`) for **K
 
 ## 2. Step 1: Build & Flash Katapult Bootloader
 
-Clone Katapult on your printer host (Raspberry Pi / CB1 / etc.):
+Clone Katapult on the printer host (Raspberry Pi / CB1 / etc.):
 
 ```bash
 cd ~
@@ -39,7 +39,7 @@ Select these exact options:
 - **Clock Reference:** `12 MHz crystal`
 - **Communication interface:** `CAN bus (on PB0/PB1)`
 - **Application start offset:** `8KiB offset`
-- **CAN bus speed:** `1000000` *(must match your host `can0` bitrate, e.g. `1000000` or `500000`)*
+- **CAN bus speed:** `1000000` *(must match the host `can0` bitrate, e.g. `1000000` or `500000`)*
 - **Support bootloader entry on rapid double click of reset button:** `[ ]` *(unchecked; this board uses `JP2` or CAN bootloader entry)*
 - **Enable bootloader entry on button (or gpio) state:** `[ ]` *(unchecked)*
 - **Enable Status LED:** `[*]`
@@ -54,11 +54,11 @@ make -j4
 
 ### Flash Katapult via USB DFU (`J8` + `JP2`)
 
-You do **not** need `24 V` connected on the bench. Plugging `5 V` into `J8` powers the `3.3 V` LDO safely through the on-board Schottky diode-OR (`D5`).
+`24 V` power is **not** required on the bench. Supplying `5 V` via `J8` powers the `3.3 V` LDO safely through the on-board Schottky diode-OR (`D5`).
 
 1. Disconnect the `24 V` `XT30(2+2)` umbilical (`J7`).
 2. Install a `2.54 mm` jumper shunt on **`JP2` (`BOOT`)** on the back (`B.Cu`) of the board.
-3. Plug a 4-pin JST-XH (`XHP-4`) USB flashing cable into **`J8` (`1:5V, 2:D-, 3:D+, 4:GND`)** and connect it to your host PC / Pi.
+3. Plug a 4-pin JST-XH (`XHP-4`) USB flashing cable into **`J8` (`1:5V, 2:D-, 3:D+, 4:GND`)** and connect it to the host PC / Pi.
 4. Confirm STM32 ROM DFU mode appears:
    ```bash
    lsusb
@@ -69,7 +69,7 @@ You do **not** need `24 V` connected on the bench. Plugging `5 V` into `J8` powe
    sudo dfu-util -a 0 -D ~/katapult/out/katapult.bin --dfuse-address 0x08000000:force:mass-erase -d 0483:df11
    ```
 6. Unplug USB from `J8` and **remove the `JP2` (`BOOT`) shunt**.
-7. Connect your `24 V` + CAN umbilical to `J7` (install the **`JP1` (`120R`)** shunt if the toolhead is at the end of the CAN bus). The white status LED (`D6`) should blink rapidly, confirming Katapult is running.
+7. Connect the `24 V` + CAN umbilical to `J7` (install the **`JP1` (`120R`)** shunt if the toolhead is at the end of the CAN bus). The white status LED (`D6`) should blink rapidly, confirming Katapult is running.
 8. Query the board's CAN UUID:
    ```bash
    python3 ~/katapult/scripts/flashtool.py -i can0 -q
@@ -93,7 +93,7 @@ make menuconfig
 - **Bootloader offset:** `8KiB bootloader` *(matches Katapult)*
 - **Clock Reference:** `12 MHz crystal`
 - **Communication interface:** `CAN bus (on PB0/PB1)`
-- **CAN bus speed:** `1000000` *(must match Katapult and your host `can0` interface)*
+- **CAN bus speed:** `1000000` *(must match Katapult and the host `can0` interface)*
 - **GPIO pins to set at micro-controller startup:** *(leave blank; hardware pull-down `R51` keeps heater MOSFET `Q2` off during reset)*
 
 *(Note: For USB-only bench testing without CAN, switch **Communication interface** to `USB (on PA11/PA12)` and leave **Bootloader offset** at `8KiB bootloader` or `No bootloader` if flashing directly over DFU.)*
@@ -103,18 +103,18 @@ Build and flash over CAN via Katapult:
 ```bash
 make clean
 make -j4
-python3 ~/katapult/scripts/flashtool.py -i can0 -u <YOUR_CANBUS_UUID> -f ~/klipper/out/klipper.bin
+python3 ~/katapult/scripts/flashtool.py -i can0 -u <CANBUS_UUID> -f ~/klipper/out/klipper.bin
 ```
 
 For future firmware updates after Klipper is already running, `flashtool.py` automatically requests Katapult bootloader entry over CAN without touching any jumper.
 
 ---
 
-## 4. Step 3: Add `toolhead.cfg` to Your Printer Config
+## 4. Step 3: Add `toolhead.cfg` to the Printer Config
 
-1. Copy [toolhead.cfg](toolhead.cfg) into your Klipper `printer_data/config/` directory.
-2. Replace `REPLACE_WITH_YOUR_CANBUS_UUID` with the UUID from Step 1.
-3. Include it from your main `printer.cfg`:
+1. Copy [toolhead.cfg](toolhead.cfg) into the Klipper `printer_data/config/` directory.
+2. Replace `REPLACE_WITH_CANBUS_UUID` with the UUID from Step 1.
+3. Include it from the main `printer.cfg`:
    ```ini
    [include toolhead.cfg]
    ```
@@ -122,6 +122,6 @@ For future firmware updates after Klipper is already running, `flashtool.py` aut
    - Confirm `extruder`, `nextruder_heatbreak`, and `can_loveboard_pcb` read room temperature (`~20-25 C`).
    - Run `DUMP_TMC STEPPER=extruder` to verify single-wire UART on `PA15`.
    - Test both `5 V` fans (`J5` print fan, `J6` hotend fan) and verify tachometer RPM readouts.
-   - Check filament sensor polarity with `QUERY_FILAMENT_SENSOR SENSOR=nextruder_filament` (invert `switch_pin` with `!` if needed for your magnet polarity).
+   - Check filament sensor polarity with `QUERY_FILAMENT_SENSOR SENSOR=nextruder_filament` (invert `switch_pin` with `!` if needed for the installed magnet polarity).
    - Run `PID_CALIBRATE HEATER=extruder TARGET=215` and calibrate extruder `rotation_distance`.
    - If using the `CS1237` load cell (`PB6`/`PB7`), calibrate per Klipper/Kalico's `[load_cell]` documentation before probing the bed.
