@@ -8,7 +8,7 @@ Instead of the stock 20+ wire umbilical and MCU-less pass-through board, this PC
 
 ## Status
 
-Work in progress.
+⚠️⚠️ __Work in progress! Do not order any PCBs or print anything yet, things are fully untested and changing!__ ⚠️⚠️
 
 - Schematic (`hardware/v1`): drafted in KiCad 10.0.8, passes ERC with 0 errors/warnings.
 - PCB layout (`hardware/v1`): single-sided `F.Cu` SMT placement (`159` SMT parts) + `7` manual THT headers (`J7` on `F.Cu` + `6` outward-facing headers on `B.Cu` inside the `+8.90 mm` rear cover cavity) and full 4-layer routing complete (`In1.Cu` 100% solid unbroken `GND` plane, locked `1 oz` high-current power buses, `F.Cu`/`In2.Cu`/`B.Cu` signals), passing KiCad 10 DRC with **0 errors**, **0 unconnected items**, and **0 schematic parity errors**.
