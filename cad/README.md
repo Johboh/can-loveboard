@@ -24,19 +24,19 @@ This directory is split into **generic Nextruder parts** (usable on any printer 
 
 ## 1. Generic `5015` 5V Part Cooling ([`cooling_5015/`](cooling_5015/))
 
-When adapting the Nextruder to a non-Prusa printer, stock CORE One / XL+ rear-mounted cooling shrouds often interfere with custom X-carriages, belts, or rear frame extrusions, while tilted front shrouds add excessive front overhang. This 2-piece printable design reuses only the **`5015` (`50x50x15 mm`) 5V 3-pin blower** and mounts it vertically in front of the `40 mm` heatsink fan:
+When adapting the Nextruder to a non-Prusa printer, stock CORE One / XL+ rear-mounted cooling shrouds often interfere with custom X-carriages, belts, or rear frame extrusions, while tilted front shrouds add excessive front overhang. This 2-piece printable design reuses only the **`5015` (`50x50x15 mm`) 5V 3-pin blower** and mounts it vertically **above** the `40 mm` heatsink/heatbreak fan:
 
 - **Files:**
-  - [`cooling_5015/Nextruder_5015_Mount.step`](cooling_5015/Nextruder_5015_Mount.step) / [`.stl`](cooling_5015/Nextruder_5015_Mount.stl) - `4.5 mm` standoff bracket that bolts to the Nextruder `40 mm` heatsink fan's `4x M3` corners (`4x M3x25`) while keeping the central `Ø38.4 mm` fan intake and perimeter air channels unobstructed.
-  - [`cooling_5015/Nextruder_5015_Shroud.step`](cooling_5015/Nextruder_5015_Shroud.step) / [`.stl`](cooling_5015/Nextruder_5015_Shroud.stl) - Dual-side nozzle shroud that slips onto the `5015` outlet snout, anchors with `1x M3`, and directs airflow down both sides of the heaterblock/nozzle (`+3.50 mm` above the nozzle tip).
+  - [`cooling_5015/Nextruder_5015_Mount.step`](cooling_5015/Nextruder_5015_Mount.step) / [`.stl`](cooling_5015/Nextruder_5015_Mount.stl) - Bracket that bolts to the Nextruder `40 mm` heatsink fan's top `2x M3` corners (`2x M3x25`) and holds the `5015` blower above the heatsink fan (`Y = +65..+117 mm` above nozzle).
+  - [`cooling_5015/Nextruder_5015_Shroud.step`](cooling_5015/Nextruder_5015_Shroud.step) / [`.stl`](cooling_5015/Nextruder_5015_Shroud.stl) - Left-edge drop chute + dual-side nozzle shroud that slips onto the `5015` outlet snout, anchors to the lower-left `40 mm` fan corner (`1x M3x25`), runs clear outside the `40 mm` fan blade circle, and directs airflow through **`~30°` downward-angled left and right exit jets** aimed just below the nozzle tip.
   - [`cooling_5015/cooling_5015_preview.png`](cooling_5015/cooling_5015_preview.png) - Front, side, and top geometry overlay.
-- **Envelope Highlights:**
-  - Stays entirely inside the Nextruder's own X width (`~54 mm` wide across the fan/shroud) so it does not protrude sideways past the extruder body.
-  - Adds only `~20 mm` in front of the `40 mm` heatsink fan (`~36.5 mm` total ahead of the nozzle centerline), keeping total toolhead depth compact for enclosed printers.
+- **Thermal & Envelope Highlights:**
+  - **Unobstructed Heatbreak Cooling:** Because the `5015` sits above the `40 mm` heatsink fan and the drop chute runs along the far-left edge, the `40 mm` heatsink fan's `Ø38.4 mm` intake remains open.
+  - **Compact Footprint:** Stays inside the Nextruder's X width (`~52 mm` wide across the fan/shroud) and adds only `~22 mm` in front of the `40 mm` heatsink fan (`~37.5 mm` ahead of the nozzle centerline).
 - **Print Settings (No Supports Needed):**
   - Both parts are pre-oriented flat on the build plate (`Mount`: back face down; `Shroud`: bottom face down with `45°` self-supporting internal duct roofs).
   - Print `Shroud` in **PCCF, ASA, or ABS** (`0.20 mm` layers, `3` perimeters, `20%` infill, **0 supports**). `Mount` can be printed in PCCF, ASA, ABS, or PETG.
-- **Fasteners:** `4x M3x25` (replaces the `40 mm` heatsink fan screws), `2x M3` (for the `5015` mounting ears), and `1x M3` (for the shroud tab).
+- **Fasteners:** `3x M3x25` (replaces the top 2 and lower-left `40 mm` heatsink fan screws) and `2x M3` (for the `5015` mounting ears).
 
 ![5015 Front-Vertical Mount & Dual-Side Shroud](cooling_5015/cooling_5015_preview.png)
 

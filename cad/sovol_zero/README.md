@@ -70,8 +70,8 @@ Builders without access to a CNC mill can 3D-print the fused 1-piece carriage (`
 
 ### Sovol Zero Clearance & Endstop Verification (`152 x 152 mm` Bed)
 - **Zero Rear Y-Homing Collisions:** At `Y_homed` (X-beam rear touching the Sovol Zero Y-limit switch at `Z = 231.36 mm`), `can-loveboard` + modified rear cover sit cleanly above Sovol's `back middle profile` (`Y_up = 151..166 mm`) and `+36 mm` in front of `back top profile` (`Z = 189.9 mm`).
-- **Closed Front Door (`Y_max = 152 mm`) with Generic `5015` Cooling (`../cooling_5015/`):** Parked `Z_max = 422.80 mm` reaches `468.06 mm` at full `Y = 152 mm`, leaving **`+3.35 mm` clearance** behind the closed Sovol Zero front door seal (`471.41 mm`) for **`0 mm` lost Y travel**.
-- **Raised Stock X-Limit Switch (`0 mm` Lost X):** The stock Sovol Zero X-limit switch (`JXHMP4602-12019-g`) is **flipped `180°` vertically** (plunger on the lower half at `Y_up = 159.1 mm`) and bolted directly to the rear face of Part 1 (`2x Ø2.50 mm` holes at `(22.55, 157.76)` and `(22.58, 167.26)`, `9.50 mm` spacing). The bottom of the switch (`Y_up = 152.50 mm`) and CNC ear (`Y_up = 153.50 mm`) sit **`+3.5..+7.5 mm` ABOVE the nozzle tip**, while the plunger still strikes dead-center on Sovol Zero's factory `X = -78.52 mm` stop wall on the left X-idler seat (`JXHMP4602-05049`). Because the generic `5015` cooling assembly stays at `X = [11.5, 65.3] mm` inside the Nextruder's own X width, the X-endstop triggers first with **`0` collisions**.
+- **Closed Front Door (`Y_max = 152 mm`) with Generic `5015` Cooling (`../cooling_5015/`):** Parked `Z_max = 423.80 mm` reaches `469.06 mm` at full `Y = 152 mm`, leaving **`+2.35 mm` clearance** behind the closed Sovol Zero front door seal (`471.41 mm`) for **`0 mm` lost Y travel**.
+- **Raised Stock X-Limit Switch (`0 mm` Lost X):** The stock Sovol Zero X-limit switch (`JXHMP4602-12019-g`) is **flipped `180°` vertically** (plunger on the lower half at `Y_up = 159.1 mm`) and bolted directly to the rear face of Part 1 (`2x Ø2.50 mm` holes at `(22.55, 157.76)` and `(22.58, 167.26)`, `9.50 mm` spacing). The bottom of the switch (`Y_up = 152.50 mm`) and CNC ear (`Y_up = 153.50 mm`) sit **`+3.5..+7.5 mm` ABOVE the nozzle tip**, while the plunger still strikes dead-center on Sovol Zero's factory `X = -78.52 mm` stop wall on the left X-idler seat (`JXHMP4602-05049`). Because the generic `5015` cooling assembly stays at `X = [7.4, 59.3] mm` inside the Nextruder's own X width, the X-endstop triggers first with **`0` collisions**.
 - **Stock Sovol Zero Belt Blocks Reused Unchanged:** Both factory belt clamp blocks (`JXHSV05P-06025-d`) bolt directly to the left (`X = 23.52`) and right (`X = 67.45`) side faces of Part 1 (`2x M3` tapped holes per side, `5.5 mm` deep, centered dead-middle on the plate thickness at `Z = 365.32`, `Y_up = 175.70 / 197.70`), keeping factory CoreXY belt planes and tension untouched.
 
 ---
@@ -84,7 +84,7 @@ Builders without access to a CNC mill can 3D-print the fused 1-piece carriage (`
   - `5.0 mm` variant: `4x M3x6` or `M3x8` low-profile SHCS (`DIN 7984`) or `ISO 7380` button-head screws.
   - `8.0 mm` variant: `4x M3x10` standard SHCS (`ISO 4762`).
 - **Stock Sovol Zero parts reused:** `2x` belt clamp blocks (`JXHSV05P-06025-d`) + `4x M3x12` SHCS, `1x` X-limit switch (`JXHMP4602-12019-g`, flipped `180°` vertically) + mounting screws (`M3` tapped or `M2.5` + nut).
-- **Stock Prusa Nextruder parts reused:** `3x` `Sloupek M3x12` stainless hex standoffs + `3x M3x10` heatsink screws, `2x M3x10` screws for `CXL_Loveboard_mount_A4`, plus the generic `5015` cooling fasteners (`4x M3x25` + `3x M3`).
+- **Stock Prusa Nextruder parts reused:** `3x` `Sloupek M3x12` stainless hex standoffs + `3x M3x10` heatsink screws, `2x M3x10` screws for `CXL_Loveboard_mount_A4`, plus the generic `5015` cooling fasteners (`3x M3x25` + `2x M3`).
 
 ---
 
@@ -135,7 +135,7 @@ All Makera desktop CNC machines share the same `1/8"` (`3.175 mm`) collet ecosys
 ## 2. Full Sovol Zero 3D Assembly Example ([`assembly_example/`](assembly_example/))
 
 - [`assembly_example/Sovol_Zero_Nextruder_Assembly_Example.step`](assembly_example/Sovol_Zero_Nextruder_Assembly_Example.step) - Instanced, colored AP214 STEP assembly organized into 6 named sub-assemblies:
-  1. `01_Sovol_Zero_Frame_And_Gantry` - Sovol Zero frame, motors, Y-rails, X-beam, `MGN9H` block, reused stock belt clamp blocks + `M3x12` screws, and raised/flipped stock X-limit switch (`+3.5 mm` above nozzle).
+  1. `01_Sovol_Zero_Frame_And_Gantry` - Sovol Zero frame, motors, Y-rails, X-beam, `MGN9H` block, left & right X-idler mounting seats (`JXHMP4602-05049` / `05050`), reused stock belt clamp blocks + `M3x12` screws, and raised/flipped stock X-limit switch (`+3.5 mm` above nozzle).
   2. `02_Sovol_Zero_Nextruder_Mount_8mm` - 2-piece `8.0 mm` CNC aluminum carriage (`Part 1` + `Part 2`).
   3. `03_Prusa_Nextruder_Core` - Prusa Nextruder heatsink, planetary gearbox, extruder motor, heatsink fan, `3x Sloupek M3x12` standoffs, and `CXL Loveboard mount A4 v11` (cleaned of the stray breakaway plug body so `J14` and `J2` clear with `0` overlap).
   4. `04_can_loveboard_v1_PCB` - Full 3D `can-loveboard v1` KiCad PCB seated flush on the LoveBoard mount (`0` interference with both mount and modified rear cover; all 6 `B.Cu` headers aligned behind the 3 rear cutouts).
