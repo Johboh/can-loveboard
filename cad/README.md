@@ -4,8 +4,8 @@ This folder contains all mechanical CAD required to mount a Prusa Nextruder with
 1. **2-Piece CNC Aluminum Sovol Zero -> Nextruder Carriage** in **two uniform plate thicknesses**:
    - [`sovol_zero_mount_5mm/`](sovol_zero_mount_5mm/) - Lightweight **`5.0 mm`** variant (`42.6 g` total, zero rear flip pockets).
    - [`sovol_zero_mount_8mm/`](sovol_zero_mount_8mm/) - Heavy-duty **`8.0 mm`** variant (`67.8 g` total, standard `ISO 4762` `M3` SHCS counterbores, `2.5 mm` walls around every side-edge thread).
-2. **Custom `5020` 5V Blower 360-Degree-Style Part Cooling Duct ([`cooling_5020_360/`](cooling_5020_360/))** - Zero lost Y travel (`+4.35 mm` clear of Sovol Zero's closed front door at full `Y = 152 mm`), zero MK4S metal brackets required.
-3. **Full 3D Assembly Example ([`assembly_example/`](assembly_example/))** - Instanced, colored AP214 STEP showing the Nextruder, `8.0 mm` CNC mount, raised X-endstop, `can-loveboard v1`, modified rear cover, and left-side `5020` 360-degree cooling fitted inside the Sovol Zero.
+2. **Part Cooling (`5015` 5V Blower)** - **Work in progress.** Designing a single compact, easily 3D-printable cooling solution reusing the Prusa `5015` 5V blower (CORE One / CORE One L / XL+) that preserves full X/Y travel and lets the X/Y endstops trigger cleanly.
+3. **Full 3D Assembly Example ([`assembly_example/`](assembly_example/))** - Instanced, colored AP214 STEP showing the Nextruder, `8.0 mm` CNC mount, raised X-endstop, `can-loveboard v1`, and modified rear cover fitted inside the Sovol Zero.
 4. **Modified Prusa CORE One L / Nextruder Rear Printhead Cover** (`C1L_PRINTHEAD_COVER_REAR_E1_v5_can_loveboard.step` / `.stl`) with precision back-wall cutouts for the `B.Cu` headers on `can-loveboard v1`.
 
 ---
@@ -17,38 +17,16 @@ This folder contains all mechanical CAD required to mount a Prusa Nextruder with
 | **X-Carriage Mount** (`Part 1` + `Part 2`) | [`sovol_zero_mount_5mm/`](sovol_zero_mount_5mm/) or [`sovol_zero_mount_8mm/`](sovol_zero_mount_8mm/) | **CNC Mill** *(recommended)* or 3D Print (`*_FitTest_1Piece.stl`) | **`6061-T6` / `6082-T6` Aluminum** *(or **PCCF / PPA-CF** if 3D printed)* | CNC aluminum strongly preferred for load-cell bed-tap rigidity and low resonance; see [No-CNC 3D-Printed Carriage Option](#no-cnc-3d-printed-carriage-option) below. |
 | **LoveBoard Rear Mount** | `CXL Loveboard mount A4` ([Prusa CORE One L Parts](https://www.printables.com/model/1520379-prusa-core-one-l-full-cad-assembly)) | 3D Print (or stock Prusa part) | **PCCF**, ASA, or ABS | Holds `can-loveboard v1` behind the Nextruder motor. |
 | **Modified Rear Printhead Cover** | [`C1L_PRINTHEAD_COVER_REAR_E1_v5_can_loveboard.stl`](C1L_PRINTHEAD_COVER_REAR_E1_v5_can_loveboard.stl) | 3D Print (no supports) | **ASA / ABS** *(or PETG for open frame)* | Adds 3 back-wall cutouts for `J8`, `JP2`, `J9`, `JP1`, `J10`, `J11`. |
-| **Part Cooling - Option A (`5020` 5V Blower, Recommended)** | [`cooling_5020_360/Sovol_Zero_Nextruder_5020_Duct_360.stl`](cooling_5020_360/Sovol_Zero_Nextruder_5020_Duct_360.stl) | 3D Print (flat bottom down) | **PCCF, ASA, or ABS** *(high-temp required near nozzle)* | Uses CORE One / MK4S `5020` 5V 3-pin blower; **`0 mm` lost Y**, 300-degree nozzle ring, zero metal brackets. |
-| **Part Cooling - Option B (MK4 Non-S `5015` 5V Blower)** | `fan-door-R2.stl` + `fan-shroud-R2.stl` ([Printables #451501](https://www.printables.com/model/451501-mk4mk39-printable-parts/files)) | 3D Print | `fan-shroud-R2`: **ASA / ABS / PCCF**; `fan-door-R2`: PETG/ASA/PCCF | Uses stock MK4 `5015` 5V 3-pin blower; 100% stock printable parts, `~0-5 mm` lost Y. |
+| **Part Cooling (`5015` 5V Blower)** | *In progress* | 3D Print | **PCCF, ASA, or ABS** *(high-temp required near nozzle)* | Reuses the Prusa `5015` 5V 3-pin blower (CORE One / XL+); printable duct/mount in development. |
 
 ---
 
-## 1. Part Cooling Options & Trade-Offs
+## 1. Part Cooling (`5015` 5V Blower) - Work in Progress
 
-| Option | Fan Used (Plugs into `J5` `P-FAN`) | Parts Needed | Airflow Coverage | Front Overhang vs. Nozzle (`39.8 mm` avail. at `Y=152`) | Lost Y Travel (Front Door Closed) | X-Endstop / Y-Homing Clearance |
-|---|---|---|---|---|---|---|
-| **Option A: Left-Side `5020` 360-ish Duct *(Recommended)*** | **Prusa `5020` (`50x50x20 mm`) 5V 3-pin blower** (CORE One / MK4S) | 1 printed part ([`Sovol_Zero_Nextruder_5020_Duct_360.stl`](cooling_5020_360/Sovol_Zero_Nextruder_5020_Duct_360.stl)) + `2x M3x25` + `3x M3` | **300-degree wrap-around** (Left + Front + Right) | **`+35.5 mm`** (`Z_max = 421.8` parked -> `467.1` at `Y=152`, **`+4.35 mm` door margin**) | **`0 mm`** (full `152 x 152 mm` bed!) | `0` conflicts (rear X-switch, `+36 mm` Y-homing, `+7.5 mm` X-min idler) |
-| **Option B: Stock Prusa MK4 (Non-S) `5015` Cooling** | **Prusa MK4 `5015` (`50x50x15 mm`) 5V 3-pin blower** | 2 stock printable parts from [Printables #451501](https://www.printables.com/model/451501-mk4mk39-printable-parts/files) (`Nextruder/fan-door-R2.stl` + `Nextruder/fan-shroud-R2.stl`) | Single-sided front-to-back | **`~38-40 mm`** (vertical `5015` flush against `fan-door-R2`) | **`~0-5 mm`** (depends on fan housing tolerance & wire exit) | `0` conflicts (rear X-switch stays behind Part 1, `+36 mm` Y-homing) |
-| *Not Recommended: Stock MK4S Tilted `5020`* | Prusa MK4S `5020` 5V blower | Printable shroud/case **+ metal MK4S fan-door bracket** | 360-degree | `+79.6 mm` (`45°` tilted blower nose) | **`~37 mm` lost** (`~115 mm` max Y with closed door) | Hits front glass door |
-| *Not Compatible: CORE One Rear `5020`* | Prusa CORE One `5020` 5V blower | Stock CORE One rear shroud | Dual-sided | Rear protrusion (`69 mm` behind carriage) | Collides **`49.2 mm`** into `back middle profile` | Fails Y-homing |
-
-### Option A Details: Left-Side `5020` 360-Degree-Style Cooling ([`cooling_5020_360/`](cooling_5020_360/))
-
-- **Files:**
-  - [`cooling_5020_360/Sovol_Zero_Nextruder_5020_Duct_360.step`](cooling_5020_360/Sovol_Zero_Nextruder_5020_Duct_360.step) - Exact hollow B-Rep solid (oriented flat bottom down for printing).
-  - [`cooling_5020_360/Sovol_Zero_Nextruder_5020_Duct_360.stl`](cooling_5020_360/Sovol_Zero_Nextruder_5020_Duct_360.stl) - Ready-to-slice mesh (`~24 g` in PCCF/ASA).
-  - [`cooling_5020_360/cooling_5020_360_preview.png`](cooling_5020_360/cooling_5020_360_preview.png) - Front, side, and top verification overlay.
-- **How it mounts:** Bolts directly to the Nextruder's **two existing left-side `40 mm` heatsink-fan `M3` holes** (swap the two `M3x18` screws for `2x M3x25`), leaving the `40 mm` heatsink fan intake 100% unobstructed and both Nextruder hotend thumbscrews fully cleared by circular cutouts. The `5020` blower drops into the slip-fit outlet collar (`0.00 mm^3` interference) and fastens with `3x M3` screws to the matching ear holes.
-- **Thermal & Bed Clearance:** Bottom face sits **`+3.50 mm` above the `8 mm` nozzle tip** (`Ø27.0 mm` central opening around heaterblock/sock, open rear U-slot clearing heater/thermistor wires and the CNC carriage). Verified **`0` collisions** across all 4 corners of the `152 x 152 mm` bed in `SOVOL_ZERO_3D_full.step`.
-- **Print Settings:** **PCCF, ASA, or ABS** (PLA/PETG will soften near the hotend), flat bottom face on build plate, `0.20 mm` layers, `3` perimeters, `20%` infill, paint-on tree supports under the side mounting plate overhang only (keep the internal hollow air channel support-free).
-
-![Left-Side 5020 360-Degree Cooling Duct Verification](cooling_5020_360/cooling_5020_360_preview.png)
-
-### Option B Details: Stock Prusa MK4 (Non-S) `5015` Printable Cooling
-
-Download from [Prusa MK4/MK3.9 Printable Parts (Printables #451501)](https://www.printables.com/model/451501-mk4mk39-printable-parts/files) under `Model files -> Nextruder`:
-- **`fan-door-R2.stl`** (PETG, ASA, or PCCF) - Hinged front print-fan door that attaches directly to the Nextruder `40 mm` heatsink fan (no metal bracket required).
-- **`fan-shroud-R2.stl`** (**must be printed in ASA, ABS, or PCCF** due to nozzle proximity) - Directs the `5015` 5V 3-pin blower outlet toward the nozzle.
-- **Notes:** Because the MK4 (non-S) `5015` mounts vertically instead of tilted `45°`, it stays nearly flush within Sovol Zero's `39.8 mm` front-door budget at `Y = 152 mm` (losing at most `~0-5 mm` of front Y if the door stays closed) and does not interfere with the raised rear X-endstop.
+Part cooling is currently **in progress**. The goal is a single, easily 3D-printable fan mount and duct reusing the stock Prusa **`5015` (`50x50x15 mm`) 5V 3-pin blower** (as used on Prusa CORE One / CORE One L / XL+) that:
+- Clears the closed Sovol Zero front glass door (`39.8 mm` budget in front of the nozzle at `Y = 152 mm`).
+- Clears the left X-idler seat during X-homing so the X-endstop triggers first with zero X or Y travel loss.
+- Prints cleanly without difficult internal supports.
 
 ---
 
@@ -116,7 +94,7 @@ Builders without access to a CNC mill can 3D-print the fused 1-piece carriage (`
   - `5.0 mm` variant: `4x M3x6` or `M3x8` low-profile SHCS (`DIN 7984`) or `ISO 7380` button-head screws.
   - `8.0 mm` variant: `4x M3x10` standard SHCS (`ISO 4762`).
 - **Stock Sovol Zero parts reused:** `2x` belt clamp blocks (`JXHSV05P-06025-d`) + `4x M3x12` SHCS, `1x` X-limit switch (`JXHMP4602-12019-g`, flipped `180°` vertically) + mounting screws (`M3` tapped or `M2.5` + nut).
-- **Stock Prusa Nextruder parts reused:** `3x` `Sloupek M3x12` stainless hex standoffs + `3x M3x10` heatsink screws, `2x M3x10` screws for `CXL_Loveboard_mount_A4`, plus the chosen cooling fan fasteners (`2x M3x25` + `3x M3` for Option A `5020` duct, or stock MK4 `fan-door-R2` hardware for Option B).
+- **Stock Prusa Nextruder parts reused:** `3x` `Sloupek M3x12` stainless hex standoffs + `3x M3x10` heatsink screws, `2x M3x10` screws for `CXL_Loveboard_mount_A4`, plus the `5015` cooling fan fasteners (TBD).
 
 ---
 
@@ -173,7 +151,7 @@ All Makera desktop CNC machines share the same `1/8"` (`3.175 mm`) collet ecosys
   3. `03_Prusa_Nextruder_Core` - Prusa Nextruder heatsink, planetary gearbox, extruder motor, heatsink fan, `3x Sloupek M3x12` standoffs, and `CXL Loveboard mount A4 v11` (cleaned of the stray breakaway plug body so `J14` and `J2` clear with `0` overlap).
   4. `04_can_loveboard_v1_PCB` - Full 3D `can-loveboard v1` KiCad PCB seated flush on the LoveBoard mount (`0` interference with both mount and modified rear cover; all 6 `B.Cu` headers aligned behind the 3 rear cutouts).
   5. `05_C1L_Rear_Cover_Modified_can_loveboard` - Modified rear printhead cover with the 3 back-wall cutouts.
-  6. `06_5020_360_Cooling_And_Nozzle` - Nextruder nozzle, custom left-side [`Sovol_Zero_Nextruder_5020_Duct_360`](cooling_5020_360/Sovol_Zero_Nextruder_5020_Duct_360.step), and `LDO50x20` 5V blower (`0 mm` lost Y travel with the front glass door closed).
+  6. `06_Cooling_And_Nozzle` - Nextruder nozzle (cooling duct/fan update in progress for the `5015` blower).
 - [`assembly_example/assembly_example_preview.png`](assembly_example/assembly_example_preview.png) - Full side, front, and zoomed toolhead verification views.
 
 ![Sovol Zero Nextruder Full Assembly Example](assembly_example/assembly_example_preview.png)
@@ -209,5 +187,4 @@ Every `B.Cu` header clears all interior ribs and screw bosses of the stock cover
 ## Attribution
 
 - Rear cover derived from Prusa Research's official `C1L_PRINTHEAD_COVER_REAR_E1_v5.step` ([Prusa CORE One L Full CAD Assembly](https://www.printables.com/model/1520379-prusa-core-one-l-full-cad-assembly)).
-- Optional stock `5015` part cooling references Prusa Research's official [MK4/MK3.9 Printable Parts (#451501)](https://www.printables.com/model/451501-mk4mk39-printable-parts/files).
 - Sovol Zero carriage and full-bed envelope clearances verified against Sovol's official `SOVOL_ZERO_3D_full.step` assembly.
