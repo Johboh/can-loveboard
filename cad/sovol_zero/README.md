@@ -45,7 +45,15 @@ For **generic Nextruder parts** (modified rear cover and `5015` 5V part cooling)
 - `*_FitTest_1Piece.stl` - Fused 1-piece STL for quick 3D-printed fit testing (or no-CNC plastic build).
 - `sovol_mount_*_preview.png` - Side, front, and top verification overlay.
 
-| `5.0 mm` Variant Verification | `8.0 mm` Variant Verification |
+| `5.0 mm` 2-Piece Assembly (3D Views) | `8.0 mm` 2-Piece Assembly (3D Views) |
+| :---: | :---: |
+| ![5mm Mount 3D Views](mount_5mm/Mount_5mm_views.png) | ![8mm Mount 3D Views](mount_8mm/Mount_8mm_views.png) |
+
+| `5.0 mm` Single-Plate Nested Layout | `8.0 mm` Single-Plate Nested Layout |
+| :---: | :---: |
+| ![5mm Nested 3D Views](mount_5mm/Mount_5mm_Nested_views.png) | ![8mm Nested 3D Views](mount_8mm/Mount_8mm_Nested_views.png) |
+
+| `5.0 mm` Envelope Check | `8.0 mm` Envelope Check |
 | :---: | :---: |
 | ![5mm Mount Verification](mount_5mm/sovol_mount_5mm_preview.png) | ![8mm Mount Verification](mount_8mm/sovol_mount_8mm_preview.png) |
 
@@ -141,7 +149,9 @@ All Makera desktop CNC machines share the same `1/8"` (`3.175 mm`) collet ecosys
   4. `04_can_loveboard_v1_PCB` - Full 3D `can-loveboard v1` KiCad PCB seated flush on the LoveBoard mount (`0` interference with both mount and modified rear cover; all 6 `B.Cu` headers aligned behind the 3 rear cutouts).
   5. `05_C1L_Rear_Cover_Modified_can_loveboard` - Generic modified rear printhead cover (`../`) with the 3 back-wall cutouts.
   6. `06_5015_Cooling_And_Nozzle` - Nextruder nozzle, generic [`Nextruder_5015_Mount`](../cooling_5015/Nextruder_5015_Mount.step), generic [`Nextruder_5015_Shroud`](../cooling_5015/Nextruder_5015_Shroud.step), and `Prusa_5015_5V_Blower` (`0 mm` lost X and `0 mm` lost Y travel).
-- [`assembly_example/assembly_example_preview.png`](assembly_example/assembly_example_preview.png) - Full side, front, and zoomed toolhead verification views.
+- [`assembly_example/Assembly_Example_views.png`](assembly_example/Assembly_Example_views.png) & [`assembly_example/assembly_example_preview.png`](assembly_example/assembly_example_preview.png) - 3-angle 3D toolhead/gantry render and full-frame envelope verification.
+
+![Sovol Zero Nextruder 3D Assembly Views](assembly_example/Assembly_Example_views.png)
 
 ![Sovol Zero Nextruder Full Assembly Example](assembly_example/assembly_example_preview.png)
 

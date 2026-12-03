@@ -29,7 +29,6 @@ When adapting the Nextruder to a non-Prusa printer, stock CORE One / XL+ rear-mo
 - **Files:**
   - [`cooling_5015/Nextruder_5015_Mount.step`](cooling_5015/Nextruder_5015_Mount.step) / [`.stl`](cooling_5015/Nextruder_5015_Mount.stl) - Bracket that bolts to the Nextruder `40 mm` heatsink fan's top `2x M3` corners (`2x M3x25`) and holds the `5015` blower above the heatsink fan (`Y = +65..+117 mm` above nozzle).
   - [`cooling_5015/Nextruder_5015_Shroud.step`](cooling_5015/Nextruder_5015_Shroud.step) / [`.stl`](cooling_5015/Nextruder_5015_Shroud.stl) - Left-edge drop chute + dual-side nozzle shroud that slips onto the `5015` outlet snout, anchors to the lower-left `40 mm` fan corner (`1x M3x25`), runs clear outside the `40 mm` fan blade circle, and directs airflow through **`~30°` downward-angled left and right exit jets** aimed just below the nozzle tip.
-  - [`cooling_5015/cooling_5015_preview.png`](cooling_5015/cooling_5015_preview.png) - Front, side, and top geometry overlay.
 - **Thermal & Envelope Highlights:**
   - **Unobstructed Heatbreak Cooling:** Because the `5015` sits above the `40 mm` heatsink fan and the drop chute runs along the far-left edge, the `40 mm` heatsink fan's `Ø38.4 mm` intake remains open.
   - **Compact Footprint:** Stays inside the Nextruder's X width (`~52 mm` wide across the fan/shroud) and adds only `~22 mm` in front of the `40 mm` heatsink fan (`~37.5 mm` ahead of the nozzle centerline).
@@ -38,7 +37,11 @@ When adapting the Nextruder to a non-Prusa printer, stock CORE One / XL+ rear-mo
   - Print `Shroud` in **PCCF, ASA, or ABS** (`0.20 mm` layers, `3` perimeters, `20%` infill, **0 supports**). `Mount` can be printed in PCCF, ASA, ABS, or PETG.
 - **Fasteners:** `3x M3x25` (replaces the top 2 and lower-left `40 mm` heatsink fan screws) and `2x M3` (for the `5015` mounting ears).
 
-![5015 Front-Vertical Mount & Dual-Side Shroud](cooling_5015/cooling_5015_preview.png)
+![5015 Cooling Assembly](cooling_5015/Nextruder_5015_Assembly_views.png)
+
+| `Nextruder_5015_Mount` (3D Views) | `Nextruder_5015_Shroud` (3D Views) |
+| :---: | :---: |
+| ![5015 Mount 3D Views](cooling_5015/Nextruder_5015_Mount_views.png) | ![5015 Shroud 3D Views](cooling_5015/Nextruder_5015_Shroud_views.png) |
 
 ---
 
@@ -47,7 +50,9 @@ When adapting the Nextruder to a non-Prusa printer, stock CORE One / XL+ rear-mo
 ### Files
 - [`C1L_PRINTHEAD_COVER_REAR_E1_v5_can_loveboard.step`](C1L_PRINTHEAD_COVER_REAR_E1_v5_can_loveboard.step) - Modified B-Rep STEP solid (exact OpenCASCADE boolean cuts).
 - [`C1L_PRINTHEAD_COVER_REAR_E1_v5_can_loveboard.stl`](C1L_PRINTHEAD_COVER_REAR_E1_v5_can_loveboard.stl) - Ready-to-slice high-resolution STL mesh (`0.04 mm` linear deflection).
-- [`cover_cutout_preview.png`](cover_cutout_preview.png) - Top-down rear alignment map showing the modified `1.50 mm` back wall (blue), untouched interior ribs/bosses (red/purple), PCB outline (green), and all 6 `B.Cu` headers (yellow).
+- [`cover_3d_views.png`](cover_3d_views.png) & [`cover_cutout_preview.png`](cover_cutout_preview.png) - 3-angle 3D render and top-down PCB/header cutout alignment map.
+
+![Modified Rear Cover 3D Views](cover_3d_views.png)
 
 ![Modified Rear Cover Cutout Alignment](cover_cutout_preview.png)
 
