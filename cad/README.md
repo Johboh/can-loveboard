@@ -49,7 +49,7 @@ When adapting the Nextruder to a compact enclosed CoreXY printer, stock CORE One
 - **Print Settings (100% Support-Free):**
   - Both parts are pre-oriented flat on the build plate (`Mount`: front face down; `Shroud`: flat bottom face down with `45°` self-supporting internal V-roof and `< 38°` curved duct overhang).
   - Print `Shroud` in **PCCF, ASA, or ABS** (`0.20 mm` layers, `3` perimeters, `20%` infill, **0 supports**). `Mount` can be printed in PCCF, ASA, ABS, or PETG.
-- **Fasteners:** `4x M3x25` or `M3x30` (through `Mount` standoffs into heatsink fan corners) and `2x M3x20` + nuts (for `5015` blower ears).
+- **Fasteners:** `4x M3x25` or `M3x30` SHCS (counterbored flush inside `Mount` standoffs into heatsink fan corners), `2x M3x20` + nuts (for `5015` blower ears), and `2x M3x8` (bolting `Shroud` retention tabs to `Mount`).
 
 ![5015 Cooling Assembly](cooling_5015/renders/Nextruder_5015_Assembly.png)
 

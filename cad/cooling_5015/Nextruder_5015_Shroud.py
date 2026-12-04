@@ -1,19 +1,20 @@
-"""Nextruder 5015 1-piece smooth 250-degree wrap-around cooling shroud.
+"""Nextruder 5015 1-piece smooth wrap-around cooling shroud.
 
-Replaces the 2-part bolted shroud with a single sleek, support-free printable
-part that slips directly onto the low front-mounted 5015 blower snout
-(Option A) and sweeps smoothly along a C2 curved loft (zero 90-degree bends,
+Single sleek, support-free printable part that slips onto the low front-mounted
+5015 blower snout (Option A), bolts rigidly to ``Nextruder_5015_Mount`` via
+two accessible front M3 tabs (world X = 16.5 & 44.5, Y = 169.5) so it cannot
+slip or sag, and sweeps smoothly along a C2 curved loft (zero 90-degree bends,
 max overhang < 38 deg) into a low-profile wrap-around horseshoe plenum.
 
 Key clearances (Sovol Zero 5.0 mm carriage + rotated +X heaterblock):
+* Zero overlap with ``Nextruder_5015_Mount`` (top slip-fit collar rear face
+  stops cleanly at world Z = 406.82 flush against the mount's front plane).
 * Open on the rear-left so both front-mounted X-endstop variants clear by
-  >= +3.5 mm and Part 1 clears by >= +1.5 mm everywhere.
+  >= +3.5 mm and Part 1 clears by >= +1.8 mm everywhere.
 * Wraps around the left, front, right, and rear-right of the rotated +X
   heaterblock with >= +3.0 mm clearance outside a 1.5 mm silicone sock.
-* Internal 45-degree self-supporting pitched roof inside the horseshoe arms
+* Internal 45-degree self-supporting pitched V-roof inside the horseshoe arms
   allows printing flat on its bottom face (Z = 0) with zero internal supports.
-* Downward-angled (~38 deg) outlet slots direct air ~2.0 mm below the nozzle
-  tip so it cools the printed part, not the nozzle.
 """
 
 from __future__ import annotations
@@ -27,14 +28,17 @@ while not (_REPO_ROOT / "cad" / "common.py").exists():
 sys.path.insert(0, str(_REPO_ROOT))
 
 from build123d import (
+    Box,
     BuildLine,
     BuildPart,
     BuildSketch,
     Circle,
+    Cylinder,
     Locations,
     Mode,
     Plane,
     Polygon,
+    Rectangle,
     RectangleRounded,
     Spline,
     extrude,
@@ -50,14 +54,15 @@ from cad.render import PART_COLORS
 # Local origin (0, 0, 0) = nozzle axis (30.50, 148.50, 382.82)
 # Local -Y = +Z_world (front), local +Y = -Z_world (rear), local +Z = +Y_world (up)
 # ---------------------------------------------------------------------------
-SHROUD_HEIGHT: float = 9.50    # world Y = 148.50 -> 158.00 (+2.50 mm above nozzle tip)
+SHROUD_HEIGHT: float = 9.50     # world Y = 148.50 -> 158.00 (+2.50 mm above nozzle tip)
 FLOOR_THICKNESS: float = 1.60
 WALL: float = 1.70
+MOUNT_FRONT_Y: float = -24.00   # world Z = 406.82 (front face of Nextruder_5015_Mount!)
 
 # Mirrored horseshoe centerline: open on REAR-LEFT (clears both X-endstop options
 # at Y >= +8.6 by >= +3.5 mm), wrapping smoothly around LEFT -> FRONT -> RIGHT ->
 # REAR-RIGHT while staying >= +3.0 mm outside the silicone sock (X=[-7.5, +16.55],
-# Y=[-8.0, +8.0]) and >= +1.5 mm ahead of Part 1 (Y = +15.0).
+# Y=[-8.0, +8.0]) and >= +1.8 mm ahead of Part 1 (Y = +15.0).
 HORSESHOE_CENTERLINE: tuple[tuple[float, float], ...] = (
     (-15.0,   1.5),   # left arm tip (Y_max = +5.1, +3.5 mm clear of Stock_SW)
     (-15.4,  -7.5),   # left arm mid
@@ -72,15 +77,22 @@ HORSESHOE_OUTER_HALF_W: float = 3.60   # 7.2 mm sleek arm width
 HORSESHOE_INNER_HALF_W: float = 2.00   # 4.0 mm unobstructed internal channel
 
 # Smooth 3-station C2 loft from top of horseshoe (Z=9.5) to 5015 snout (Z=23.8)
-# Constant corner radius across all 3 stations gives a single smooth BSpline surface.
 LOFT_STATIONS: tuple[tuple[float, float, float, float], ...] = (
     # (z, y_center, inner_w, inner_d)
-    ( 9.5, -21.2, 25.0,  8.4),
+    ( 9.5,  -21.2, 25.0,  8.4),
     (16.65, -26.8, 23.0, 12.2),
-    (23.8, -31.5, 21.2, 16.0),  # slip-fit over 5015 snout (20.0 x 15.0 mm)
+    (23.8,  -31.7, 21.6, 16.0),  # snug slip-fit over 5015 snout (20.0 x 15.0 mm)
 )
 INNER_CORNER_R: float = 2.00
-COLLAR_HEIGHT: float = 4.00     # slip-fit collar Z = 23.8 -> 27.8
+COLLAR_HEIGHT: float = 4.00      # slip-fit collar Z = 23.8 -> 27.8
+
+# 2x M3 retention tabs bolting directly into Nextruder_5015_Mount's bottom ears
+# world (14.00, 169.50) -> local (-16.50, Z = 21.00)
+# world (47.00, 169.50) -> local (+16.50, Z = 21.00)
+MOUNT_TAB_X: tuple[float, float] = (-16.50, 16.50)
+MOUNT_TAB_Z: float = 21.00       # world Y = 169.50 (2.8 mm below 5015 blower!)
+MOUNT_TAB_THICK: float = 3.20    # local Y = [-27.20, -24.00] (world Z = [406.82, 410.02])
+M3_CLEARANCE_D: float = 3.40
 
 PART_NAME = "Nextruder_5015_Shroud"
 
@@ -101,10 +113,9 @@ def build_shroud():
     z_top, yc_top, iw_top, id_top = LOFT_STATIONS[-1]
 
     with BuildPart() as part:
-        # 1. Outer smooth 250-degree horseshoe body (Z = [0.0, 9.5])
+        # 1. Outer smooth wrap-around horseshoe body (Z = [0.0, 9.5])
         with BuildSketch(Plane.XY):
             _add_horseshoe_ribbon(HORSESHOE_OUTER_HALF_W, rounded_tips=True)
-            # Blend front plenum smoothly into the upper curved duct footprint
             with Locations((0.0, yc0)):
                 RectangleRounded(
                     iw0 + 2 * WALL, id0 + 2 * WALL, INNER_CORNER_R + WALL
@@ -130,7 +141,31 @@ def build_shroud():
                 )
         extrude(amount=COLLAR_HEIGHT)
 
-        # 4. Subtract unobstructed horseshoe channel (Z = 1.6 -> 6.0 vertical,
+        # 4. Add 2x M3 retention tabs at Z = 21.00 (world Y = 169.50) sitting
+        #    flush against Mount's front face (local Y = -24.00 -> world Z = 406.82)
+        #    with 45-degree printable chamfers underneath so they print support-free!
+        for tx in MOUNT_TAB_X:
+            cx = (tx + (10.0 if tx > 0 else -10.0)) / 2.0
+            span_x = abs(tx - (10.0 if tx > 0 else -10.0)) + 8.4
+            # Build tab directly on Plane.XY using a 45-deg self-supporting bottom slope
+            with BuildSketch(Plane.XY.offset(MOUNT_TAB_Z - 7.0), mode=Mode.PRIVATE) as t_bot:
+                with Locations((10.5 if tx > 0 else -10.5, MOUNT_FRONT_Y - MOUNT_TAB_THICK / 2)):
+                    Rectangle(2.0, MOUNT_TAB_THICK)
+            with BuildSketch(Plane.XY.offset(MOUNT_TAB_Z - 3.6), mode=Mode.PRIVATE) as t_mid:
+                with Locations((cx, MOUNT_FRONT_Y - MOUNT_TAB_THICK / 2)):
+                    Rectangle(span_x, MOUNT_TAB_THICK)
+            loft([t_bot.sketch, t_mid.sketch], ruled=True)
+            with BuildSketch(Plane.XY.offset(MOUNT_TAB_Z - 3.6)):
+                with Locations((cx, MOUNT_FRONT_Y - MOUNT_TAB_THICK / 2)):
+                    Rectangle(span_x, MOUNT_TAB_THICK)
+            extrude(amount=7.4)  # Z = 17.4 -> 24.8 (centered on bolt Z = 21.0)
+
+        # 5. Trim anything above Z = 23.0 behind MOUNT_FRONT_Y (local Y > -24.0)
+        #    so the slip-fit collar NEVER overlaps Nextruder_5015_Mount!
+        with Locations((0.0, MOUNT_FRONT_Y + 5.0, 23.0 + 6.0 / 2.0)):
+            Box(45.0, 10.0, 6.0, mode=Mode.SUBTRACT)
+
+        # 6. Subtract unobstructed horseshoe channel (Z = 1.6 -> 6.0 vertical,
         #    then 45-degree self-supporting pitched V-roof Z = 6.0 -> 7.6!)
         with BuildSketch(Plane.XY.offset(FLOOR_THICKNESS)):
             _add_horseshoe_ribbon(HORSESHOE_INNER_HALF_W, rounded_tips=False)
@@ -138,20 +173,19 @@ def build_shroud():
                 RectangleRounded(iw0, id0, INNER_CORNER_R)
         extrude(amount=4.4, mode=Mode.SUBTRACT)
 
-        # 45-degree pitched internal ceiling inside horseshoe arms (Z = 6.0 -> 7.6)
         with BuildSketch(Plane.XY.offset(6.0), mode=Mode.PRIVATE) as roof_bot:
             _add_horseshoe_ribbon(HORSESHOE_INNER_HALF_W, rounded_tips=False)
         with BuildSketch(Plane.XY.offset(7.6), mode=Mode.PRIVATE) as roof_top:
             _add_horseshoe_ribbon(0.40, rounded_tips=False)
         loft([roof_bot.sketch, roof_top.sketch], ruled=True, mode=Mode.SUBTRACT)
 
-        # 5. Connect front plenum straight up through Z = 6.0 -> 9.5 into upper duct
+        # 7. Connect front plenum straight up through Z = 6.0 -> 9.5 into upper duct
         with BuildSketch(Plane.XY.offset(5.8)):
             with Locations((0.0, yc0)):
                 RectangleRounded(iw0, id0, INNER_CORNER_R)
         extrude(amount=3.9, mode=Mode.SUBTRACT)
 
-        # 6. Subtract smooth continuous C2 inner airflow loft (Z = 9.5 -> 23.8)
+        # 8. Subtract smooth continuous C2 inner airflow loft (Z = 9.5 -> 23.8)
         inner_sketches = []
         for z, yc, iw, id_ in LOFT_STATIONS:
             with BuildSketch(Plane.XY.offset(z), mode=Mode.PRIVATE) as sk:
@@ -160,13 +194,23 @@ def build_shroud():
             inner_sketches.append(sk.sketch)
         loft(inner_sketches, ruled=False, mode=Mode.SUBTRACT)
 
-        # 7. Subtract top slip-fit collar cavity (Z = 23.7 -> 28.3)
+        # 9. Subtract top slip-fit collar cavity (Z = 23.7 -> 28.3)
         with BuildSketch(Plane.XY.offset(z_top - 0.1)):
             with Locations((0.0, yc_top)):
                 RectangleRounded(iw_top, id_top, INNER_CORNER_R)
         extrude(amount=COLLAR_HEIGHT + 0.6, mode=Mode.SUBTRACT)
 
-        # 8. Add smooth internal teardrop flow-divider vane at front center
+        # 10. Drill 2x M3 clearance holes through the retention tabs (along local Y)
+        for tx in MOUNT_TAB_X:
+            with Locations((tx, MOUNT_FRONT_Y - MOUNT_TAB_THICK / 2, MOUNT_TAB_Z)):
+                Cylinder(
+                    M3_CLEARANCE_D / 2,
+                    MOUNT_TAB_THICK + 2.0,
+                    rotation=(90, 0, 0),
+                    mode=Mode.SUBTRACT,
+                )
+
+        # 11. Add smooth internal teardrop flow-divider vane at front center
         with BuildSketch(Plane.XY.offset(FLOOR_THICKNESS)):
             Polygon(
                 (0.0, -21.5),
@@ -177,10 +221,7 @@ def build_shroud():
                 Circle(0.8)
         extrude(amount=SHROUD_HEIGHT - FLOOR_THICKNESS - 1.5)
 
-        # 9. Subtract downward-angled (~38 deg) outlet slots along the lower inner
-        #    wall (Z = 1.6 -> 4.0) aimed ~2.0 mm below the nozzle tip (0, 0, -2.5),
-        #    leaving the upper inner wall (Z > 4.0) intact as a thermal shield!
-        # Left curved outlet slot (Y = [-11.0, +0.5])
+        # 12. Subtract downward-angled (~38 deg) outlet slots along lower inner wall
         with BuildSketch(Plane.XY.offset(1.6), mode=Mode.PRIVATE) as s_l_bot:
             with Locations((-11.6, -5.2)):
                 RectangleRounded(3.4, 11.5, 1.1)
@@ -189,7 +230,6 @@ def build_shroud():
                 RectangleRounded(3.4, 11.5, 1.1)
         loft([s_l_bot.sketch, s_l_top.sketch], ruled=True, mode=Mode.SUBTRACT)
 
-        # Front outlet slot (angled down-and-back toward nozzle tip)
         with BuildSketch(Plane.XY.offset(1.6), mode=Mode.PRIVATE) as s_f_bot:
             with Locations((0.5, -16.4)):
                 RectangleRounded(16.0, 3.4, 1.1)
@@ -198,7 +238,6 @@ def build_shroud():
                 RectangleRounded(16.0, 3.4, 1.1)
         loft([s_f_bot.sketch, s_f_top.sketch], ruled=True, mode=Mode.SUBTRACT)
 
-        # Right outlet slot (angled down-and-left below +X heaterblock sock)
         with BuildSketch(Plane.XY.offset(1.6), mode=Mode.PRIVATE) as s_r_bot:
             with Locations((20.0, -2.5)):
                 RectangleRounded(3.4, 15.0, 1.1)
@@ -207,7 +246,6 @@ def build_shroud():
                 RectangleRounded(3.4, 15.0, 1.1)
         loft([s_r_bot.sketch, s_r_top.sketch], ruled=True, mode=Mode.SUBTRACT)
 
-        # Rear-right angled outlet slot (completes wrap-around cooling)
         with BuildSketch(Plane.XY.offset(1.6), mode=Mode.PRIVATE) as s_rr_bot:
             with Locations((18.5, 6.4)):
                 RectangleRounded(6.0, 3.0, 1.0)

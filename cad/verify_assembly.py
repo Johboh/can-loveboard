@@ -63,6 +63,8 @@ IGNORE_NAME_KEYWORDS = (
     "M3x18",
     "M3 x 10",
     "M3 x 25",
+    "Bolt_",
+    "Nut_",
     "belt block",
 )
 
@@ -178,7 +180,11 @@ def check_static_interference(
 
     for i, (s1, n1, sh1, b1) in enumerate(custom):
         for j, (s2, n2, sh2, b2) in enumerate(entries):
-            if s1 == s2:
+            if id(sh1) == id(sh2):
+                continue
+            # Also check intra-subassembly interference inside our custom groups
+            # (e.g. Mount <-> Shroud, Mount <-> Blower, Part1 <-> Part2)!
+            if s1 == s2 and not s1.startswith(("02_", "06_")):
                 continue
             if frozenset((s1, s2)) in TOGGLE_PAIRS:
                 continue
