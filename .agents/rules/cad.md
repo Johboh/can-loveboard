@@ -45,8 +45,14 @@
   files.
 - After editing a script, run it with `.venv\Scripts\python <script>.py`
   (Windows) or `.venv/bin/python <script>.py` (POSIX), verify zero exceptions,
-  and inspect the generated PNG before finishing. Verify geometry against the
-  legacy STEP with `cad/verify_geometry.py`: equal volume, equal bounding box,
-  and zero residual volume in both boolean directions are authoritative. A
-  different face count is informational because legacy STEPs contain extra
-  coplanar split faces.
+  and inspect the generated PNG before finishing. Verify single-part geometry
+  against a reference STEP with `cad/verify_geometry.py`: equal volume, equal
+  bounding box, and zero residual volume in both boolean directions are
+  authoritative. A different face count is informational because legacy STEPs
+  contain extra coplanar split faces.
+- After modifying any carriage, shroud, endstop, or assembly script, rebuild
+  the assembly and run `.venv\Scripts\python cad/verify_assembly.py` (add
+  `--travel` whenever changing outer envelope, X-endstop, or cooling geometry).
+  Treat any non-zero exit code (static overlap, minimum thermal/mechanical
+  clearance violation, or travel/endstop collision) as a blocking failure to
+  fix before finishing.
