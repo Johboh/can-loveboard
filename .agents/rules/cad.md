@@ -27,6 +27,15 @@
   mating transforms, and export the assembly STEP and a multi-view SVG render
   with a different colour per component plus a legend. They must not rebuild
   part geometry.
+- Integration/presentation assemblies (`*_integration.py`) may compose the
+  Nextruder reference (core from `cad/references/nextruder.step`, PCB from
+  `hardware/v1/bom/can-loveboard_v1.step`, and rear cover from
+  `cad/C1L_PRINTHEAD_COVER_REAR_E1_v5_can_loveboard.step`) via
+  `cad.references.nextruder.load_nextruder()` and place the relevant cooling or
+  carriage parts at their existing world transforms. Keep them separate from the
+  standalone assembly scripts and export their own STEP and 3-view SVG. Use a
+  coarser render mesh for the large reference assembly while keeping the printed
+  parts smooth.
 - Purchased parts used only for reference (for example the `5015` blower) live
   in `cad/references/` with their own source, STEP/STL, and SVG. Reference
   geometry is modelled exactly and included in the relevant assembly.

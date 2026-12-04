@@ -44,9 +44,14 @@ For **generic Nextruder parts** (modified rear cover and `5015` 5V part cooling)
 - `*_Assembly.step` - Assembled Part 1 + Part 2 in Sovol Zero world coordinates.
 - `*_FitTest_1Piece.stl` - Fused 1-piece STL for quick 3D-printed fit testing (or no-CNC plastic build).
 - `assemble_5mm.py` / `assemble_8mm.py` - Import the generated part STEPs and write the assembly, nested, and fit-test outputs.
-- `renders/*.svg` - Solid, black-outlined, 3-view SVG renders of the parts, assembly (one colour per part with a legend), nested layout, and fit-test piece.
+- `assemble_5mm_integration.py` / `assemble_8mm_integration.py` - Integration assemblies: compose the Nextruder core + `can-loveboard v1` PCB + modified rear cover via `../../references/nextruder.py`, place Part 1 + Part 2 at their world transforms, and write `*_Integration.step` plus a coloured 3-view integration SVG.
+- `renders/*.svg` - Solid, black-outlined, 3-view SVG renders of the parts, assembly (one colour per part with a legend), nested layout, fit-test piece, and 3-view Nextruder integration.
 
-Run the part sources with `.venv\Scripts\python <part>.py`, then run the assembly script with `.venv\Scripts\python assemble_5mm.py` (or `assemble_8mm.py`). The assembly transforms are the exact legacy Sovol Zero placements; `cad/verify_geometry.py` reports zero both-way boolean residuals against the legacy assembly and nested STEPs. Assembly SVGs use [`../render.py`](../render.py), which draws a common-scale isometric/front-right/rear-left set with per-part colours.
+Run the part sources with `.venv\Scripts\python <part>.py`, then run the assembly script with `.venv\Scripts\python assemble_5mm.py` (or `assemble_8mm.py`). The assembly transforms are the exact legacy Sovol Zero placements; `cad/verify_geometry.py` reports zero both-way boolean residuals against the legacy assembly and nested STEPs. Assembly SVGs use [`../render.py`](../render.py), which draws a common-scale isometric/front-right/rear-left set with per-part colours. Run `assemble_5mm_integration.py` / `assemble_8mm_integration.py` for the Nextruder integration renders.
+
+| `5.0 mm` Mount on Nextruder | `8.0 mm` Mount on Nextruder |
+| :---: | :---: |
+| ![5mm Mount integration](mount_5mm/renders/Sovol_Zero_Nextruder_Mount_5mm_Integration.svg) | ![8mm Mount integration](mount_8mm/renders/Sovol_Zero_Nextruder_Mount_8mm_Integration.svg) |
 
 | `5.0 mm` 2-Piece Assembly (isometric) | `8.0 mm` 2-Piece Assembly (isometric) |
 | :---: | :---: |

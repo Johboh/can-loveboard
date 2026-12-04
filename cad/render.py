@@ -49,11 +49,18 @@ DEFAULT_LINE_WEIGHT: float = 0.22
 
 @dataclass(frozen=True)
 class RenderPart:
-    """One coloured component in a render."""
+    """One coloured component in a render.
+
+    ``tolerance`` / ``angular_tolerance`` override the render-wide tessellation
+    settings for this component.  Large reference assemblies can use a coarser
+    mesh while the printed parts stay smooth.
+    """
 
     shape: Shape
     color: Color
     label: str = ""
+    tolerance: float | None = None
+    angular_tolerance: float | None = None
 
 
 def _fmt(value: float) -> str:
@@ -167,9 +174,17 @@ def render_svg(
     meshes: list[tuple[RenderPart, list[Vector], list[tuple[int, int, int]]]] = []
     for part in parts:
         # A previous STL export may have left a very fine triangulation on the
-        # shape.  Drop it so the render uses the coarser, smaller preview mesh.
+        # shape.  Drop it so the render uses the coarse preview mesh.
         BRepTools.Clean_s(part.shape.wrapped)
-        vertices, triangles = part.shape.tessellate(tolerance, angular_tolerance)
+        part_tolerance = (
+            part.tolerance if part.tolerance is not None else tolerance
+        )
+        part_angular = (
+            part.angular_tolerance
+            if part.angular_tolerance is not None
+            else angular_tolerance
+        )
+        vertices, triangles = part.shape.tessellate(part_tolerance, part_angular)
         meshes.append((part, vertices, triangles))
 
     combined = Compound(children=[part.shape for part in parts])
