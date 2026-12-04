@@ -35,7 +35,7 @@ from cad.cooling_5015.assemble_5015 import (
     SHROUD_OFFSET,
 )
 from cad.references.nextruder import load_nextruder, nextruder_render_parts
-from cad.render import PART_COLORS, RenderPart, render_svg
+from cad.render import PART_COLORS, RenderPart, render_png
 
 HERE = Path(__file__).resolve().parent
 MOUNT_STEP = HERE / "Nextruder_5015_Mount.step"
@@ -74,17 +74,17 @@ def main() -> None:
         sum(s.volume for s in nextruder.solids())
         + mount.volume
         + shroud.volume
-        + blower.volume
+        + sum(s.volume for s in blower.solids())
     )
 
-    render_svg(
+    render_png(
         [
             *nextruder_render_parts(nextruder),
             RenderPart(mount, PART_COLORS["blue"], "5015 mount"),
             RenderPart(shroud, PART_COLORS["orange"], "5015 shroud"),
-            RenderPart(blower, PART_COLORS["gray"], "5015 blower (reference)"),
+            RenderPart(blower, PART_COLORS["gray"], "5015 blower (reference)", tolerance=0.8, angular_tolerance=0.6),
         ],
-        HERE / "renders" / f"{NAME}.svg",
+        HERE / "renders" / f"{NAME}.png",
         title="Nextruder with 5015 part cooling",
         views=INTEGRATION_VIEWS,
     )

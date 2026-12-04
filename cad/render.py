@@ -1,13 +1,10 @@
-"""Solid, black-outlined, multi-view SVG renderer for build123d shapes.
+"""Solid, black-outlined, multi-view PNG renderer for build123d shapes.
 
 Each tessellated triangle is filled with the part colour (painter's algorithm,
 far to near) and the hidden-line-removed visible edges are drawn on top in
-black.  Several views are placed side by side in one SVG; each part in an
+black.  Several views are placed side by side in one PNG; each part in an
 assembly can have its own colour.  Set ``shaded=True`` for flat directional
 shading instead of uniform fills.
-
-This keeps the technical black-outline look of the old ``ExportSVG`` drawings
-while giving the parts solid, readable colours.
 """
 
 from __future__ import annotations
@@ -19,8 +16,10 @@ from typing import Sequence
 
 from build123d import Compound, Drawing, Shape, Vector
 from OCP.BRepTools import BRepTools
+from PIL import Image, ImageDraw, ImageFont
 
 Color = tuple[float, float, float]
+RGB = tuple[int, int, int]
 View = tuple[str, tuple[float, float, float]]
 
 # Shared component palette so the same part keeps its colour in every render.
@@ -35,7 +34,7 @@ PART_COLORS: dict[str, Color] = {
     "red": (0.82, 0.30, 0.30),
 }
 
-# The first view is the isometric direction used by the previous SVG renders.
+# The first view is the isometric direction used by the preview renders.
 DEFAULT_VIEWS: tuple[View, ...] = (
     ("Isometric", (1.0, -1.0, 1.0)),
     ("Front-right", (-1.0, -1.0, 1.0)),
@@ -45,6 +44,13 @@ DEFAULT_VIEWS: tuple[View, ...] = (
 AMBIENT: float = 0.42
 SHADE_LEVELS: int = 32
 DEFAULT_LINE_WEIGHT: float = 0.22
+
+_FONT_CANDIDATES: tuple[str, ...] = (
+    "C:/Windows/Fonts/segoeui.ttf",
+    "C:/Windows/Fonts/arial.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    "/System/Library/Fonts/Helvetica.ttc",
+)
 
 
 @dataclass(frozen=True)
@@ -63,22 +69,33 @@ class RenderPart:
     angular_tolerance: float | None = None
 
 
-def _fmt(value: float) -> str:
-    """Compact SVG number (0.01 mm precision)."""
-
-    text = f"{value:.2f}"
-    if text in ("-0.00", "0.00"):
-        return "0"
-    text = text.rstrip("0").rstrip(".")
-    return text or "0"
+def _rgb(color: Color, scale: float = 1.0) -> RGB:
+    return tuple(
+        max(0, min(255, round(c * scale * 255))) for c in color
+    )  # type: ignore[return-value]
 
 
-def _hex(color: Color) -> str:
-    return "#" + "".join(f"{max(0, min(255, round(c * 255))):02x}" for c in color)
+def _hex_to_rgb(hex_color: str) -> RGB:
+    s = hex_color.lstrip("#")
+    return (int(s[0:2], 16), int(s[2:4], 16), int(s[4:6], 16))
 
 
-def _shade(color: Color, amount: float) -> str:
-    return _hex(tuple(max(0.0, min(1.0, c * amount)) for c in color))
+def _load_font(size_px: int, *, bold: bool = False) -> ImageFont.ImageFont:
+    candidates = _FONT_CANDIDATES
+    if bold:
+        candidates = (
+            "C:/Windows/Fonts/segoeuib.ttf",
+            "C:/Windows/Fonts/arialbd.ttf",
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+            *_FONT_CANDIDATES,
+        )
+    for font_path in candidates:
+        if Path(font_path).exists():
+            try:
+                return ImageFont.truetype(font_path, size_px)
+            except OSError:
+                continue
+    return ImageFont.load_default(size=size_px)
 
 
 def _view_basis(
@@ -94,47 +111,19 @@ def _view_basis(
     return view, right, screen_up
 
 
-def _edge_points(edge) -> tuple[list[tuple[float, float]], bool]:
-    """Sample a projected edge into 2D points and report whether it closes."""
+def _edge_points(edge) -> list[tuple[float, float]]:
+    """Sample a projected edge into 2D points."""
 
     length = edge.length
     if length < 1e-9:
-        return [], False
+        return []
     geometry = edge.geom_type.name
     if geometry == "LINE":
         count = 1
     else:
         count = max(4, min(96, int(length / 0.6) + 1))
     points = [edge.position_at(i / count) for i in range(count + 1)]
-    xy = [(point.X, point.Y) for point in points]
-    closed = math.hypot(xy[0][0] - xy[-1][0], xy[0][1] - xy[-1][1]) < 1e-6
-    return xy, closed
-
-
-def _polygon_path(points: Sequence[tuple[float, float]]) -> str:
-    if len(points) < 3:
-        return ""
-    x0, y0 = points[0]
-    commands = [f"M{_fmt(x0)} {_fmt(y0)}"]
-    for x, y in points[1:]:
-        commands.append(f"l{_fmt(x - x0)} {_fmt(y - y0)}")
-        x0, y0 = x, y
-    commands.append("z")
-    return "".join(commands)
-
-
-def _polyline_path(
-    points: Sequence[tuple[float, float]], closed: bool
-) -> str:
-    if len(points) < 2:
-        return ""
-    x0, y0 = points[0]
-    commands = [f"M{_fmt(x0)} {_fmt(y0)}"]
-    for x, y in points[1:]:
-        commands.append(f"L{_fmt(x)} {_fmt(y)}")
-    if closed:
-        commands.append("Z")
-    return "".join(commands)
+    return [(point.X, point.Y) for point in points]
 
 
 def _legend_width(parts: Sequence[RenderPart], font_size: float) -> float:
@@ -142,7 +131,7 @@ def _legend_width(parts: Sequence[RenderPart], font_size: float) -> float:
     return sum(3.6 + 2.0 + len(part.label) * char_width + 7.0 for part in parts)
 
 
-def render_svg(
+def render_png(
     parts: Sequence[RenderPart],
     path: str | Path,
     *,
@@ -152,29 +141,29 @@ def render_svg(
     tolerance: float = 0.5,
     angular_tolerance: float = 0.5,
     line_weight: float = DEFAULT_LINE_WEIGHT,
-    fill_stroke: float = 0.4,
     background: str = "#ffffff",
     margin: float = 5.0,
     padding: float = 5.0,
     gap: float = 7.0,
     font_size: float = 3.2,
     shaded: bool = False,
+    target_width_px: int = 1800,
+    max_height_px: int = 1200,
+    supersample: int = 2,
 ) -> Path:
-    """Render *parts* into a single multi-view SVG at *path*."""
+    """Render *parts* into a single multi-view PNG at *path*."""
 
     parts = list(parts)
     if not parts:
-        raise ValueError("render_svg requires at least one part")
+        raise ValueError("render_png requires at least one part")
 
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
 
-    # Tessellate once per part.  build123d caches the mesh on the shape, so the
-    # first call fixes the resolution.
+    # Tessellate once per part.  Drop any prior fine STL mesh first so the
+    # render uses the requested preview resolution.
     meshes: list[tuple[RenderPart, list[Vector], list[tuple[int, int, int]]]] = []
     for part in parts:
-        # A previous STL export may have left a very fine triangulation on the
-        # shape.  Drop it so the render uses the coarse preview mesh.
         BRepTools.Clean_s(part.shape.wrapped)
         part_tolerance = (
             part.tolerance if part.tolerance is not None else tolerance
@@ -202,7 +191,7 @@ def render_svg(
             combined, look_at=(0, 0, 0), look_from=look_from, with_hidden=False
         )
 
-        triangles_out: list[tuple[float, str, list[tuple[float, float]]]] = []
+        triangles_out: list[tuple[float, RGB, list[tuple[float, float]]]] = []
         min_x = min_y = math.inf
         max_x = max_y = -math.inf
 
@@ -219,21 +208,19 @@ def render_svg(
                 if normal.length < 1e-12:
                     continue
                 normal = normal.normalized()
-                # build123d's tessellation uses a consistent outward winding,
-                # so dropping back faces leaves disjoint front-facing regions.
+                # build123d's tessellation uses consistent outward winding, so
+                # dropping back faces leaves disjoint front-facing regions.
                 if normal.dot(view) <= 0.0:
                     continue
                 if shaded:
-                    diffuse = normal.dot(light)
-                    if diffuse < 0.0:
-                        diffuse = 0.0
+                    diffuse = max(0.0, normal.dot(light))
                     level = round(
                         (AMBIENT + (1.0 - AMBIENT) * diffuse) * SHADE_LEVELS
                     )
                     level = max(1, min(SHADE_LEVELS, level))
-                    color = _shade(part.color, level / SHADE_LEVELS)
+                    color = _rgb(part.color, level / SHADE_LEVELS)
                 else:
-                    color = _hex(part.color)
+                    color = _rgb(part.color)
 
                 pa = projected[index_a]
                 pb = projected[index_b]
@@ -247,29 +234,19 @@ def render_svg(
                     min_y = min(min_y, y)
                     max_y = max(max_y, y)
 
-        outline_paths: list[str] = []
+        outlines: list[list[tuple[float, float]]] = []
         for edge in drawing.visible_lines.edges():
-            points, closed = _edge_points(edge)
-            if not points:
+            points = _edge_points(edge)
+            if len(points) < 2:
                 continue
             for x, y in points:
                 min_x = min(min_x, x)
                 max_x = max(max_x, x)
                 min_y = min(min_y, y)
                 max_y = max(max_y, y)
-            outline_paths.append(_polyline_path(points, closed))
+            outlines.append(points)
 
         triangles_out.sort(key=lambda item: item[0])
-        runs: list[tuple[str, list[str]]] = []
-        for _, color, polygon in triangles_out:
-            polygon_path = _polygon_path(polygon)
-            if not polygon_path:
-                continue
-            if runs and runs[-1][0] == color:
-                runs[-1][1].append(polygon_path)
-            else:
-                runs.append((color, [polygon_path]))
-
         rendered_views.append(
             {
                 "title": view_title,
@@ -277,8 +254,8 @@ def render_svg(
                 "max_x": max_x,
                 "min_y": min_y,
                 "max_y": max_y,
-                "runs": runs,
-                "outlines": "".join(outline_paths),
+                "triangles": triangles_out,
+                "outlines": outlines,
             }
         )
 
@@ -300,26 +277,28 @@ def render_svg(
         + margin
     )
 
-    svg: list[str] = [
-        '<?xml version="1.0" encoding="UTF-8"?>',
-        (
-            f'<svg xmlns="http://www.w3.org/2000/svg" '
-            f'width="{_fmt(total_width)}mm" height="{_fmt(total_height)}mm" '
-            f'viewBox="0 0 {_fmt(total_width)} {_fmt(total_height)}">'
-        ),
-        f'<rect x="0" y="0" width="{_fmt(total_width)}" '
-        f'height="{_fmt(total_height)}" fill="{background}"/>',
-    ]
+    px_per_mm = min(target_width_px / total_width, max_height_px / total_height)
+    out_w = max(1, round(total_width * px_per_mm))
+    out_h = max(1, round(total_height * px_per_mm))
+    ss = max(1, supersample)
+    s = px_per_mm * ss
+
+    img = Image.new("RGB", (out_w * ss, out_h * ss), _hex_to_rgb(background))
+    draw = ImageDraw.Draw(img)
+
+    title_font = _load_font(max(12, round(font_size * 1.25 * s)), bold=True)
+    label_font = _load_font(max(10, round(font_size * s)))
 
     if title:
-        svg.append(
-            f'<text x="{_fmt(total_width / 2)}" '
-            f'y="{_fmt(margin + font_size * 1.2)}" '
-            f'text-anchor="middle" font-family="sans-serif" '
-            f'font-size="{_fmt(font_size * 1.25)}" font-weight="600" '
-            f'fill="#111111">{title}</text>'
+        draw.text(
+            ((total_width / 2.0) * s, (margin + font_size * 0.9) * s),
+            title,
+            fill=(17, 17, 17),
+            font=title_font,
+            anchor="mm",
         )
 
+    stroke_w = max(1, round(line_weight * s))
     for index, view in enumerate(rendered_views):
         cell_x = margin + index * (cell_width + gap)
         view_width = view["max_x"] - view["min_x"]
@@ -334,53 +313,83 @@ def render_svg(
             + view["max_y"]
         )
 
-        svg.append(
-            f'<text x="{_fmt(cell_x + cell_width / 2)}" '
-            f'y="{_fmt(content_top - font_size * 0.55)}" '
-            f'text-anchor="middle" font-family="sans-serif" '
-            f'font-size="{_fmt(font_size)}" fill="#222222">'
-            f"{view['title']}</text>"
+        draw.text(
+            (
+                (cell_x + cell_width / 2.0) * s,
+                (content_top - font_size * 0.75) * s,
+            ),
+            view["title"],
+            fill=(34, 34, 34),
+            font=label_font,
+            anchor="mm",
         )
-        svg.append(
-            f'<g transform="translate({_fmt(translate_x)} {_fmt(translate_y)}) '
-            f'scale(1 -1)">'
-        )
-        for color, polygon_paths in view["runs"]:
-            svg.append(
-                f'<path d="{"".join(polygon_paths)}" fill="{color}" '
-                f'fill-rule="nonzero" stroke="{color}" '
-                f'stroke-width="{_fmt(fill_stroke)}" stroke-linejoin="round"/>'
-            )
-        if view["outlines"]:
-            svg.append(
-                f'<path d="{view["outlines"]}" fill="none" stroke="#111111" '
-                f'stroke-width="{_fmt(line_weight)}" stroke-linecap="round" '
-                f'stroke-linejoin="round"/>'
-            )
-        svg.append("</g>")
+
+        for _, color, polygon in view["triangles"]:
+            pts = [((translate_x + x) * s, (translate_y - y) * s) for x, y in polygon]
+            draw.polygon(pts, fill=color, outline=color)
+
+        for pts_mm in view["outlines"]:
+            pts = [((translate_x + x) * s, (translate_y - y) * s) for x, y in pts_mm]
+            draw.line(pts, fill=(17, 17, 17), width=stroke_w, joint="curve")
 
     if legend_height:
         legend_y = content_top + cell_height + font_size * 0.4
         total_legend_width = _legend_width(parts, font_size)
         legend_x = (total_width - total_legend_width) / 2.0
+        swatch_w = max(1, round(0.15 * s))
         for part in parts:
-            svg.append(
-                f'<rect x="{_fmt(legend_x)}" y="{_fmt(legend_y)}" '
-                f'width="3.6" height="3.6" fill="{_hex(part.color)}" '
-                f'stroke="#111111" stroke-width="0.15"/>'
+            draw.rectangle(
+                [
+                    legend_x * s,
+                    legend_y * s,
+                    (legend_x + 3.6) * s,
+                    (legend_y + 3.6) * s,
+                ],
+                fill=_rgb(part.color),
+                outline=(17, 17, 17),
+                width=swatch_w,
             )
             legend_x += 5.6
             if part.label:
-                svg.append(
-                    f'<text x="{_fmt(legend_x)}" '
-                    f'y="{_fmt(legend_y + font_size * 1.0)}" '
-                    f'font-family="sans-serif" font-size="{_fmt(font_size)}" '
-                    f'fill="#222222">{part.label}</text>'
+                draw.text(
+                    (legend_x * s, (legend_y + 1.8) * s),
+                    part.label,
+                    fill=(34, 34, 34),
+                    font=label_font,
+                    anchor="lm",
                 )
                 legend_x += len(part.label) * font_size * 0.55 + 7.0
             else:
                 legend_x += 7.0
 
-    svg.append("</svg>")
-    path.write_text("\n".join(svg), encoding="utf-8")
+    if ss > 1:
+        img = img.resize((out_w, out_h), Image.Resampling.LANCZOS)
+    img.save(path, format="PNG", optimize=True)
     return path
+
+
+def main(argv: Sequence[str] | None = None) -> None:
+    """Render a standalone STEP file to a multi-view PNG from the CLI."""
+
+    import argparse
+
+    from build123d import import_step
+
+    parser = argparse.ArgumentParser(description="Render a STEP file to PNG.")
+    parser.add_argument("step_path", type=Path)
+    parser.add_argument("png_path", type=Path)
+    parser.add_argument("--title", default=None)
+    parser.add_argument("--color", default="gray", choices=tuple(PART_COLORS))
+    args = parser.parse_args(argv)
+
+    shape = import_step(args.step_path)
+    render_png(
+        [RenderPart(shape, PART_COLORS[args.color], args.title or args.step_path.stem)],
+        args.png_path,
+        title=args.title or args.step_path.stem,
+        legend=False,
+    )
+
+
+if __name__ == "__main__":
+    main()

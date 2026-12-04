@@ -29,7 +29,7 @@ sys.path.insert(0, str(_REPO_ROOT))
 from build123d import Compound, export_step, export_stl, import_step
 
 from cad.common import matrix_location
-from cad.render import PART_COLORS, RenderPart, render_svg
+from cad.render import PART_COLORS, RenderPart, render_png
 
 HERE = Path(__file__).resolve().parent
 P1_STEP = HERE / "Sovol_Zero_Nextruder_Mount_5mm_P1_FrontPlate.step"
@@ -71,25 +71,25 @@ def main() -> None:
 
     renders = HERE / "renders"
     renders.mkdir(exist_ok=True)
-    render_svg(
+    render_png(
         [
             RenderPart(p1_placed, PART_COLORS["blue"], "Part 1 - front plate"),
             RenderPart(p2_placed, PART_COLORS["orange"], "Part 2 - top bridge"),
         ],
-        renders / f"{NAME}_Assembly.svg",
+        renders / f"{NAME}_Assembly.png",
         title=f"{NAME} assembly",
     )
-    render_svg(
+    render_png(
         [
             RenderPart(p1, PART_COLORS["blue"], "Part 1 - front plate"),
             RenderPart(p2_nested, PART_COLORS["orange"], "Part 2 - top bridge"),
         ],
-        renders / f"{NAME}_SinglePlate_Nested.svg",
+        renders / f"{NAME}_SinglePlate_Nested.png",
         title=f"{NAME} single-plate nested layout",
     )
-    render_svg(
+    render_png(
         [RenderPart(fit_test, PART_COLORS["green"], "Fused fit-test piece")],
-        renders / f"{NAME}_FitTest_1Piece.svg",
+        renders / f"{NAME}_FitTest_1Piece.png",
         title=f"{NAME} fused fit-test piece",
     )
 

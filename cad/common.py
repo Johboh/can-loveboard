@@ -1,7 +1,7 @@
 ﻿"""Shared build123d output helpers.
 
 Every part script exports its STEP and STL next to the script (the paths the
-project READMEs link to) and a solid-colour multi-view SVG into ``renders/``.
+project READMEs link to) and a solid-colour multi-view PNG into ``renders/``.
 """
 
 from __future__ import annotations
@@ -11,7 +11,7 @@ from pathlib import Path
 from build123d import Location, Shape, export_step, export_stl
 from OCP.gp import gp_Trsf
 
-from cad.render import RenderPart, render_svg
+from cad.render import RenderPart, render_png
 
 DEFAULT_PART_COLOR: tuple[float, float, float] = (0.38, 0.55, 0.75)
 
@@ -39,11 +39,11 @@ def export_part(
     color: tuple[float, float, float] = DEFAULT_PART_COLOR,
     label: str | None = None,
 ) -> tuple[Path, Path, Path]:
-    """Export STEP, STL and a solid multi-view SVG for *part*.
+    """Export STEP, STL and a solid multi-view PNG for *part*.
 
-    The STEP/STL are written beside the calling script; the SVG preview is
-    written to ``renders/<name>.svg``.  Returns ``(step_path, stl_path,
-    svg_path)``.
+    The STEP/STL are written beside the calling script; the PNG preview is
+    written to ``renders/<name>.png``.  Returns ``(step_path, stl_path,
+    png_path)``.
     """
 
     script_dir = Path(script_dir)
@@ -52,16 +52,16 @@ def export_part(
 
     step_path = script_dir / f"{name}.step"
     stl_path = script_dir / f"{name}.stl"
-    svg_path = renders / f"{name}.svg"
+    png_path = renders / f"{name}.png"
 
     export_step(part, str(step_path))
     export_stl(part, str(stl_path), tolerance=0.005)
 
-    render_svg(
+    render_png(
         [RenderPart(part, color, label or name)],
-        svg_path,
+        png_path,
         title=label or name,
         legend=False,
     )
 
-    return step_path, stl_path, svg_path
+    return step_path, stl_path, png_path

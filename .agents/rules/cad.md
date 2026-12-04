@@ -14,17 +14,17 @@
 ## Output & Verification Pipeline
 - Every part script owns exactly one STEP and one STL, written next to the
   script (the paths the READMEs link to). Do **not** duplicate them into an
-  `exports/` folder. Render exactly one solid, black-outlined, multi-view SVG
+  `exports/` folder. Render exactly one solid, black-outlined, multi-view PNG
   preview into `renders/`:
   - `export_step(part, "<script_dir>/<part_name>.step")`
   - `export_stl(part, "<script_dir>/<part_name>.stl", tolerance=0.005)`
-  - Use `cad.render.render_svg([RenderPart(part, color, label)], path)` for the
+  - Use `cad.render.render_png([RenderPart(part, color, label)], path)` for the
     preview. It fills tessellated faces, draws hidden-line-removed black
     outlines, and lays 3 views out at a common scale.
 - Use `cad.common.export_part(part, "<part_name>", Path(__file__).parent,
   color=PART_COLORS["blue"])` to apply the convention above.
 - Assembly scripts import the generated part STEP files, apply the documented
-  mating transforms, and export the assembly STEP and a multi-view SVG render
+  mating transforms, and export the assembly STEP and a multi-view PNG render
   with a different colour per component plus a legend. They must not rebuild
   part geometry.
 - Integration/presentation assemblies (`*_integration.py`) may compose the
@@ -33,17 +33,19 @@
   `cad/C1L_PRINTHEAD_COVER_REAR_E1_v5_can_loveboard.step`) via
   `cad.references.nextruder.load_nextruder()` and place the relevant cooling or
   carriage parts at their existing world transforms. Keep them separate from the
-  standalone assembly scripts and export their own STEP and 3-view SVG. Use a
+  standalone assembly scripts and export their own STEP and 3-view PNG. Use a
   coarser render mesh for the large reference assembly while keeping the printed
   parts smooth.
-- Purchased parts used only for reference (for example the `5015` blower) live
-  in `cad/references/` with their own source, STEP/STL, and SVG. Reference
-  geometry is modelled exactly and included in the relevant assembly.
-- Do not keep duplicate PNG renders when a generated SVG exists. Point README
-  image links at the `renders/*.svg` files.
+- Purchased parts used only for reference (for example the `5015` blower STEP in
+  `cad/references/Blower_5015.step`) live in `cad/references/` with their STEP
+  and multi-view PNG render in `cad/references/renders/`. Reference geometry is
+  included directly in the relevant assembly.
+- Use PNG renders (`renders/*.png`), never SVGs, because complex assemblies
+  produce multi-megabyte SVGs. Point README image links at the `renders/*.png`
+  files.
 - After editing a script, run it with `.venv\Scripts\python <script>.py`
   (Windows) or `.venv/bin/python <script>.py` (POSIX), verify zero exceptions,
-  and inspect the generated SVG before finishing. Verify geometry against the
+  and inspect the generated PNG before finishing. Verify geometry against the
   legacy STEP with `cad/verify_geometry.py`: equal volume, equal bounding box,
   and zero residual volume in both boolean directions are authoritative. A
   different face count is informational because legacy STEPs contain extra

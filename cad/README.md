@@ -13,11 +13,11 @@ This directory is split into **generic Nextruder parts** (usable on any printer 
 
 Every generated part has a Builder-mode `build123d` source next to its STEP/STL:
 
-- Run a part with `.venv\Scripts\python cad\<folder>\<part>.py`. Each script writes exactly one STEP and one STL beside the script and a solid, black-outlined, 3-view SVG into `renders/`.
-- Assembly scripts (`assemble_*.py`) import the generated part STEPs with `import_step()` and place them with documented transforms; they do not rebuild part geometry. They write the assembled STEP and a 3-view SVG with one colour per component and a legend.
-- Integration scripts (`*_integration.py`) are presentation/clearance assemblies: they compose the Nextruder core, `can-loveboard v1` PCB, and modified rear cover, add the relevant cooling or carriage parts at their world placements, and write a separate integration STEP and 3-view SVG. They do not replace the standalone part assemblies.
-- [`references/`](references/) holds reference parts used only for assembly and clearance checks. [`references/Blower_5015.py`](references/Blower_5015.py) reproduces the Prusa `5015` 5V blower, [`references/nextruder.step`](references/nextruder.step) is the Nextruder core, and the PCB / rear cover are pulled from [`hardware/v1/bom/can-loveboard_v1.step`](../hardware/v1/bom/can-loveboard_v1.step) and [`C1L_PRINTHEAD_COVER_REAR_E1_v5_can_loveboard.step`](C1L_PRINTHEAD_COVER_REAR_E1_v5_can_loveboard.step).
-- [`render.py`](render.py) is the shared solid multi-view SVG renderer: flat fills, black hidden-line-removed outlines, per-part colours, and a common scale across views.
+- Run a part with `.venv\Scripts\python cad\<folder>\<part>.py`. Each script writes exactly one STEP and one STL beside the script and a solid, black-outlined, 3-view PNG into `renders/`.
+- Assembly scripts (`assemble_*.py`) import the generated part STEPs with `import_step()` and place them with documented transforms; they do not rebuild part geometry. They write the assembled STEP and a 3-view PNG with one colour per component and a legend.
+- Integration scripts (`*_integration.py`) are presentation/clearance assemblies: they compose the Nextruder core, `can-loveboard v1` PCB, and modified rear cover, add the relevant cooling or carriage parts at their world placements, and write a separate integration STEP and 3-view PNG. They do not replace the standalone part assemblies.
+- [`references/`](references/) holds reference parts used only for assembly and clearance checks. [`references/Blower_5015.step`](references/Blower_5015.step) is the purchased Prusa `5015` 5V blower STEP reference, [`references/nextruder.step`](references/nextruder.step) is the Nextruder core, and the PCB / rear cover are pulled from [`hardware/v1/bom/can-loveboard_v1.step`](../hardware/v1/bom/can-loveboard_v1.step) and [`C1L_PRINTHEAD_COVER_REAR_E1_v5_can_loveboard.step`](C1L_PRINTHEAD_COVER_REAR_E1_v5_can_loveboard.step).
+- [`render.py`](render.py) is the shared solid multi-view PNG renderer: flat fills, black hidden-line-removed outlines, per-part colours, and a common scale across views.
 - `cad/verify_geometry.py <generated.step> <reference.step>` compares volume, bounding box, and both boolean directions (`A - B` and `B - A`). Zero residual volume in both directions is the authoritative geometry check; face-count differences are informational because the legacy STEPs contain extra coplanar split faces.
 
 ---
@@ -41,9 +41,9 @@ When adapting the Nextruder to a non-Prusa printer, stock CORE One / XL+ rear-mo
   - [`cooling_5015/Nextruder_5015_Mount.step`](cooling_5015/Nextruder_5015_Mount.step) / [`.stl`](cooling_5015/Nextruder_5015_Mount.stl) - Bracket that bolts to the Nextruder `40 mm` heatsink fan's top `2x M3` corners (`2x M3x25`) and holds the `5015` blower above the heatsink fan (`Y = +65..+117 mm` above nozzle).
   - [`cooling_5015/Nextruder_5015_Shroud.step`](cooling_5015/Nextruder_5015_Shroud.step) / [`.stl`](cooling_5015/Nextruder_5015_Shroud.stl) - Left-edge drop chute + dual-side nozzle shroud that slips onto the `5015` outlet snout, anchors to the lower-left `40 mm` fan corner (`1x M3x25`), runs clear outside the `40 mm` fan blade circle, and directs airflow through **`~30°` downward-angled left and right exit jets** aimed just below the nozzle tip.
   - [`cooling_5015/assemble_5015.py`](cooling_5015/assemble_5015.py) - Imports the two generated STEPs plus the reference blower STEP and writes the assembled [`Nextruder_5015_Assembly.step`](cooling_5015/Nextruder_5015_Assembly.step). The purchased blower is shown in place for clearance checks but is not a printable part.
-  - [`cooling_5015/assemble_5015_integration.py`](cooling_5015/assemble_5015_integration.py) - Integration assembly: composes the Nextruder core + `can-loveboard v1` PCB + modified rear cover with the mount, shroud, and blower, then writes [`Nextruder_5015_Integration.step`](cooling_5015/Nextruder_5015_Integration.step) and a coloured 3-view integration SVG.
-  - [`references/Blower_5015.step`](references/Blower_5015.step) / [`.stl`](references/Blower_5015.stl) - Modelled Prusa `5015` 5V blower reference (purchased part), placed on the mount plate with its outlet feeding the shroud tower.
-  - [`cooling_5015_right/`](cooling_5015_right/) - Right/mirrored `5015` variant (mount + shroud). Its assembly is intentionally not generated yet.
+  - [`cooling_5015/assemble_5015_integration.py`](cooling_5015/assemble_5015_integration.py) - Integration assembly: composes the Nextruder core + `can-loveboard v1` PCB + modified rear cover with the mount, shroud, and blower, then writes [`Nextruder_5015_Integration.step`](cooling_5015/Nextruder_5015_Integration.step) and a coloured 3-view integration PNG.
+  - [`references/Blower_5015.step`](references/Blower_5015.step) - Purchased Prusa `5015` 5V blower STEP reference, placed on the mount plate with its outlet feeding the shroud tower.
+  - [`cooling_5015_right/`](cooling_5015_right/) - Right/side-mounted `5015` variant (`Nextruder_5015_Right_Mount`, `Nextruder_5015_Right_Shroud`, [`assemble_5015_right.py`](cooling_5015_right/assemble_5015_right.py) -> [`Nextruder_5015_Right_Assembly.step`](cooling_5015_right/Nextruder_5015_Right_Assembly.step), and [`assemble_5015_right_integration.py`](cooling_5015_right/assemble_5015_right_integration.py) -> [`Nextruder_5015_Right_Integration.step`](cooling_5015_right/Nextruder_5015_Right_Integration.step)).
 - **Thermal & Envelope Highlights:**
   - **Unobstructed Heatbreak Cooling:** Because the `5015` sits above the `40 mm` heatsink fan and the drop chute runs along the far-left edge, the `40 mm` heatsink fan's `Ø38.4 mm` intake remains open.
   - **Compact Footprint:** Stays inside the Nextruder's X width (`~52 mm` wide across the fan/shroud) and adds only `~18 mm` in front of the `40 mm` heatsink fan (`~33.5 mm` ahead of the nozzle centerline).
@@ -52,21 +52,23 @@ When adapting the Nextruder to a non-Prusa printer, stock CORE One / XL+ rear-mo
   - Print `Shroud` in **PCCF, ASA, or ABS** (`0.20 mm` layers, `3` perimeters, `20%` infill, **0 supports**). `Mount` can be printed in PCCF, ASA, ABS, or PETG.
 - **Fasteners:** `3x M3x25` (replaces the top 2 and lower-left `40 mm` heatsink fan screws) and `2x M3` (for the `5015` mounting ears).
 
-![5015 Cooling Assembly](cooling_5015/renders/Nextruder_5015_Assembly.svg)
+![5015 Cooling Assembly](cooling_5015/renders/Nextruder_5015_Assembly.png)
 
-![5015 cooling integrated on the Nextruder](cooling_5015/renders/Nextruder_5015_Integration.svg)
+![5015 cooling integrated on the Nextruder](cooling_5015/renders/Nextruder_5015_Integration.png)
 
 *Integration view: the reference Nextruder (steel core, teal LoveBoard PCB, red rear cover) with the blue `5015` mount, orange shroud, and grey reference blower in place.*
 
 | `Nextruder_5015_Mount` (isometric) | `Nextruder_5015_Shroud` (isometric) |
 | :---: | :---: |
-| ![5015 Mount isometric](cooling_5015/renders/Nextruder_5015_Mount.svg) | ![5015 Shroud isometric](cooling_5015/renders/Nextruder_5015_Shroud.svg) |
+| ![5015 Mount isometric](cooling_5015/renders/Nextruder_5015_Mount.png) | ![5015 Shroud isometric](cooling_5015/renders/Nextruder_5015_Shroud.png) |
+
+![Right 5015 Cooling Assembly](cooling_5015_right/renders/Nextruder_5015_Right_Assembly.png)
+
+![Right 5015 cooling integrated on the Nextruder](cooling_5015_right/renders/Nextruder_5015_Right_Integration.png)
 
 | Right `5015` mount (isometric) | Right `5015` shroud (isometric) |
 | :---: | :---: |
-| ![5015 Right Mount isometric](cooling_5015_right/renders/Nextruder_5015_Right_Mount.svg) | ![5015 Right Shroud isometric](cooling_5015_right/renders/Nextruder_5015_Right_Shroud.svg) |
-
-*The right/mirrored `5015` variant currently ships as verified parts only; its assembly is not generated yet.*
+| ![5015 Right Mount isometric](cooling_5015_right/renders/Nextruder_5015_Right_Mount.png) | ![5015 Right Shroud isometric](cooling_5015_right/renders/Nextruder_5015_Right_Shroud.png) |
 
 ---
 

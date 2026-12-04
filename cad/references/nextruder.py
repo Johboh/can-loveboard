@@ -15,7 +15,7 @@ from the old Sovol Zero assembly (the board plate and cover are coincident with
 the previous reference to ``0.0000 mm`` distance; only a translation is needed).
 They are kept here so every integration assembly uses the same placement.
 
-The full assembly is kept in the integration STEPs.  For the SVG renders the
+The full assembly is kept in the integration STEPs.  For the PNG renders the
 PCB's tiny electronic components are dropped: they are invisible at assembly
 scale, and they account for roughly half of the triangles.
 """

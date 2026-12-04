@@ -1,11 +1,8 @@
 """Assemble the left / original Nextruder 5015 part-cooling set.
 
 The mount and shroud are imported from their generated STEP files and the
-purchased 5015 blower from ``cad/references``; no part geometry is rebuilt
-here.  The transforms are the exact placements recovered from the legacy
-``Sovol_Zero_Nextruder_Assembly_Example.step`` (sub-assembly
-``06_5015_Cooling_And_Nozzle``) and verified with both-way boolean cuts
-(zero residual volume).
+purchased 5015 blower from ``cad/references/Blower_5015.step``; no part
+geometry is rebuilt here.
 
 Mating surfaces
 ---------------
@@ -17,10 +14,10 @@ Mating surfaces
   lower-left ``40 mm`` fan corner.  The r25.9 fan-saddle cut receives the
   round 5015 blower body, and the local ``Z = 66`` top opening slips over the
   blower outlet snout.
-* Reference blower, ``Blower_5015``: its bottom face sits on the mount plate
-  (world ``Z = 403.5``), the scroll axis is at ``(33.65, 240.15)`` and the
-  flat outlet face at ``Y = 214.5`` mates with the shroud's front tower
-  opening.
+* Reference blower, ``Blower_5015.step``: local ``Y = 0`` flat back sits on the
+  mount plate (world ``Z = 403.5``), local ``+Y`` (circular intake) faces
+  ``+Z_world``, and local ``+Z`` outlet snout sits at ``world Y = 214.5`` inside
+  the shroud's front tower opening (``X = [9.0, 29.0]``).
 
 World coordinates are the Sovol Zero coordinates used by the legacy assembly.
 """
@@ -38,7 +35,7 @@ sys.path.insert(0, str(_REPO_ROOT))
 from build123d import Compound, export_step, import_step
 
 from cad.common import matrix_location
-from cad.render import PART_COLORS, RenderPart, render_svg
+from cad.render import PART_COLORS, RenderPart, render_png
 
 HERE = Path(__file__).resolve().parent
 MOUNT_STEP = HERE / "Nextruder_5015_Mount.step"
@@ -54,9 +51,11 @@ MOUNT_OFFSET = (35.0, 235.0, 401.95)
 SHROUD_MATRIX = ((1, 0, 0), (0, 0, 1), (0, -1, 0))
 SHROUD_OFFSET = (30.5, 152.5, 386.32)
 
-# Blower frame: axis at local origin, bottom at Z = 0, outlet towards -Y.
-BLOWER_MATRIX = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
-BLOWER_OFFSET = (33.65, 240.15, 403.5)
+# True Blower_5015.step frame: thickness along local Y (0..15), outlet towards +Z.
+# Rotate +90 deg around X so (x, y, z)_local -> (x, -z, y)_world:
+# back Y=0 on Z=403.5, intake Y=15 facing +Z, outlet snout X=[9..29], Y=214.5.
+BLOWER_MATRIX = ((1, 0, 0), (0, 0, -1), (0, 1, 0))
+BLOWER_OFFSET = (36.50, 239.90, 403.5)
 
 
 def main() -> None:
@@ -70,20 +69,29 @@ def main() -> None:
         matrix_location(BLOWER_MATRIX, BLOWER_OFFSET)
     )
 
+    total_volume = (
+        mount.volume + shroud.volume + sum(s.volume for s in blower.solids())
+    )
     assembly = Compound(children=[mount, shroud, blower])
     export_step(assembly, str(HERE / f"{NAME}.step"))
 
-    render_svg(
+    render_png(
         [
             RenderPart(mount, PART_COLORS["blue"], "5015 mount"),
             RenderPart(shroud, PART_COLORS["orange"], "5015 shroud"),
-            RenderPart(blower, PART_COLORS["gray"], "5015 blower (reference)"),
+            RenderPart(
+                blower,
+                PART_COLORS["gray"],
+                "5015 blower (reference)",
+                tolerance=0.8,
+                angular_tolerance=0.6,
+            ),
         ],
-        HERE / "renders" / f"{NAME}.svg",
+        HERE / "renders" / f"{NAME}.png",
         title="Nextruder 5015 part cooling",
     )
 
-    print(f"{NAME}: volume={assembly.volume:.4f} mm^3")
+    print(f"{NAME}: volume={total_volume:.4f} mm^3")
 
 
 if __name__ == "__main__":

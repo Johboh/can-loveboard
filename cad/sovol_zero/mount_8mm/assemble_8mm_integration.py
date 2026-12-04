@@ -22,7 +22,7 @@ from build123d import Compound, export_step, import_step
 
 from cad.common import matrix_location
 from cad.references.nextruder import load_nextruder, nextruder_render_parts
-from cad.render import PART_COLORS, RenderPart, render_svg
+from cad.render import PART_COLORS, RenderPart, render_png
 from cad.sovol_zero.mount_8mm.assemble_8mm import (
     P1_MATRIX,
     P1_OFFSET,
@@ -54,13 +54,13 @@ def main() -> None:
     # can invalidate the parent compound's cached volume in build123d.
     total_volume = sum(s.volume for s in nextruder.solids()) + p1.volume + p2.volume
 
-    render_svg(
+    render_png(
         [
             *nextruder_render_parts(nextruder),
             RenderPart(p1, PART_COLORS["blue"], "Part 1 - front plate"),
             RenderPart(p2, PART_COLORS["orange"], "Part 2 - top bridge"),
         ],
-        HERE / "renders" / f"{NAME}.svg",
+        HERE / "renders" / f"{NAME}.png",
         title="Nextruder on the Sovol Zero 8 mm carriage",
         views=INTEGRATION_VIEWS,
     )
