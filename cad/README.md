@@ -4,7 +4,7 @@ This directory is split into **generic Nextruder parts** (usable on any printer 
 
 ### Generic Nextruder Parts (Any Printer)
 1. **Modified Rear Printhead Cover (`C1L_PRINTHEAD_COVER_REAR_E1_v5_can_loveboard.step` / `.stl`)** - Stock Prusa CORE One L rear cover with 3 precision back-wall cutouts for the outward-facing `B.Cu` headers on `can-loveboard v1`.
-2. **Compact Front-Vertical `5015` 5V Part Cooling ([`cooling_5015/`](cooling_5015/))** - Reuses a standard Prusa `5015` (`50x50x15 mm`) 5V 3-pin blower (CORE One / XL+) in a compact, support-free 2-piece printable mount and dual-side nozzle shroud attached directly to the Nextruder's `40 mm` heatsink fan. Useful wherever rear-mounted shrouds collide with the carriage or frame, or where front overhang must stay minimal. The purchased blower is modelled in [`references/`](references/) and included in the assembly for clearance checks.
+2. **Unified `250°` Wrap-Around `5015` 5V Part Cooling ([`cooling_5015/`](cooling_5015/))** - Reuses a standard Prusa `5015` (`50x50x15 mm`) 5V 3-pin blower (CORE One / XL+) in a low-profile, support-free 2-piece printable system (rigid 4-corner mount frame + 1-piece smooth curved wrap-around shroud) with zero `90°` bends and `0 mm` lost X/Y travel. The purchased blower is kept in [`references/`](references/) for clearance checks.
 
 ### Printer-Specific X-Carriage Mounts
 - **[`sovol_zero/`](sovol_zero/)** - 2-piece CNC aluminum (`5.0 mm` and `8.0 mm`) Sovol Zero -> Nextruder carriage, raised X-endstop geometry, Makera CNC guide, and full Sovol Zero 3D assembly example ([`sovol_zero/README.md`](sovol_zero/README.md)).
@@ -28,47 +28,38 @@ Every generated part has a Builder-mode `build123d` source next to its STEP/STL:
 |---|---|---|---|---|
 | **LoveBoard Rear Mount** | `CXL Loveboard mount A4` ([Prusa CORE One L Parts](https://www.printables.com/model/1520379-prusa-core-one-l-full-cad-assembly)) | 3D Print (or stock Prusa part) | **PCCF**, ASA, or ABS | Holds `can-loveboard v1` behind the Nextruder motor. |
 | **Modified Rear Printhead Cover** | [`C1L_PRINTHEAD_COVER_REAR_E1_v5_can_loveboard.stl`](C1L_PRINTHEAD_COVER_REAR_E1_v5_can_loveboard.stl) | 3D Print (no supports) | **ASA / ABS** *(or PETG for open frame)* | Adds 3 back-wall cutouts for `J8`, `JP2`, `J9`, `JP1`, `J10`, `J11`. |
-| **Part Cooling (`5015` Mount + Shroud)** | [`cooling_5015/Nextruder_5015_Mount.stl`](cooling_5015/Nextruder_5015_Mount.stl) + [`cooling_5015/Nextruder_5015_Shroud.stl`](cooling_5015/Nextruder_5015_Shroud.stl) | 3D Print (flat, 0 supports) | `Shroud`: **PCCF, ASA, or ABS** *(high-temp required near nozzle)*; `Mount`: PCCF/ASA/PETG | Reuses a Prusa `5015` 5V blower (`50x50x15 mm`); compact front-vertical layout stays within the Nextruder's X width. |
+| **Part Cooling (`5015` Mount + 1-Piece Shroud)** | [`Nextruder_5015_Mount.stl`](cooling_5015/Nextruder_5015_Mount.stl) + [`Nextruder_5015_Shroud.stl`](cooling_5015/Nextruder_5015_Shroud.stl) | 3D Print (flat, 0 supports) | `Shroud`: **PCCF, ASA, or ABS** *(high-temp required near nozzle)*; `Mount`: PCCF/ASA/PETG | Low front-vertical `5015` blower (`8.5 mm` 4-sided heatsink fan intake gap) + 1-piece smooth C2 curved wrap-around shroud; `0 mm` lost X & Y. |
 | **X-Carriage Mount** | Printer-specific (see [`sovol_zero/`](sovol_zero/) for Sovol Zero) | CNC Aluminum *(recommended)* | `6061-T6` / `6082-T6` Aluminum | Holds the Nextruder `3x` `Sloupek M3x12` standoffs and `CXL Loveboard mount A4`. |
 
 ---
 
-## 1. Generic `5015` 5V Part Cooling ([`cooling_5015/`](cooling_5015/))
+## 1. Generic `5015` 5V Wrap-Around Part Cooling ([`cooling_5015/`](cooling_5015/))
 
-When adapting the Nextruder to a non-Prusa printer, stock CORE One / XL+ rear-mounted cooling shrouds often interfere with custom X-carriages, belts, or rear frame extrusions, while tilted front shrouds add excessive front overhang. This 2-piece printable design reuses only the **`5015` (`50x50x15 mm`) 5V 3-pin blower** and mounts it vertically **above** the `40 mm` heatsink/heatbreak fan:
+When adapting the Nextruder to a compact enclosed CoreXY printer, stock CORE One / XL+ rear-mounted shrouds often interfere with custom X-carriages or frame profiles, while tall chutes with sharp `90°` turns add noise and pressure loss. This unified 2-piece printable design reuses the **`5015` (`50x50x15 mm`) 5V 3-pin blower**, mounts it low in front of the `40 mm` heatsink fan on `8.5 mm` standoffs (with the Nextruder heaterblock rotated `90°` to point right `+X`), and sweeps airflow smoothly into a 1-piece wrap-around horseshoe shroud:
 
 - **Files:**
-  - [`cooling_5015/Nextruder_5015_Mount.step`](cooling_5015/Nextruder_5015_Mount.step) / [`.stl`](cooling_5015/Nextruder_5015_Mount.stl) - Bracket that bolts to the Nextruder `40 mm` heatsink fan's top `2x M3` corners (`2x M3x25`) and holds the `5015` blower above the heatsink fan (`Y = +65..+117 mm` above nozzle).
-  - [`cooling_5015/Nextruder_5015_Shroud.step`](cooling_5015/Nextruder_5015_Shroud.step) / [`.stl`](cooling_5015/Nextruder_5015_Shroud.stl) - Left-edge drop chute + dual-side nozzle shroud that slips onto the `5015` outlet snout, anchors to the lower-left `40 mm` fan corner (`1x M3x25`), runs clear outside the `40 mm` fan blade circle, and directs airflow through **`~30°` downward-angled left and right exit jets** aimed just below the nozzle tip.
-  - [`cooling_5015/assemble_5015.py`](cooling_5015/assemble_5015.py) - Imports the two generated STEPs plus the reference blower STEP and writes the assembled [`Nextruder_5015_Assembly.step`](cooling_5015/Nextruder_5015_Assembly.step). The purchased blower is shown in place for clearance checks but is not a printable part.
-  - [`cooling_5015/assemble_5015_integration.py`](cooling_5015/assemble_5015_integration.py) - Integration assembly: composes the Nextruder core + `can-loveboard v1` PCB + modified rear cover with the mount, shroud, and blower, then writes [`Nextruder_5015_Integration.step`](cooling_5015/Nextruder_5015_Integration.step) and a coloured 3-view integration PNG.
-  - [`references/Blower_5015.step`](references/Blower_5015.step) - Purchased Prusa `5015` 5V blower STEP reference, placed on the mount plate with its outlet feeding the shroud tower.
-  - [`cooling_5015_right/`](cooling_5015_right/) - Right/side-mounted `5015` variant (`Nextruder_5015_Right_Mount`, `Nextruder_5015_Right_Shroud`, [`assemble_5015_right.py`](cooling_5015_right/assemble_5015_right.py) -> [`Nextruder_5015_Right_Assembly.step`](cooling_5015_right/Nextruder_5015_Right_Assembly.step), and [`assemble_5015_right_integration.py`](cooling_5015_right/assemble_5015_right_integration.py) -> [`Nextruder_5015_Right_Integration.step`](cooling_5015_right/Nextruder_5015_Right_Integration.step)).
+  - [`cooling_5015/Nextruder_5015_Mount.step`](cooling_5015/Nextruder_5015_Mount.step) / [`.stl`](cooling_5015/Nextruder_5015_Mount.stl) - Rigid 4-corner standoff frame bolting to all `4x M3` corners of the `40 mm` heatsink fan (`8.49 mm` open 4-sided perimeter intake `> 1350 mm^2`) with gusseted ears for the `5015` blower (`2x M3`).
+  - [`cooling_5015/Nextruder_5015_Shroud.step`](cooling_5015/Nextruder_5015_Shroud.step) / [`.stl`](cooling_5015/Nextruder_5015_Shroud.stl) - Single-piece smooth C2 curved transition duct + low-profile wrap-around horseshoe plenum (`+2.5 mm` above the nozzle tip, `>= +3.0 mm` radial clearance outside a `1.5 mm` silicone sock, open on the rear-left to clear both front-mounted X-endstop variants by `>= +3.5 mm` and `Part 1` by `>= +1.5 mm`). Features an internal `45°` self-supporting pitched V-roof, teardrop flow divider, and downward-angled (`~38°`) outlet slots aimed `~2.0 mm` below the nozzle tip.
+  - [`cooling_5015/assemble_5015.py`](cooling_5015/assemble_5015.py) - Imports the two generated STEPs plus [`references/Blower_5015.step`](references/Blower_5015.step) and writes [`Nextruder_5015_Assembly.step`](cooling_5015/Nextruder_5015_Assembly.step).
+  - [`cooling_5015/assemble_5015_integration.py`](cooling_5015/assemble_5015_integration.py) - Integration assembly with the Nextruder core, rotated `+X` [`references/nextruder_nozzle.step`](references/nextruder_nozzle.step), `can-loveboard v1` PCB, and modified rear cover -> [`Nextruder_5015_Integration.step`](cooling_5015/Nextruder_5015_Integration.step).
 - **Thermal & Envelope Highlights:**
-  - **Unobstructed Heatbreak Cooling:** Because the `5015` sits above the `40 mm` heatsink fan and the drop chute runs along the far-left edge, the `40 mm` heatsink fan's `Ø38.4 mm` intake remains open.
-  - **Compact Footprint:** Stays inside the Nextruder's X width (`~52 mm` wide across the fan/shroud) and adds only `~18 mm` in front of the `40 mm` heatsink fan (`~33.5 mm` ahead of the nozzle centerline).
-- **Print Settings (No Supports Needed):**
-  - Both parts are pre-oriented flat on the build plate (`Mount`: back face down; `Shroud`: bottom face down with `45°` self-supporting internal duct roofs).
+  - **Smooth Low-Noise Airflow:** Short `14.3 mm` C2 spline transition from the centered `5015` snout into a continuous unobstructed curved horseshoe channel with teardrop flow divider.
+  - **Cools the Part, Not the Nozzle:** Upper inner wall shields the silicone-socked heaterblock while lower converging slots blow downward below the nozzle tip.
+  - **Zero Lost X & Zero Lost Y on Sovol Zero:** Blower stays within `X = [18.9, 71.8]` (`+5.7 mm` right clearance) and `Z_max = 421.8 mm` (`+4.33 mm` front door margin at `Y = 152 mm`).
+- **Print Settings (100% Support-Free):**
+  - Both parts are pre-oriented flat on the build plate (`Mount`: front face down; `Shroud`: flat bottom face down with `45°` self-supporting internal V-roof and `< 38°` curved duct overhang).
   - Print `Shroud` in **PCCF, ASA, or ABS** (`0.20 mm` layers, `3` perimeters, `20%` infill, **0 supports**). `Mount` can be printed in PCCF, ASA, ABS, or PETG.
-- **Fasteners:** `3x M3x25` (replaces the top 2 and lower-left `40 mm` heatsink fan screws) and `2x M3` (for the `5015` mounting ears).
+- **Fasteners:** `4x M3x25` or `M3x30` (through `Mount` standoffs into heatsink fan corners) and `2x M3x20` + nuts (for `5015` blower ears).
 
 ![5015 Cooling Assembly](cooling_5015/renders/Nextruder_5015_Assembly.png)
 
 ![5015 cooling integrated on the Nextruder](cooling_5015/renders/Nextruder_5015_Integration.png)
 
-*Integration view: the reference Nextruder (steel core, teal LoveBoard PCB, red rear cover) with the blue `5015` mount, orange shroud, and grey reference blower in place.*
+*Integration view: the reference Nextruder (steel core, brass `+X` nozzle, teal LoveBoard PCB, red rear cover) with the blue `5015` mount frame, orange 1-piece wrap-around shroud, and grey reference blower in place.*
 
-| `Nextruder_5015_Mount` (isometric) | `Nextruder_5015_Shroud` (isometric) |
+| `Nextruder_5015_Mount` | `Nextruder_5015_Shroud` |
 | :---: | :---: |
-| ![5015 Mount isometric](cooling_5015/renders/Nextruder_5015_Mount.png) | ![5015 Shroud isometric](cooling_5015/renders/Nextruder_5015_Shroud.png) |
-
-![Right 5015 Cooling Assembly](cooling_5015_right/renders/Nextruder_5015_Right_Assembly.png)
-
-![Right 5015 cooling integrated on the Nextruder](cooling_5015_right/renders/Nextruder_5015_Right_Integration.png)
-
-| Right `5015` mount (isometric) | Right `5015` shroud (isometric) |
-| :---: | :---: |
-| ![5015 Right Mount isometric](cooling_5015_right/renders/Nextruder_5015_Right_Mount.png) | ![5015 Right Shroud isometric](cooling_5015_right/renders/Nextruder_5015_Right_Shroud.png) |
+| ![5015 Mount](cooling_5015/renders/Nextruder_5015_Mount.png) | ![5015 Shroud](cooling_5015/renders/Nextruder_5015_Shroud.png) |
 
 ---
 
