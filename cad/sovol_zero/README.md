@@ -2,9 +2,9 @@
 
 This folder contains all **Sovol Zero-specific** CAD required to mount a Prusa Nextruder with `can-loveboard v1` onto a Sovol Zero:
 1. **2-Piece CNC Aluminum Carriage** in **two uniform plate thicknesses**:
-   - [`mount_5mm/`](mount_5mm/) - Lightweight **`5.0 mm`** variant (`42.6 g` total, zero rear flip pockets).
+   - [`mount_5mm/`](mount_5mm/) - Lightweight **`5.0 mm`** variant (`42.4 g` total, zero rear flip pockets, rear-bolted `10 mm` F-F standoffs + printable `3.0 mm` LoveBoard spacer).
    - [`mount_8mm/`](mount_8mm/) - Heavy-duty **`8.0 mm`** variant (`67.8 g` total, standard `ISO 4762` `M3` SHCS counterbores, `2.5 mm` walls around every side-edge thread).
-2. **Full Sovol Zero 3D Assembly Example ([`assembly_example/`](assembly_example/))** - Instanced, colored AP214 STEP combining the Sovol Zero frame/gantry, `8.0 mm` CNC mount, raised X-endstop, Nextruder core, `can-loveboard v1`, generic modified rear cover (`../`), and generic `5015` cooling (`../cooling_5015/`).
+2. **Full Sovol Zero 3D Assembly Example ([`assembly_example/`](assembly_example/))** - Instanced, colored AP214 STEP combining the Sovol Zero frame/gantry, `5.0 mm` CNC mount (`10 mm` F-F standoffs + `3.0 mm` printed LoveBoard spacer), raised X-endstop, Nextruder core, `can-loveboard v1`, generic modified rear cover (`../`), and both toggleable generic `5015` cooling options (`../cooling_5015/` and `../cooling_5015_right/`).
 
 For **generic Nextruder parts** (modified rear cover and `5015` 5V part cooling), see [`../README.md`](../README.md).
 
@@ -15,6 +15,7 @@ For **generic Nextruder parts** (modified rear cover and `5015` 5V part cooling)
 | Component | Source File | Manufacturing Method | Recommended Material | Notes |
 |---|---|---|---|---|
 | **X-Carriage Mount** (`Part 1` + `Part 2`) | [`mount_5mm/`](mount_5mm/) or [`mount_8mm/`](mount_8mm/) | **CNC Mill** *(recommended)* or 3D Print (`*_FitTest_1Piece.stl`) | **`6061-T6` / `6082-T6` Aluminum** *(or **PCCF / PPA-CF** if 3D printed)* | CNC aluminum strongly preferred for load-cell bed-tap rigidity and low resonance; see [No-CNC 3D-Printed Carriage Option](#no-cnc-3d-printed-carriage-option) below. |
+| **LoveBoard Rear Spacer (`5.0 mm` Variant)** | [`mount_5mm/Sovol_Zero_Nextruder_Mount_5mm_LoveBoard_Spacer.stl`](mount_5mm/Sovol_Zero_Nextruder_Mount_5mm_LoveBoard_Spacer.stl) | 3D Print | **PCCF, ASA, or ABS** (`100%` infill / `4` perimeters) | Bridges the `3.00 mm` rear gap between Part 1 and `CXL Loveboard mount A4` when using `10 mm` F-F standoffs on the `5.0 mm` carriage. |
 | **Generic Nextruder Parts** | [`../cooling_5015/`](../cooling_5015/), [`../C1L_PRINTHEAD_COVER_REAR_E1_v5_can_loveboard.stl`](../C1L_PRINTHEAD_COVER_REAR_E1_v5_can_loveboard.stl), `CXL Loveboard mount A4` | 3D Print | **PCCF, ASA, or ABS** | Reuses Prusa `5015` 5V blower; **`0 mm` lost X & `0 mm` lost Y** on Sovol Zero. |
 
 ---
@@ -25,11 +26,12 @@ For **generic Nextruder parts** (modified rear cover and `5015` 5V part cooling)
 
 | Feature | `5.0 mm` Variant ([`mount_5mm/`](mount_5mm/)) | `8.0 mm` Variant ([`mount_8mm/`](mount_8mm/)) |
 |---|---|---|
-| **Part 1 (`FrontPlate`)** | `58.50 x 48.45 x 5.00 mm` (`29.0 g`) | `61.50 x 48.45 x 8.00 mm` (`47.4 g`) |
+| **Part 1 (`FrontPlate`)** | `58.50 x 48.45 x 5.00 mm` (`28.8 g`) | `61.50 x 48.45 x 8.00 mm` (`47.4 g`) |
 | **Part 2 (`TopBridge`)** | `43.93 x 24.90 x 5.00 mm` (`13.6 g`) | `43.93 x 23.40 x 8.00 mm` (`20.5 g`) |
-| **Combined Aluminum Mass** | **`42.6 g`** (lowest inertia) | **`67.8 g`** (highest thread/joint margin) |
+| **Combined Aluminum Mass** | **`42.4 g`** (lowest inertia) | **`67.8 g`** (highest thread/joint margin) |
 | **Single-Plate Nested Size (`4.0 mm` gap)** | `58.50 x 77.35 x 5.00 mm` | `61.50 x 75.85 x 8.00 mm` |
-| **Nozzle `Z_front` vs. Stock Sovol Zero (`387.64 mm`)** | `384.82 mm` (`-2.82 mm` less overhang) | `386.32 mm` (`-1.32 mm` less overhang) |
+| **Nextruder Standoffs** | `3x 10 mm` double-female (F-F) bolted from rear (`Ø3.40 mm` clearance holes + `3x M3x8` low-profile screws) + printable `3.0 mm` rear LoveBoard spacer | `3x` stock Prusa `Sloupek M3x12` M-F standoffs threaded into `Ø2.50 mm` tapped `M3` holes |
+| **Nozzle `Z_front` vs. Stock Sovol Zero (`387.64 mm`)** | `382.82 mm` (`-4.82 mm` less overhang) | `386.32 mm` (`-1.32 mm` less overhang) |
 | **Nozzle `Y_up` vs. Stock Sovol Zero (`130.00 mm`)** | `146.00 mm` (`+16.0 mm`) | `149.00 mm` (`+19.0 mm`) |
 | **Raised X-Endstop Clearance Above Nozzle** | Switch bottom **`+6.50 mm`**, Ear **`+7.50 mm`** | Switch bottom **`+3.50 mm`**, Ear **`+4.50 mm`** |
 | **Counterbore Fasteners (Joint & `MGN9H`)** | Low-profile `M3` (`DIN 7984` / `ISO 7380`, `Ø5.8 x 2.0 mm` c'bore, `3.0 mm` web) | Standard `M3` SHCS (`ISO 4762`, `Ø6.0 x 3.2 mm` c'bore, `4.8 mm` web) |
@@ -40,6 +42,7 @@ For **generic Nextruder parts** (modified rear cover and `5015` 5V part cooling)
 ### Files in Each Variant Subfolder (`mount_5mm/` & `mount_8mm/`)
 - `*_P1_FrontPlate.py` / `.step` / `.stl` - Part 1 source and outputs, oriented flat on XY (front face up).
 - `*_P2_TopBridge.py` / `.step` / `.stl` - Part 2 source and outputs, oriented flat on XY (top `MGN9H` counterbore face up).
+- `Sovol_Zero_Nextruder_Mount_5mm_LoveBoard_Spacer.py` / `.step` / `.stl` *(`mount_5mm/` only)* - Printable `3.00 mm` rear spacer (`18.6 x 6.6 x 3.0 mm`, `2x Ø3.40 mm` holes at `12.0 mm` pitch) that bridges the `3.0 mm` gap between Part 1 and `CXL Loveboard mount A4` when using `10 mm` F-F standoffs.
 - `*_SinglePlate_Nested.step` - Both Part 1 and Part 2 nested flat together (`4.00 mm` gap) for single-plate machining in one setup.
 - `*_Assembly.step` - Assembled Part 1 + Part 2 in Sovol Zero world coordinates.
 - `*_FitTest_1Piece.stl` - Fused 1-piece STL for quick 3D-printed fit testing (or no-CNC plastic build).
@@ -64,6 +67,10 @@ Run the part sources with `.venv\Scripts\python <part>.py`, then run the assembl
 | `5.0 mm` Fused Fit-Test Piece | `8.0 mm` Fused Fit-Test Piece |
 | :---: | :---: |
 | ![5mm FitTest isometric](mount_5mm/renders/Sovol_Zero_Nextruder_Mount_5mm_FitTest_1Piece.png) | ![8mm FitTest isometric](mount_8mm/renders/Sovol_Zero_Nextruder_Mount_8mm_FitTest_1Piece.png) |
+
+| `5.0 mm` Printed `3.0 mm` LoveBoard Rear Spacer |
+| :---: |
+| ![5mm LoveBoard Spacer](mount_5mm/renders/Sovol_Zero_Nextruder_Mount_5mm_LoveBoard_Spacer.png) |
 
 ---
 
@@ -100,7 +107,10 @@ Builders without access to a CNC mill can 3D-print the fused 1-piece carriage (`
   - `5.0 mm` variant: `4x M3x6` or `M3x8` low-profile SHCS (`DIN 7984`) or `ISO 7380` button-head screws.
   - `8.0 mm` variant: `4x M3x10` standard SHCS (`ISO 4762`).
 - **Stock Sovol Zero parts reused:** `2x` belt clamp blocks (`JXHSV05P-06025-d`) + `4x M3x12` SHCS, `1x` X-limit switch (`JXHMP4602-12019-g`, flipped `180°` vertically) + mounting screws (`M3` tapped or `M2.5` + nut).
-- **Stock Prusa Nextruder parts reused:** `3x` `Sloupek M3x12` stainless hex standoffs + `3x M3x10` heatsink screws, `2x M3x10` screws for `CXL_Loveboard_mount_A4`, plus the generic `5015` cooling fasteners (`3x M3x25` + `2x M3`).
+- **Nextruder standoffs & `CXL_Loveboard_mount_A4`:**
+  - `5.0 mm` variant: `3x 10 mm` M3 double-female (F-F) hex standoffs bolted from the rear of Part 1 (`3x M3x8` low-profile `DIN 7984` / `ISO 7380` screws) and from the front into the heatsink (`3x M3x10` screws), plus the printable `3.0 mm` rear spacer (`Sovol_Zero_Nextruder_Mount_5mm_LoveBoard_Spacer.stl`) secured with `2x M3x12` screws into Part 1's tapped LoveBoard holes.
+  - `8.0 mm` variant: `3x` stock Prusa `Sloupek M3x12` M-F standoffs + `3x M3x10` heatsink screws, and `2x M3x10` screws for `CXL_Loveboard_mount_A4`.
+- **Generic `5015` cooling fasteners:** `3x M3x25` + `2x M3`.
 
 ---
 
@@ -110,8 +120,8 @@ Every internal corner radius is `>= 2.0 mm` and all holes use a single unified `
 
 1. **Op 1 - Primary Flat Face (Both Part 1 & Part 2 together on one plate using `*_SinglePlate_Nested.step`):**
    - Clamp or tape a `100 x 100` or `120 x 100 mm` plate (`5.0 mm` or `8.0 mm` thick) flat on the spoilboard/fixture plate with zero thickness facing needed.
-   - Drill/bore all `Ø2.50 mm` through holes on Part 1 (`3x` Nextruder standoffs, `2x` LoveBoard mount, `2x` raised X-limit switch) and thread-mill (or hand-tap later) `M3`.
-   - Bore all `Ø3.40 mm` through holes and counterbores on Part 1 (`4x` joint holes) and Part 2 (`4x` `MGN9H` holes).
+   - Drill/bore all `Ø2.50 mm` through holes on Part 1 (`2x` LoveBoard mount, `2x` raised X-limit switch; plus `3x` Nextruder standoffs on `8.0 mm` only) and thread-mill (or hand-tap later) `M3`.
+   - Bore all `Ø3.40 mm` through holes (`4x` joint holes on Part 1, `4x` `MGN9H` holes on Part 2, plus `3x` rear-bolted Nextruder standoff holes on `5.0 mm` Part 1) and counterbores on Part 1 (`4x` joint holes) and Part 2 (`4x` `MGN9H` holes).
    - Chamfer top hole edges (`0.2-0.3 mm`), then run the outer 2D contour cutouts for both Part 1 and Part 2 (use holding tabs or bolt through cleared holes into a sacrificial fixture).
 2. **Op 2 - Part 1 Top Rear Relief Step (`8.0 mm` variant ONLY; skip completely on `5.0 mm` variant):**
    - Flip Part 1 `180°` (rear face up) in a vice or soft jaws and probe the corner.
@@ -150,13 +160,14 @@ All Makera desktop CNC machines share the same `1/8"` (`3.175 mm`) collet ecosys
 
 ## 2. Full Sovol Zero 3D Assembly Example ([`assembly_example/`](assembly_example/))
 
-- [`assembly_example/Sovol_Zero_Nextruder_Assembly_Example.step`](assembly_example/Sovol_Zero_Nextruder_Assembly_Example.step) - Instanced, colored AP214 STEP assembly organized into 6 named sub-assemblies:
-  1. `01_Sovol_Zero_Frame_And_Gantry` - Sovol Zero frame, motors, Y-rails, X-beam, `MGN9H` block, left & right X-idler mounting seats (`JXHMP4602-05049` / `05050`), reused stock belt clamp blocks + `M3x12` screws, and raised/flipped stock X-limit switch (`+3.5 mm` above nozzle).
-  2. `02_Sovol_Zero_Nextruder_Mount_8mm` - 2-piece `8.0 mm` CNC aluminum carriage (`Part 1` + `Part 2`).
-  3. `03_Prusa_Nextruder_Core` - Prusa Nextruder heatsink, planetary gearbox, extruder motor, heatsink fan, `3x Sloupek M3x12` standoffs, and `CXL Loveboard mount A4 v11` (cleaned of the stray breakaway plug body so `J14` and `J2` clear with `0` overlap).
+- [`assembly_example/Sovol_Zero_Nextruder_Assembly_Example.step`](assembly_example/Sovol_Zero_Nextruder_Assembly_Example.step) - Instanced, colored AP214 STEP assembly organized into 7 named sub-assemblies:
+  1. `01_Sovol_Zero_Frame_And_Gantry` - Sovol Zero frame, motors, Y-rails, X-beam, `MGN9H` block, left & right X-idler mounting seats (`JXHMP4602-05049` / `05050`), reused stock belt clamp blocks + `M3x12` screws, and raised/flipped stock X-limit switch (`+6.5 mm` above the `5.0 mm` nozzle).
+  2. `02_Sovol_Zero_Nextruder_Mount_5mm` - 2-piece `5.0 mm` CNC aluminum carriage (`Part 1` with `Ø3.40 mm` standoff clearance holes + `Part 2`), `3x 10 mm` double-female (F-F) hex standoffs, and the printable `3.0 mm` rear LoveBoard spacer (`Mount_5mm_LoveBoard_Spacer_3mm`).
+  3. `03_Prusa_Nextruder_Core` - Prusa Nextruder heatsink, planetary gearbox, extruder motor, heatsink fan, and `CXL Loveboard mount A4 v11` (cleaned of the stray breakaway plug body so `J14` and `J2` clear with `0` overlap; stock `12 mm` `Sloupek` standoffs replaced by the `10 mm` F-F standoffs in sub-assembly 02).
   4. `04_can_loveboard_v1_PCB` - Full 3D `can-loveboard v1` KiCad PCB seated flush on the LoveBoard mount (`0` interference with both mount and modified rear cover; all 6 `B.Cu` headers aligned behind the 3 rear cutouts).
   5. `05_C1L_Rear_Cover_Modified_can_loveboard` - Generic modified rear printhead cover (`../`) with the 3 back-wall cutouts.
-  6. `06_5015_Cooling_And_Nozzle` - Nextruder nozzle, generic [`Nextruder_5015_Mount`](../cooling_5015/Nextruder_5015_Mount.step), generic [`Nextruder_5015_Shroud`](../cooling_5015/Nextruder_5015_Shroud.step), and `Prusa_5015_5V_Blower` (`0 mm` lost X and `0 mm` lost Y travel).
+  6. `06_5015_Cooling_Front_And_Nozzle` - Nextruder nozzle, generic [`Nextruder_5015_Mount`](../cooling_5015/Nextruder_5015_Mount.step), generic [`Nextruder_5015_Shroud`](../cooling_5015/Nextruder_5015_Shroud.step), and `Prusa_5015_5V_Blower` (`0 mm` lost X and `0 mm` lost Y travel).
+  7. `07_5015_Cooling_Right` - Toggleable alternative right-side cooling option ([`Nextruder_5015_Right_Mount`](../cooling_5015_right/Nextruder_5015_Right_Mount.step), [`Nextruder_5015_Right_Shroud`](../cooling_5015_right/Nextruder_5015_Right_Shroud.step), and `Prusa_5015_5V_Blower`). Toggle visibility between sub-assemblies `06` and `07` to compare both cooling layouts.
 - [`assembly_example/Assembly_Example_views.png`](assembly_example/Assembly_Example_views.png) & [`assembly_example/assembly_example_preview.png`](assembly_example/assembly_example_preview.png) - 3-angle 3D toolhead/gantry render and full-frame envelope verification.
 
 ![Sovol Zero Nextruder 3D Assembly Views](assembly_example/Assembly_Example_views.png)

@@ -18,7 +18,7 @@ while not (_REPO_ROOT / "cad" / "common.py").exists():
     _REPO_ROOT = _REPO_ROOT.parent
 sys.path.insert(0, str(_REPO_ROOT))
 
-from build123d import Compound, export_step, import_step
+from build123d import Compound, Pos, export_step, import_step
 
 from cad.common import matrix_location
 from cad.references.nextruder import load_nextruder, nextruder_render_parts
@@ -33,7 +33,17 @@ from cad.sovol_zero.mount_5mm.assemble_5mm import (
 HERE = Path(__file__).resolve().parent
 P1_STEP = HERE / "Sovol_Zero_Nextruder_Mount_5mm_P1_FrontPlate.step"
 P2_STEP = HERE / "Sovol_Zero_Nextruder_Mount_5mm_P2_TopBridge.step"
+SPACER_STEP = HERE / "Sovol_Zero_Nextruder_Mount_5mm_LoveBoard_Spacer.step"
 NAME = "Sovol_Zero_Nextruder_Mount_5mm_Integration"
+
+# Offset from the 8 mm + 12 mm standoff reference pose to the 5 mm + 10 mm F-F
+# standoff pose: -3.0 mm in Y_up (nozzle at Y=146.00) and -3.5 mm in Z_front
+# (heatsink rear at Z=377.82, 10.0 mm ahead of Part 1 front face Z=367.82).
+NEXTRUDER_5MM_OFFSET = (0.0, -3.0, -3.5)
+
+# 3.0 mm printed spacer bridging CXL Loveboard mount (Z=359.82) to Part 1 rear
+# face (Z=362.82) across the two M3 holes at (38.50, 208.70) & (50.50, 208.70).
+SPACER_OFFSET = (44.50, 208.70, 359.82)
 
 INTEGRATION_VIEWS = (
     ("Isometric", (1.0, -1.0, 1.0)),
@@ -43,25 +53,34 @@ INTEGRATION_VIEWS = (
 
 
 def main() -> None:
-    nextruder = load_nextruder()
+    nextruder_ref = load_nextruder()
+    shift = Pos(*NEXTRUDER_5MM_OFFSET)
+    nextruder = Compound(children=[c.moved(shift) for c in nextruder_ref.children])
     p1 = import_step(P1_STEP).moved(matrix_location(P1_MATRIX, P1_OFFSET))
     p2 = import_step(P2_STEP).moved(matrix_location(P2_MATRIX, P2_OFFSET))
+    spacer = import_step(SPACER_STEP).moved(Pos(*SPACER_OFFSET))
 
-    assembly = Compound(children=[nextruder, p1, p2])
+    assembly = Compound(children=[nextruder, p1, p2, spacer])
     export_step(assembly, str(HERE / f"{NAME}.step"))
 
     # Sum the components before rendering: the renderer's triangulation pass
     # can invalidate the parent compound's cached volume in build123d.
-    total_volume = sum(s.volume for s in nextruder.solids()) + p1.volume + p2.volume
+    total_volume = (
+        sum(s.volume for s in nextruder.solids())
+        + p1.volume
+        + p2.volume
+        + spacer.volume
+    )
 
     render_png(
         [
             *nextruder_render_parts(nextruder),
             RenderPart(p1, PART_COLORS["blue"], "Part 1 - front plate"),
             RenderPart(p2, PART_COLORS["orange"], "Part 2 - top bridge"),
+            RenderPart(spacer, PART_COLORS["green"], "3.0 mm LoveBoard spacer"),
         ],
         HERE / "renders" / f"{NAME}.png",
-        title="Nextruder on the Sovol Zero 5 mm carriage",
+        title="Nextruder on the Sovol Zero 5 mm carriage (10 mm F-F standoffs)",
         views=INTEGRATION_VIEWS,
     )
 

@@ -71,14 +71,18 @@ OUTLINE_ARCS: tuple[
 )
 
 # (x, y, diameter)
+# The 3 Nextruder standoff holes are Ø3.40 mm M3 clearance so 10 mm
+# double-female (F-F) standoffs can be bolted from the rear of Part 1 with
+# low-profile M3x8 screws; the 2 LoveBoard mount holes and 2 raised X-limit
+# switch holes remain Ø2.50 mm M3 tap pilots.
 THROUGH_HOLES: tuple[tuple[float, float, float], ...] = (
-    (38.0, 24.95, 2.50),
-    (22.0, 8.95, 2.50),
-    (55.2, 28.95, 2.50),
-    (55.2, 16.95, 2.50),
-    (54.0, 8.95, 2.50),
-    (4.26, 44.90, 2.50),
-    (13.76, 44.87, 2.50),
+    (38.0, 24.95, 3.40),   # Nextruder standoff #1 (center-left, rear-bolted M3)
+    (22.0, 8.95, 3.40),    # Nextruder standoff #2 (bottom-right, rear-bolted M3)
+    (55.2, 28.95, 2.50),   # CXL LoveBoard mount hole #1 (tapped M3)
+    (55.2, 16.95, 2.50),   # CXL LoveBoard mount hole #2 (tapped M3)
+    (54.0, 8.95, 3.40),    # Nextruder standoff #3 (top-right, rear-bolted M3)
+    (4.26, 44.90, 2.50),   # Raised X-limit switch hole #1 (tapped M3)
+    (13.76, 44.87, 2.50),  # Raised X-limit switch hole #2 (tapped M3)
 )
 
 # (x, y) of the four M3 counterbored holes.
