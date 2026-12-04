@@ -26,6 +26,7 @@ Not yet fabricated or tested on a printer.
 ## Known issues
 - For the sovol zero mount, the endstop switch interfer with the left X mount.
 - No satifying part cooling solution yet (either too big/clumsy or take up to much x/y travel, at least on Sovol Zero)
+- No room for Socket on nozzle if nozzle rotated 0 degrees.
 
 ## Overview
 
