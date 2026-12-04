@@ -12,8 +12,30 @@
 - **Fillets:** Apply `fillet()` and `chamfer()` last. Always guard edge radii so they cannot exceed `wall_thickness * 0.45` or cause OpenCASCADE kernel failures.
 
 ## Output & Verification Pipeline
-- Every part script must export to `exports/` and render an isometric preview to `renders/`:
-  - `export_step(part, "exports/<part_name>.step")`
-  - `export_stl(part, "exports/<part_name>.stl", tolerance=0.005)`
-  - Export an isometric SVG using `part.drawing_view(...)` and `ExportSVG` so you can inspect the geometry visually.
-- After editing a script, run `.venv/bin/python parts/<part_name>.py`, verify zero exceptions, and inspect the generated SVG before finishing.
+- Every part script owns exactly one STEP and one STL, written next to the
+  script (the paths the READMEs link to). Do **not** duplicate them into an
+  `exports/` folder. Render exactly one solid, black-outlined, multi-view SVG
+  preview into `renders/`:
+  - `export_step(part, "<script_dir>/<part_name>.step")`
+  - `export_stl(part, "<script_dir>/<part_name>.stl", tolerance=0.005)`
+  - Use `cad.render.render_svg([RenderPart(part, color, label)], path)` for the
+    preview. It fills tessellated faces, draws hidden-line-removed black
+    outlines, and lays 3 views out at a common scale.
+- Use `cad.common.export_part(part, "<part_name>", Path(__file__).parent,
+  color=PART_COLORS["blue"])` to apply the convention above.
+- Assembly scripts import the generated part STEP files, apply the documented
+  mating transforms, and export the assembly STEP and a multi-view SVG render
+  with a different colour per component plus a legend. They must not rebuild
+  part geometry.
+- Purchased parts used only for reference (for example the `5015` blower) live
+  in `cad/references/` with their own source, STEP/STL, and SVG. Reference
+  geometry is modelled exactly and included in the relevant assembly.
+- Do not keep duplicate PNG renders when a generated SVG exists. Point README
+  image links at the `renders/*.svg` files.
+- After editing a script, run it with `.venv\Scripts\python <script>.py`
+  (Windows) or `.venv/bin/python <script>.py` (POSIX), verify zero exceptions,
+  and inspect the generated SVG before finishing. Verify geometry against the
+  legacy STEP with `cad/verify_geometry.py`: equal volume, equal bounding box,
+  and zero residual volume in both boolean directions are authoritative. A
+  different face count is informational because legacy STEPs contain extra
+  coplanar split faces.

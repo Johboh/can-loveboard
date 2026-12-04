@@ -38,24 +38,27 @@ For **generic Nextruder parts** (modified rear cover and `5015` 5V part cooling)
 | **3D Audit (`SOVOL_ZERO_3D_full` + `C1P_Head`)** | `0` hole clashes, `0` 3D collisions | `0` hole clashes, `0` 3D collisions |
 
 ### Files in Each Variant Subfolder (`mount_5mm/` & `mount_8mm/`)
-- `*_P1_FrontPlate.step` / `.stl` - Part 1 oriented flat on XY (front face up).
-- `*_P2_TopBridge.step` / `.stl` - Part 2 oriented flat on XY (top `MGN9H` counterbore face up).
+- `*_P1_FrontPlate.py` / `.step` / `.stl` - Part 1 source and outputs, oriented flat on XY (front face up).
+- `*_P2_TopBridge.py` / `.step` / `.stl` - Part 2 source and outputs, oriented flat on XY (top `MGN9H` counterbore face up).
 - `*_SinglePlate_Nested.step` - Both Part 1 and Part 2 nested flat together (`4.00 mm` gap) for single-plate machining in one setup.
 - `*_Assembly.step` - Assembled Part 1 + Part 2 in Sovol Zero world coordinates.
 - `*_FitTest_1Piece.stl` - Fused 1-piece STL for quick 3D-printed fit testing (or no-CNC plastic build).
-- `sovol_mount_*_preview.png` - Side, front, and top verification overlay.
+- `assemble_5mm.py` / `assemble_8mm.py` - Import the generated part STEPs and write the assembly, nested, and fit-test outputs.
+- `renders/*.svg` - Solid, black-outlined, 3-view SVG renders of the parts, assembly (one colour per part with a legend), nested layout, and fit-test piece.
 
-| `5.0 mm` 2-Piece Assembly (3D Views) | `8.0 mm` 2-Piece Assembly (3D Views) |
+Run the part sources with `.venv\Scripts\python <part>.py`, then run the assembly script with `.venv\Scripts\python assemble_5mm.py` (or `assemble_8mm.py`). The assembly transforms are the exact legacy Sovol Zero placements; `cad/verify_geometry.py` reports zero both-way boolean residuals against the legacy assembly and nested STEPs. Assembly SVGs use [`../render.py`](../render.py), which draws a common-scale isometric/front-right/rear-left set with per-part colours.
+
+| `5.0 mm` 2-Piece Assembly (isometric) | `8.0 mm` 2-Piece Assembly (isometric) |
 | :---: | :---: |
-| ![5mm Mount 3D Views](mount_5mm/Mount_5mm_views.png) | ![8mm Mount 3D Views](mount_8mm/Mount_8mm_views.png) |
+| ![5mm Mount isometric](mount_5mm/renders/Sovol_Zero_Nextruder_Mount_5mm_Assembly.svg) | ![8mm Mount isometric](mount_8mm/renders/Sovol_Zero_Nextruder_Mount_8mm_Assembly.svg) |
 
 | `5.0 mm` Single-Plate Nested Layout | `8.0 mm` Single-Plate Nested Layout |
 | :---: | :---: |
-| ![5mm Nested 3D Views](mount_5mm/Mount_5mm_Nested_views.png) | ![8mm Nested 3D Views](mount_8mm/Mount_8mm_Nested_views.png) |
+| ![5mm Nested isometric](mount_5mm/renders/Sovol_Zero_Nextruder_Mount_5mm_SinglePlate_Nested.svg) | ![8mm Nested isometric](mount_8mm/renders/Sovol_Zero_Nextruder_Mount_8mm_SinglePlate_Nested.svg) |
 
-| `5.0 mm` Envelope Check | `8.0 mm` Envelope Check |
+| `5.0 mm` Fused Fit-Test Piece | `8.0 mm` Fused Fit-Test Piece |
 | :---: | :---: |
-| ![5mm Mount Verification](mount_5mm/sovol_mount_5mm_preview.png) | ![8mm Mount Verification](mount_8mm/sovol_mount_8mm_preview.png) |
+| ![5mm FitTest isometric](mount_5mm/renders/Sovol_Zero_Nextruder_Mount_5mm_FitTest_1Piece.svg) | ![8mm FitTest isometric](mount_8mm/renders/Sovol_Zero_Nextruder_Mount_8mm_FitTest_1Piece.svg) |
 
 ---
 

@@ -21,6 +21,7 @@ fp-lib-table.bak
 hardware/v1/fab/
 
 # OS and editor junk
+__pycache__
 .DS_Store
 Thumbs.db
 desktop.ini
