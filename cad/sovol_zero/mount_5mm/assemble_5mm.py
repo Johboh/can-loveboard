@@ -43,7 +43,7 @@ P2_MATRIX = ((1, 0, 0), (0, 0, 1), (0, -1, 0))
 P2_OFFSET = (23.52, 198.25, 362.82)
 
 # Flat single-plate machining layout (4.00 mm gap between the two plates).
-P2_NESTED_OFFSET = (7.285, 52.45, 0.0)
+P2_NESTED_OFFSET = (7.285, 60.00, 0.0)
 
 # Fused 1-piece fit-test placement: Part 1 at the origin, Part 2 at the same
 # relative pose as in the assembly (this is the legacy FitTest orientation).

@@ -46,14 +46,17 @@ SIDE_HOLE_DEPTH: float = 5.50
 SIDE_HOLE_Z: float = 2.50
 
 # Outer profile.  Lines and tangent arcs are listed in boundary order.
+# The lower-left ear extends to local Y = 56.00 (world X = 11.45) to support
+# both the front-mounted stock Sovol X-endstop (shifted 4.0 mm left) and the
+# compact 12.6 x 6.5 mm M2 lever microswitch.
 OUTLINE_LINES: tuple[tuple[tuple[float, float], tuple[float, float]], ...] = (
     ((10.5, 32.95), (10.5, 2.0)),
     ((12.5, 0.0), (56.5, 0.0)),
     ((58.5, 2.0), (58.5, 41.93)),
     ((56.5, 43.93), (18.5, 43.93)),
-    ((18.5, 43.93), (18.5, 46.45)),
-    ((16.5, 48.45), (2.0, 48.45)),
-    ((0.0, 46.45), (0.0, 38.45)),
+    ((18.5, 43.93), (18.5, 54.00)),
+    ((16.5, 56.00), (2.0, 56.00)),
+    ((0.0, 54.00), (0.0, 38.45)),
     ((2.0, 36.45), (7.5, 36.45)),
     ((7.5, 36.45), (7.5, 36.414101615)),
 )
@@ -64,25 +67,27 @@ OUTLINE_ARCS: tuple[
     ((10.5, 2.0), (11.08578644, 0.58578644), (12.5, 0.0)),       # r2 lower-left
     ((56.5, 0.0), (57.91421356, 0.58578644), (58.5, 2.0)),       # r2 lower-right
     ((58.5, 41.93), (57.91421356, 43.34421356), (56.5, 43.93)),  # r2 upper-right
-    ((18.5, 46.45), (17.91421356, 47.86421356), (16.5, 48.45)),  # r2 tab right
-    ((2.0, 48.45), (0.58578644, 47.86421356), (0.0, 46.45)),     # r2 tab left
+    ((18.5, 54.00), (17.91421356, 55.41421356), (16.5, 56.00)),  # r2 tab right
+    ((2.0, 56.00), (0.58578644, 55.41421356), (0.0, 54.00)),     # r2 tab left
     ((0.0, 38.45), (0.58578644, 37.03578644), (2.0, 36.45)),     # r2 tab bottom
     ((7.5, 36.414101615), (9.645751311, 35.241287847), (10.5, 32.95)),  # r3.5 relief
 )
 
 # (x, y, diameter)
-# The 3 Nextruder standoff holes are Ø3.40 mm M3 clearance so 10 mm
-# double-female (F-F) standoffs can be bolted from the rear of Part 1 with
-# low-profile M3x8 screws; the 2 LoveBoard mount holes and 2 raised X-limit
-# switch holes remain Ø2.50 mm M3 tap pilots.
+# - 3x Nextruder standoff holes: Ø3.40 mm M3 clearance (rear-bolted 10 mm F-F).
+# - 2x CXL LoveBoard mount holes: Ø2.50 mm M3 tap pilots.
+# - 2x stock Sovol X-endstop holes (front-mounted, shifted 4.0 mm left): Ø2.50 mm M3 tap pilots.
+# - 2x compact 12.6 x 6.5 mm microswitch holes (6.5 mm pitch): Ø2.20 mm M2 clearance (+ rear M2 nuts).
 THROUGH_HOLES: tuple[tuple[float, float, float], ...] = (
     (38.0, 24.95, 3.40),   # Nextruder standoff #1 (center-left, rear-bolted M3)
     (22.0, 8.95, 3.40),    # Nextruder standoff #2 (bottom-right, rear-bolted M3)
     (55.2, 28.95, 2.50),   # CXL LoveBoard mount hole #1 (tapped M3)
     (55.2, 16.95, 2.50),   # CXL LoveBoard mount hole #2 (tapped M3)
     (54.0, 8.95, 3.40),    # Nextruder standoff #3 (top-right, rear-bolted M3)
-    (4.26, 44.90, 2.50),   # Raised X-limit switch hole #1 (tapped M3)
-    (13.76, 44.87, 2.50),  # Raised X-limit switch hole #2 (tapped M3)
+    (4.26, 48.90, 2.50),   # Stock X-limit switch hole #1 (front-mounted, tapped M3)
+    (13.76, 48.87, 2.50),  # Stock X-limit switch hole #2 (front-mounted, tapped M3)
+    (5.75, 52.95, 2.20),   # Compact microswitch hole #1 (front-mounted, M2 + nut)
+    (12.25, 52.95, 2.20),  # Compact microswitch hole #2 (front-mounted, M2 + nut)
 )
 
 # (x, y) of the four M3 counterbored holes.

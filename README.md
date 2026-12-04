@@ -24,7 +24,6 @@ Not yet fabricated or tested on a printer.
 | ![CAN Bus LoveBoard v1 Top](hardware/v1/bom/can-loveboard_v1_pcb_top.png) | ![CAN Bus LoveBoard v1 Bottom](hardware/v1/bom/can-loveboard_v1_pcb_bottom.png) |
 
 ## Known issues
-- For the sovol zero mount, the endstop switch interfer with the left X mount.
 - No satifying part cooling solution yet (either too big/clumsy or take up to much x/y travel, at least on Sovol Zero)
 - No room for Socket on nozzle if nozzle rotated 0 degrees.
 
