@@ -23,6 +23,10 @@ Not yet fabricated or tested on a printer.
 | :---: | :---: |
 | ![CAN Bus LoveBoard v1 Top](hardware/v1/bom/can-loveboard_v1_pcb_top.png) | ![CAN Bus LoveBoard v1 Bottom](hardware/v1/bom/can-loveboard_v1_pcb_bottom.png) |
 
+## Known issues
+- For the sovol zero mount, the endstop switch interfer with the left X mount.
+- No satifying part cooling solution yet (either too big/clumsy or take up to much x/y travel, at least on Sovol Zero)
+
 ## Overview
 
 - **Umbilical:** 4 wires via vertical `XT30(2+2)` (`24V`, `GND`, `CAN-H`, `CAN-L`) on `F.Cu` in the open Main Cable bay, plus a keyed 4-pin JST-XH USB flashing header (`J8`, `B4B-XH-A`) and `BOOT` jumper (`JP2`) on `B.Cu` for initial Katapult DFU flashing
