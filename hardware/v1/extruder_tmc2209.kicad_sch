@@ -7,7 +7,7 @@
 	(title_block
 		(title "CAN Bus LoveBoard - TMC2209 Extruder Stepper Driver")
 		(date "2026-12-01")
-		(rev "v1.0")
+		(rev "v1.1")
 		(company "CORE One Nextruder -> Sovol Zero (Kalico)")
 		(comment 1 "JLCPCB Economic Single-Sided SMT | 4L 1.6mm 1oz/0.5oz LF-HASL | All Stock Molex SMT Populated")
 		(comment 2 "5V 3-Pin High-Side Nextruder Fans (J5/J6) + 24V 3-Pin High-Side Aux Fan (J11)")
@@ -2473,12 +2473,12 @@
 		(dnp no)
 		(uuid "4955a9c2-673a-5626-b88a-89078dea11e9")
 		(property "Reference" "C48" (at 223.3800 113.0000 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Value" "2.2uF" (at 223.3800 115.6000 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "2.2uF/25V" (at 223.3800 115.6000 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 220.9800 114.3000 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 220.9800 114.3000 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "LCSC" "C12530" (at 220.9800 114.3000 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "MPN" "CL05A225MQ5NSNC" (at 220.9800 114.3000 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "JLCPCB_Type" "Basic" (at 220.9800 114.3000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C159814" (at 220.9800 114.3000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "CL05A225MA5NUNC" (at 220.9800 114.3000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "JLCPCB_Type" "Extended" (at 220.9800 114.3000 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "8b8083de-8e0b-5a95-b312-56f316ef4cea"))
 		(pin "2" (uuid "d69eceef-03a2-5b15-837b-490b1318274d"))
 		(instances
@@ -2818,27 +2818,27 @@
 		(effects (font (size 1.27 1.27)) (justify left bottom))
 		(uuid "af23f282-adee-5a75-9c59-cb28613660d0")
 	)
-	(label "E_B1"
+	(label "E_A2"
 		(at 302.2600 132.0800 180)
 		(effects (font (size 1.27 1.27)) (justify right bottom))
 		(uuid "878dccac-5ae7-5855-b5f1-07f74354e831")
 	)
-	(label "E_B2"
+	(label "E_A1"
 		(at 302.2600 134.6200 180)
 		(effects (font (size 1.27 1.27)) (justify right bottom))
 		(uuid "79f76864-9e1a-5882-9741-1aab395e894a")
 	)
-	(label "E_A2"
+	(label "E_B1"
 		(at 302.2600 137.1600 180)
 		(effects (font (size 1.27 1.27)) (justify right bottom))
 		(uuid "aae43215-cf8c-5cc0-8615-bd38b0d01036")
 	)
-	(label "E_A1"
+	(label "E_B2"
 		(at 302.2600 139.7000 180)
 		(effects (font (size 1.27 1.27)) (justify right bottom))
 		(uuid "e2f17e47-c1d9-5018-8bf1-9bdaaba0f67c")
 	)
-	(text "Verified Stock Prusa J4 Pinout (FDM-MK4-LoveBoard-38.pdf):\n  Pin 1 = B1 (OB1)\n  Pin 2 = B2 (OB2)\n  Pin 3 = A2 (OA2)\n  Pin 4 = A1 (OA1)\nKalico TMC2209 sense_resistor: 0.100, uart_address: 0"
+	(text "J4 pinout (v1.1: coil groups swapped vs stock Prusa for a planar TMC2209 fan-out):\n  Pin 1 = A2 (OA2)\n  Pin 2 = A1 (OA1)\n  Pin 3 = B1 (OB1)\n  Pin 4 = B2 (OB2)\nCoil pairs unchanged (1-2, 3-4): stock motor cables fit;\nrotation reversed vs stock -> dir_pin inverted in toolhead.cfg\nKalico TMC2209 sense_resistor: 0.100, uart_address: 0"
 		(exclude_from_sim no)
 		(at 265.00 168.00 0)
 		(effects (font (size 1.35 1.35)) (justify left top))

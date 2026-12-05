@@ -11,7 +11,7 @@ Instead of the stock 20+ wire umbilical and MCU-less pass-through board, this PC
 ⚠️⚠️ __Work in progress! Do not order any PCBs or print anything yet, things are fully untested and changing!__ ⚠️⚠️
 
 - Schematic (`hardware/v1`): drafted in KiCad 10.0.8, passes ERC with 0 errors/warnings.
-- PCB layout (`hardware/v1`): single-sided `F.Cu` SMT placement (`159` SMT parts) + `7` manual THT headers (`J7` on `F.Cu` + `6` outward-facing headers on `B.Cu` inside the `+8.90 mm` rear cover cavity) and full 4-layer routing complete (`In1.Cu` 100% solid unbroken `GND` plane, locked `1 oz` high-current power buses, `F.Cu`/`In2.Cu`/`B.Cu` signals), passing KiCad 10 DRC with **0 errors**, **0 unconnected items**, and **0 schematic parity errors**.
+- PCB layout (`hardware/v1`): single-sided `F.Cu` SMT placement (`160` SMT parts) + `7` manual THT headers (`J7` on `F.Cu` + `6` outward-facing headers on `B.Cu` inside the `+8.90 mm` rear cover cavity) and full 4-layer routing complete (`In1.Cu` 100% solid unbroken `GND` plane, locked `1 oz` high-current power buses, `F.Cu`/`In2.Cu`/`B.Cu` signals), passing KiCad 10 DRC with **0 errors**, **0 unconnected items**, and **0 schematic parity errors**.
 - Firmware / Klipper & Kalico config (`config/`): Katapult + Klipper/Kalico `make menuconfig` guide ([config/README.md](config/README.md)) and netlist-verified sample toolhead config ([config/toolhead.cfg](config/toolhead.cfg)) added.
 - Mechanical CAD (`cad/`):
   - **Generic Nextruder parts ([`cad/README.md`](cad/README.md)):** Modified `C1L_PRINTHEAD_COVER_REAR_E1_v5` rear cover (`STEP` / `STL`) with precision cutouts for `can-loveboard v1`, plus a 2-piece support-free printable `5015` 5V part cooling mount and dual-side nozzle shroud (`cad/cooling_5015/`).
@@ -28,6 +28,7 @@ Not yet fabricated or tested on a printer.
 - Cooling shroud is intefearing with mount.
 - Cooling solution has poor fixation with nuts.
 - We are mixing up the Core one vs core One L parts for the printhead cover. They are different and won't fit each other. We will instead provide a modified Core One (not L) PRINTHEAD COVER REAR R2 and LOVEBOARD MOUNT R2 (with built in spaces). This will have a top cable outlet, instead of angled as of now.
+- PCB NEEDS REROUTING!
 
 ## Overview
 
@@ -40,7 +41,7 @@ Not yet fabricated or tested on a printer.
 - **Power:** `ZD015PG-C` (`-40 V` reverse-polarity P-FET) + `LMR51430XFDDCR` (24V -> 5.1V 3A, 500 kHz FPWM, `L1` placed in open left bay clear of Prusa mount plate) + `AP2112K-3.3` with USB/5V Schottky diode-OR
 - **Stock Nextruder headers (all 8 Molex SMT populated by JLCPCB on `F.Cu`):** Micro-Fit heater (`P1`, `SN74AHCT1G125DCKR` 5V gate driver + `WSD4070DN33` + `B5819W` flyback), hotend/heatbreak NTCs (`J1`, `J12`), Hall filament sensor (`J2`, ADC + `LMV321` comparator), load cell (`J14`), extruder motor (`J4`), and 5V 3-pin vertical high-side print/heatsink fans (`J5`, `J6`)
 - **Manual THT headers (`7` parts total, `1` combined LCSC order):** vertical inline `XT30PB(2+2)-M` (`J7`, mounted on `F.Cu` in the open Main Cable bay), plus `6` outward-facing `B.Cu` headers verified inside the `+8.90 mm` stock rear cover cavity: 4-pin `2.50 mm` JST-XH USB flashing (`J8`), `2.54 mm` `BOOT0` DFU jumper (`JP2`), `1.27 mm` SWD (`J9`), `2.54 mm` `120 Ω` CAN jumper (`JP1`), and side-by-side 3-pin `2.50 mm` JST-XH 24V high-side aux fan (`J11`, `PB14`/`PB3`) and X-endstop (`J10`, `PB2`)
-- **Target assembly:** 100% single-sided `F.Cu` JLCPCB **Economic Top-Side SMT PCBA** (`56` unique SMT lines / `159` SMT parts: `28` Basic + `7` Preferred + `21` Extended, `C20` DNP; 4-layer, `1.6 mm`, `1 oz` outer / `0.5 oz` inner, Lead-Free HASL). The `7` hand-soldered THT headers (`5` LCSC lines) are split cleanly into `hardware/v1/fab/can-loveboard_v1_manual_tht_lcsc_bom.csv` to avoid JLCPCB Standard 2-sided THT surcharges.
+- **Target assembly:** 100% single-sided `F.Cu` JLCPCB **Economic Top-Side SMT PCBA** (`56` unique SMT lines / `160` SMT parts: `27` Basic + `6` Preferred + `23` Extended, `C20` DNP; 4-layer, `1.6 mm`, `1 oz` outer / `0.5 oz` inner, Lead-Free HASL). The `7` hand-soldered THT headers (`5` LCSC lines) are split cleanly into `hardware/v1/fab/can-loveboard_v1_manual_tht_lcsc_bom.csv` to avoid JLCPCB Standard 2-sided THT surcharges.
 
 ## Repository Layout
 

@@ -12,7 +12,7 @@ This folder contains the firmware build instructions (`make menuconfig`) for **K
 | HSE Crystal | `PF0` / `PF1` | **`12 MHz`** external crystal (`Y1`) |
 | CAN Bus (`FDCAN2`) | `PB0` (`CAN_RX`), `PB1` (`CAN_TX`) | `TJA1051TK/3/1J`, optional `120 Ω` shunt on `JP1` |
 | USB FS (DFU / Bench) | `PA11` (`USB_DM`), `PA12` (`USB_DP`) | Keyed 4-pin JST-XH (`J8` on `B.Cu`: `1:5V, 2:D-, 3:D+, 4:GND`) |
-| Bootloader Select | `PB8` (`BOOT0`) | `10 kΩ` pull-down + `2.54 mm` jumper `JP2` (`BOOT` on `B.Cu`) |
+| Bootloader Select | `PA14-BOOT0` (shared with `SWCLK`) | `10 kΩ` pull-down + `2.54 mm` jumper `JP2` (`BOOT` on `B.Cu`, `1 kΩ` series `R53` to `+3V3`). Requires option bit `nBOOT_SEL = 0` for the pin to be honoured; a blank chip enters the ROM bootloader regardless |
 | Status LED | `PC13` | White LED (`D6`), **active HIGH** |
 | SWD Recovery | `PA13`, `PA14`, `PF2` (`NRST`) | `1.27 mm 1x5` header `J9` on `B.Cu` (`1:3V3, 2:DIO, 3:CLK, 4:RST, 5:GND`) |
 

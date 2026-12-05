@@ -5,9 +5,9 @@
 	(uuid "fe023c51-980f-53a6-8bf2-e40035c3def8")
 	(paper "A3")
 	(title_block
-		(title "CAN Bus LoveBoard - v1.0 Overview")
+		(title "CAN Bus LoveBoard - v1.1 Overview")
 		(date "2026-12-01")
-		(rev "v1.0")
+		(rev "v1.1")
 		(company "CORE One Nextruder -> Sovol Zero (Kalico)")
 		(comment 1 "JLCPCB Economic Single-Sided SMT | 4L 1.6mm 1oz/0.5oz LF-HASL | All Stock Molex SMT Populated")
 		(comment 2 "Verified against Prusa FDM-MK4-LoveBoard-38 & FDM-xBUDDY-44")
@@ -47,7 +47,7 @@
 			)
 		)
 	)
-	(text "XT30(2+2) | 5A 0603 Fuse + SMF28A + ZD015PG-C (-40V)\nLMR51430XFDDCR (24V->5.1V 3A) | AP2112K-3.3\nTJA1051TK/3/1J (HVSON-8) + H24VNT2B + Split ~100R\nVertical USB-C (GT-USB-7051A, SRV05-4) + FB1/FB2/NT1"
+	(text "XT30(2+2) | 5A 0603 Fuse + SMF26A + ZD015PG-C (-40V)\nLMR51430XFDDCR (24V->5.1V 3A) | AP2112K-3.3\nTJA1051TK/3/1J (HVSON-8) + H24VNT2B + 120R (JP1), C20 split DNP\n4-pin JST-XH USB_FLASH (J8, B4B-XH-A) + SRV05-4 + FB1/FB2"
 		(exclude_from_sim no)
 		(at 40.00 55.00 0)
 		(effects (font (size 1.6 1.6)) (justify left top))

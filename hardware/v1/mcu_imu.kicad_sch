@@ -7,7 +7,7 @@
 	(title_block
 		(title "CAN Bus LoveBoard - STM32G0B1CCU7 MCU & LIS2DW12 IMU")
 		(date "2026-12-01")
-		(rev "v1.0")
+		(rev "v1.1")
 		(company "CORE One Nextruder -> Sovol Zero (Kalico)")
 		(comment 1 "JLCPCB Economic Single-Sided SMT | 4L 1.6mm 1oz/0.5oz LF-HASL | All Stock Molex SMT Populated")
 		(comment 2 "5V 3-Pin High-Side Nextruder Fans (J5/J6) + 24V 3-Pin High-Side Aux Fan (J11)")
@@ -3712,10 +3712,9 @@
 		(stroke (width 0) (type default))
 		(uuid "ac2362f2-50ba-5bfb-ab31-4435411ed71b")
 	)
-	(wire
-		(pts (xy 231.14 167.64) (xy 259.08 167.64))
-		(stroke (width 0) (type default))
-		(uuid "70b7afc2-839a-5181-b84b-81688239fdae")
+	(no_connect
+		(at 231.14 167.64)
+		(uuid "73525e06-f5d4-4a79-9ede-5026822ece22")
 	)
 	(wire
 		(pts (xy 231.14 170.18) (xy 246.38 170.18))
@@ -3863,7 +3862,7 @@
 		(uuid "e3329c55-0373-5405-a304-b69ef782cf09")
 	)
 	(wire
-		(pts (xy 55.88 223.52) (xy 55.88 228.60))
+		(pts (xy 55.88 224.79) (xy 55.88 228.60))
 		(stroke (width 0) (type default))
 		(uuid "b914d953-43f7-54f7-babc-1a0c06e23036")
 	)
@@ -4682,17 +4681,17 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 55.8800 223.5200 0)
+		(at 55.8800 217.1700 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(uuid "3d0e6698-b051-539e-9197-b5c42094db8e")
-		(property "Reference" "#PWR3014" (at 55.8800 226.0600 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Value" "+3V3" (at 55.8800 220.0200 0) (effects (font (size 1.1 1.1))))
-		(property "Footprint" "" (at 55.8800 223.5200 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Datasheet" "" (at 55.8800 223.5200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Reference" "#PWR3014" (at 55.8800 219.7100 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "+3V3" (at 55.8800 213.6700 0) (effects (font (size 1.1 1.1))))
+		(property "Footprint" "" (at 55.8800 217.1700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 55.8800 217.1700 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "863284ce-7b00-5000-b2de-923e459c0050"))
 		(instances
 			(project "can-loveboard"
@@ -4700,7 +4699,32 @@
 			)
 		)
 	)
-	(label "BOOT0"
+	(symbol
+		(lib_id "Device:R")
+		(at 55.8800 220.9800 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8c191460-a07f-4428-a662-16ba4b1a15d8")
+		(property "Reference" "R53" (at 58.0800 219.6800 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "1k" (at 58.0800 222.2800 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 55.8800 220.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 55.8800 220.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "BOOT0 jumper series resistor: limits +3V3 -> SWCLK current if ST-Link drives SWCLK low with JP2 fitted" (at 55.8800 220.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C11702" (at 55.8800 220.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "0402WGF1001TCE" (at 55.8800 220.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "JLCPCB_Type" "Basic" (at 55.8800 220.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "5768edca-9898-439d-87b6-7ecb23961388"))
+		(pin "2" (uuid "1d962f96-11a0-4e01-aaa0-8a194f187324"))
+		(instances
+			(project "can-loveboard"
+				(path "/fe023c51-980f-53a6-8bf2-e40035c3def8/3ec1a579-83a0-5ccf-93f8-ece4241661d9" (reference "R53") (unit 1))
+			)
+		)
+	)
+	(label "SWCLK"
 		(at 76.2000 226.0600 0)
 		(effects (font (size 1.27 1.27)) (justify left bottom))
 		(uuid "eeada416-05f6-591b-b9ee-aa577c856c88")
@@ -5381,11 +5405,6 @@
 		(at 246.3800 165.1000 0)
 		(effects (font (size 1.27 1.27)) (justify left))
 		(uuid "4add96e9-e509-5f06-8002-a2015d6f57df")
-	)
-	(label "BOOT0"
-		(at 259.0800 167.6400 0)
-		(effects (font (size 1.27 1.27)) (justify left bottom))
-		(uuid "c97cfea3-9d59-57b0-96b2-a009ef3ee1a2")
 	)
 	(global_label "HFAN_TACH"
 		(shape input)

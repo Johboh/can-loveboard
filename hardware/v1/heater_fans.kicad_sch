@@ -7,7 +7,7 @@
 	(title_block
 		(title "CAN Bus LoveBoard - Heater & Fans (5V + 24V Aux)")
 		(date "2026-12-01")
-		(rev "v1.0")
+		(rev "v1.1")
 		(company "CORE One Nextruder -> Sovol Zero (Kalico)")
 		(comment 1 "JLCPCB Economic Single-Sided SMT | 4L 1.6mm 1oz/0.5oz LF-HASL | All Stock Molex SMT Populated")
 		(comment 2 "5V 3-Pin High-Side Nextruder Fans (J5/J6) + 24V 3-Pin High-Side Aux Fan (J11)")

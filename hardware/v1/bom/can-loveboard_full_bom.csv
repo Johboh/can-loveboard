@@ -40,7 +40,7 @@ C44,10uF 50V 1206,C_1206_3216Metric,C13585,CL31A106KBHNNNE,Basic,No,TMC2209 Extr
 C45,100nF 50V,C_0402_1005Metric,C307331,CL05B104KB54PNC,Basic,No,TMC2209 Extruder Stepper Driver,TMC2209 VS HF bypass 0402
 C46,100nF 50V,C_0402_1005Metric,C307331,CL05B104KB54PNC,Basic,No,TMC2209 Extruder Stepper Driver,TMC2209 VCC_IO bypass
 C47,100nF 50V,C_0402_1005Metric,C307331,CL05B104KB54PNC,Basic,No,TMC2209 Extruder Stepper Driver,TMC2209 VCP bootstrap to VS 0402
-C48,2.2uF,C_0402_1005Metric,C12530,CL05A225MQ5NSNC,Basic,No,TMC2209 Extruder Stepper Driver,TMC2209 internal 5VOUT cap 0402
+C48,2.2uF 25V 0402,C_0402_1005Metric,C159814,CL05A225MA5NUNC,Extended,No,TMC2209 Extruder Stepper Driver,TMC2209 internal 5VOUT cap; 25V X5R 0402 (0603 does not fit; >=16V rating keeps capacitance at 5V DC bias)
 C49,100nF 50V,C_0402_1005Metric,C307331,CL05B104KB54PNC,Basic,No,TMC2209 Extruder Stepper Driver,VREF bypass
 C50,22nF,C_0402_1005Metric,C1532,0402B223K500NT,Basic,No,TMC2209 Extruder Stepper Driver,Charge pump 22nF 50V X7R
 C51,100nF 50V,C_0402_1005Metric,C307331,CL05B104KB54PNC,Basic,No,Heater & Fans (5V + 24V Aux),5V fan PWM snubber (Prusa C13/C184)
@@ -51,7 +51,7 @@ C6,100nF 50V,C_0402_1005Metric,C307331,CL05B104KB54PNC,Basic,No,"Power, Buck, LD
 C7,22pF,C_0402_1005Metric,C1555,0402CG220J500NT,Basic,No,"Power, Buck, LDO, USB-C & CAN",Buck feedforward C0G
 C8,22uF 25V 0805,C_0805_2012Metric,C45783,CL21A226MAQNNNE,Basic,No,"Power, Buck, LDO, USB-C & CAN",Buck output 0805 Basic
 C9,22uF 25V 0805,C_0805_2012Metric,C45783,CL21A226MAQNNNE,Basic,No,"Power, Buck, LDO, USB-C & CAN",Buck output 0805 Basic
-D1,SMF28A,D_SOD-123F,C41376091,SMF28A,Preferred,No,"Power, Buck, LDO, USB-C & CAN",28V 200W TVS SOD-123FL (Preferred)
+D1,SMF26A,D_SOD-123F,,SMF26A,Extended,No,"Power, Buck, LDO, USB-C & CAN",26V 200W TVS SOD-123FL (tighter clamp vs TMC2209 29V abs max) - LCSC part # to be sourced
 D10,1N5819WS,D_SOD-323,C191023,1N5819WS,Basic,No,Heater & Fans (5V + 24V Aux),24V aux fan freewheeling Schottky SOD-323
 D11,1N5819WS,D_SOD-323,C191023,1N5819WS,Basic,No,Heater & Fans (5V + 24V Aux),5V fan freewheeling Schottky SOD-323
 D12,BAT54SW,SOT-323_SC-70,C22466373,BAT54SW,Preferred,No,Heater & Fans (5V + 24V Aux),Tach ESD/overvoltage clamp SOT-323 (Preferred)
@@ -68,7 +68,7 @@ D7,BAT54SW,SOT-323_SC-70,C22466373,BAT54SW,Preferred,No,"CS1237 Load Cell, NTCs 
 D8,B5819W,D_SOD-123,C8598,B5819W SL,Basic,No,Heater & Fans (5V + 24V Aux),40V 1A (9A surge) Heater flyback Schottky SOD-123 (Basic)
 D9,RED,LED_0603_1608Metric,C2286,KT-0603R,Basic,No,Heater & Fans (5V + 24V Aux),Heater active indicator LED
 F1,5A 32V,Fuse_0603_1608Metric,C151140,0467005.NRHF,Extended,No,"Power, Buck, LDO, USB-C & CAN",Littelfuse 5A fast 0603 fuse
-FB1,120R@100MHz,L_0402_1005Metric,C85812,BLM15AG121SN1D,Extended,No,"Power, Buck, LDO, USB-C & CAN",Analog AVDD filter for ADS1220 & Hall
+FB1,120R@100MHz,L_0402_1005Metric,C85812,BLM15AG121SN1D,Extended,No,"Power, Buck, LDO, USB-C & CAN",Analog AVDD filter for CS1237 & Hall
 FB10,120R@100MHz,L_0402_1005Metric,C85812,BLM15AG121SN1D,Extended,No,"CS1237 Load Cell, NTCs & Hall Sensor",TH_HB EMI bead
 FB11,120R@100MHz,L_0402_1005Metric,C85812,BLM15AG121SN1D,Extended,No,"CS1237 Load Cell, NTCs & Hall Sensor",TH_HB return bead
 FB12,120R@100MHz,L_0402_1005Metric,C85812,BLM15AG121SN1D,Extended,No,"CS1237 Load Cell, NTCs & Hall Sensor",Hall 3V3 filter
@@ -87,14 +87,14 @@ J11,B3B-XH-A,JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,C144394,B3B-XH-A(LF)(SN),THT,
 J12,502584-0260,Molex_CLIK-Mate_502584-0260_1x02-1MP_P1.50mm_Vertical,C3743091,502584-0260,Extended,No,"CS1237 Load Cell, NTCs & Hall Sensor",Nextruder TH_HB
 J14,502585-0470,Molex_CLIK-Mate_502585-0470_1x04-1MP_P1.50mm_Horizontal,C724099,502585-0470,Extended,No,"CS1237 Load Cell, NTCs & Hall Sensor","Nextruder Load Cell (1=E+,2=E-,3=S-,4=S+)"
 J2,502585-0370,Molex_CLIK-Mate_502585-0370_1x03-1MP_P1.50mm_Horizontal,C277602,502585-0370,Extended,No,"CS1237 Load Cell, NTCs & Hall Sensor","Nextruder Hall sensor (1=3V3,2=OUT,3=GND)"
-J4,502585-0470,Molex_CLIK-Mate_502585-0470_1x04-1MP_P1.50mm_Horizontal,C724099,502585-0470,Extended,No,TMC2209 Extruder Stepper Driver,"Verified Prusa E-motor: 1=B1,2=B2,3=A2,4=A1"
+J4,502585-0470,Molex_CLIK-Mate_502585-0470_1x04-1MP_P1.50mm_Horizontal,C724099,502585-0470,Extended,No,TMC2209 Extruder Stepper Driver,"v1.1: 1=A2,2=A1,3=B1,4=B2 (coil groups swapped vs stock Prusa 1=B1,2=B2,3=A2,4=A1; pairs unchanged, rotation reversed -> dir_pin inverted)"
 J5,502584-0360,Molex_CLIK-Mate_502584-0360_1x03-1MP_P1.50mm_Vertical,C587934,502584-0360,Extended,No,Heater & Fans (5V + 24V Aux),"Prusa 5V 3-pin fan (1=GND,2=5V_PWM,3=TACH)"
 J6,502584-0360,Molex_CLIK-Mate_502584-0360_1x03-1MP_P1.50mm_Vertical,C587934,502584-0360,Extended,No,Heater & Fans (5V + 24V Aux),"Prusa 5V 3-pin fan (1=GND,2=5V_PWM,3=TACH)"
 J7,XT30PB(2+2)-M,AMASS_XT30PB-2plus2-M_Vertical,C19268029,XT30(2+2)PB-M.G.B,THT,No,"Power, Buck, LDO, USB-C & CAN","Umbilical 24V + CAN (THT, toggle in JLCPCB)"
 J8,B4B-XH-A,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,C144395,B4B-XH-A(LF)(SN),THT,No,"Power, Buck, LDO, USB-C & CAN",Keyed 4-pin JST-XH USB flashing header on B.Cu (1:5V 2:D- 3:D+ 4:GND)
 J9,1.27mm 1x5 Header,PinHeader_1x05_P1.27mm_Vertical,C22438102,HX PZ1.27-1x5P ZZ,THT,No,STM32G0B1CCU7 MCU & LIS2DW12 IMU,"SWD debug/recovery pads (THT, optional)"
 JP1,2.54mm 1x2 Header,PinHeader_1x02_P2.54mm_Vertical,C53055672,254PZ-1x2P-V,THT,No,"Power, Buck, LDO, USB-C & CAN","Install jumper for 120R bus end (THT, optional)"
-JP2,2.54mm 1x2 Header,PinHeader_1x02_P2.54mm_Vertical,C53055672,254PZ-1x2P-V,THT,No,STM32G0B1CCU7 MCU & LIS2DW12 IMU,USB DFU BOOT0 jumper on B.Cu (install shunt + plug J8 USB)
+JP2,2.54mm 1x2 Header,PinHeader_1x02_P2.54mm_Vertical,C53055672,254PZ-1x2P-V,THT,No,STM32G0B1CCU7 MCU & LIS2DW12 IMU,USB DFU BOOT0 jumper on B.Cu (PA14-BOOT0/SWCLK via R53 1k to +3V3; install shunt + plug J8 USB)
 L1,6.8uH (4030 Shielded),L_Sunlord_SWPA4030S,C62684,SWPA4030S6R8MT,Extended,No,"Power, Buck, LDO, USB-C & CAN",6.8uH 4030 shielded 2.75A Isat 125C
 P1,43650-0212,Molex_Micro-Fit_3.0_43650-0212_1x02-1MP_P3.00mm_Horizontal,C240839,43650-0212,Extended,No,Heater & Fans (5V + 24V Aux),"Nextruder 24V Heater (1=24V, 2=HEATER_GND)"
 Q1,ZD015PG-C,Diodes_PowerDI3333-8,C53433534,ZD015PG-C,Extended,No,"Power, Buck, LDO, USB-C & CAN",Reverse-polarity P-FET (-40V -40A <15mR DFN3x3)
@@ -106,7 +106,7 @@ Q6,2N7002W,SOT-323_SC-70,C7420322,2N7002W,Preferred,No,Heater & Fans (5V + 24V A
 Q7,AO3401A,SOT-23,C15127,AO3401A,Basic,No,Heater & Fans (5V + 24V Aux),24V high-side aux fan P-MOSFET
 Q8,2N7002W,SOT-323_SC-70,C7420322,2N7002W,Preferred,No,Heater & Fans (5V + 24V Aux),3.3V->24V Aux P-FET gate driver SOT-323 (Preferred)
 R1,100k,R_0402_1005Metric,C25741,0402WGF1003TCE,Basic,No,"Power, Buck, LDO, USB-C & CAN",Q1 gate pull-down
-R10,10k,R_0402_1005Metric,C25744,0402WGF1002TCE,Basic,No,STM32G0B1CCU7 MCU & LIS2DW12 IMU,BOOT0 default pull-down
+R10,10k,R_0402_1005Metric,C25744,0402WGF1002TCE,Basic,No,STM32G0B1CCU7 MCU & LIS2DW12 IMU,BOOT0 (PA14-BOOT0 / SWCLK) default pull-down
 R11,1k,R_0402_1005Metric,C11702,0402WGF1001TCE,Basic,No,STM32G0B1CCU7 MCU & LIS2DW12 IMU,Status LED current limit
 R12,10k,R_0402_1005Metric,C25744,0402WGF1002TCE,Basic,No,STM32G0B1CCU7 MCU & LIS2DW12 IMU,X-endstop pull-up
 R13,1k,R_0402_1005Metric,C11702,0402WGF1001TCE,Basic,No,"CS1237 Load Cell, NTCs & Hall Sensor",Load cell SIG- filter
@@ -117,7 +117,7 @@ R17,4.7k,R_0402_1005Metric,C25900,0402WGF4701TCE,Basic,No,"CS1237 Load Cell, NTC
 R18,10k,R_0402_1005Metric,C25744,0402WGF1002TCE,Basic,No,"CS1237 Load Cell, NTCs & Hall Sensor",Hall RC filter
 R19,10k,R_0402_1005Metric,C25744,0402WGF1002TCE,Basic,No,"CS1237 Load Cell, NTCs & Hall Sensor",Comparator IN+ hysteresis leg
 R2,15k,R_0402_1005Metric,C25756,0402WGF1502TCE,Basic,No,"Power, Buck, LDO, USB-C & CAN",Buck RFBT 1% Basic (Vout=5.100V)
-R20,1M,R_0402_1005Metric,C26083,0402WGF1004TCE,Basic,No,"CS1237 Load Cell, NTCs & Hall Sensor",Comparator ~65mV positive-feedback hysteresis (Basic)
+R20,1M,R_0402_1005Metric,C26083,0402WGF1004TCE,Basic,No,"CS1237 Load Cell, NTCs & Hall Sensor",Comparator ~33mV positive-feedback hysteresis (Basic)
 R21,20k,R_0402_1005Metric,C25765,0402WGF2002TCE,Basic,No,"CS1237 Load Cell, NTCs & Hall Sensor",Vref top (Vref=1.10V)
 R22,10k,R_0402_1005Metric,C25744,0402WGF1002TCE,Basic,No,"CS1237 Load Cell, NTCs & Hall Sensor",Vref bottom
 R23,10k,R_0402_1005Metric,C25744,0402WGF1002TCE,Basic,No,TMC2209 Extruder Stepper Driver,TMC2209 EN pull-up (safe boot)
@@ -153,6 +153,7 @@ R5,120R,R_0402_1005Metric,C25079,0402WGF1200TCE,Basic,No,"Power, Buck, LDO, USB-
 R50,10k,R_0402_1005Metric,C25744,0402WGF1002TCE,Basic,No,Heater & Fans (5V + 24V Aux),Aux tach pull-up to +3V3
 R51,100k,R_0402_1005Metric,C25741,0402WGF1003TCE,Basic,No,Heater & Fans (5V + 24V Aux),Q2 gate bleed pull-down
 R52,10k,R_0402_1005Metric,C25744,0402WGF1002TCE,Basic,No,"CS1237 Load Cell, NTCs & Hall Sensor",Optional comparator pull-up (harmless on LMV321 push-pull; LMV331 compatible)
+R53,1k,R_0402_1005Metric,C11702,0402WGF1001TCE,Basic,No,STM32G0B1CCU7 MCU & LIS2DW12 IMU,BOOT0 jumper series resistor (limits +3V3 -> SWCLK current if ST-Link drives SWCLK low)
 R6,0R,R_0402_1005Metric,C17168,0402WGF0000TCE,Basic,No,"Power, Buck, LDO, USB-C & CAN",CAN 0R 0402 Basic link (swap R5/R6 to 60.4R + populate C20 for split term)
 TH1,100k NTC (B=4250),R_0402_1005Metric,C77130,NCP15WF104F03RC,Extended,No,"CS1237 Load Cell, NTCs & Hall Sensor",Onboard PCB temperature NTC 0402 125C
 U1,LMR51430XFDDCR,SOT-23-6,C5219260,LMR51430XFDDCR,Extended,No,"Power, Buck, LDO, USB-C & CAN",36V 3A 500kHz FPWM Sync Buck SOT-23-6
