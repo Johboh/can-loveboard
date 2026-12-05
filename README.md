@@ -27,6 +27,7 @@ Not yet fabricated or tested on a printer.
 - PCB issues identified (will document elsewhere or just fix)
 - Cooling shroud is intefearing with mount.
 - Cooling solution has poor fixation with nuts.
+- We are mixing up the Core one vs core One L parts for the printhead cover. They are different and won't fit each other. We will instead provide a modified Core One (not L) PRINTHEAD COVER REAR R2 and LOVEBOARD MOUNT R2 (with built in spaces). This will have a top cable outlet, instead of angled as of now.
 
 ## Overview
 
