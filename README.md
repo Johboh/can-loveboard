@@ -23,6 +23,11 @@ Not yet fabricated or tested on a printer.
 | :---: | :---: |
 | ![CAN Bus LoveBoard v1 Top](hardware/v1/bom/can-loveboard_v1_pcb_top.png) | ![CAN Bus LoveBoard v1 Bottom](hardware/v1/bom/can-loveboard_v1_pcb_bottom.png) |
 
+## Known issues
+- PCB issues identified (will document elsewhere or just fix)
+- Cooling shroud is intefearing with mount.
+- Cooling solution has poor fixation with nuts.
+
 ## Overview
 
 - **Umbilical:** 4 wires via vertical `XT30(2+2)` (`24V`, `GND`, `CAN-H`, `CAN-L`) on `F.Cu` in the open Main Cable bay, plus a keyed 4-pin JST-XH USB flashing header (`J8`, `B4B-XH-A`) and `BOOT` jumper (`JP2`) on `B.Cu` for initial Katapult DFU flashing
