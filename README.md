@@ -10,6 +10,8 @@ Instead of the stock 20+ wire umbilical and MCU-less pass-through board, this PC
 
 ⚠️⚠️ __Work in progress! Do not order any PCBs or print anything yet, things are fully untested and changing!__ ⚠️⚠️
 
+⚠️⚠️⚠️⚠️ WORKED PAUSED IN FAVOUR FOR https://github.com/Johboh/klipper-nextruder! ⚠️⚠️⚠️⚠️
+
 - Schematic (`hardware/v1`): drafted in KiCad 10.0.8, passes ERC with 0 errors/warnings.
 - PCB layout (`hardware/v1`): single-sided `F.Cu` SMT placement (`160` SMT parts) + `7` manual THT headers (`J7` on `F.Cu` + `6` outward-facing headers on `B.Cu` inside the `+8.90 mm` rear cover cavity) and full 4-layer routing complete (`In1.Cu` 100% solid unbroken `GND` plane, locked `1 oz` high-current power buses, `F.Cu`/`In2.Cu`/`B.Cu` signals), passing KiCad 10 DRC with **0 errors**, **0 unconnected items**, and **0 schematic parity errors**.
 - Firmware / Klipper & Kalico config (`config/`): Katapult + Klipper/Kalico `make menuconfig` guide ([config/README.md](config/README.md)) and netlist-verified sample toolhead config ([config/toolhead.cfg](config/toolhead.cfg)) added.
@@ -28,7 +30,8 @@ Not yet fabricated or tested on a printer.
 - Cooling shroud is intefearing with mount.
 - Cooling solution has poor fixation with nuts.
 - We are mixing up the Core one vs core One L parts for the printhead cover. They are different and won't fit each other. We will instead provide a modified Core One (not L) PRINTHEAD COVER REAR R2 and LOVEBOARD MOUNT R2 (with built in spaces). This will have a top cable outlet, instead of angled as of now.
-- PCB NEEDS REROUTING!
+- ⚠️⚠️⚠️⚠️ PCB NEEDS REROUTING!
+- The TVS diode is also not correct, and doesn't protect against shorts.
 
 ## Overview
 
