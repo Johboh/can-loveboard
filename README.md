@@ -1,37 +1,26 @@
 # can-loveboard
 
-Custom CAN bus replacement PCB for the Prusa CORE One / MK4S Nextruder LoveBoard, allowing a stock Nextruder to run on any Klipper or Kalico printer (Voron, Sovol Zero, RatRig, custom builds, etc.) with Katapult over CAN.
+> [!IMPORTANT]
+> **Development has moved to [`Johboh/klipper-nextruder`](https://github.com/Johboh/klipper-nextruder)!**
+>
+> This repository is **superseded / deprecated** and kept open for historical reference only. **Please do not order PCBs or print parts from this repo** — it contains known schematic, routing, and mechanical fit issues that are not planned to be fixed here.
+>
+> Head over to **[`Johboh/klipper-nextruder`](https://github.com/Johboh/klipper-nextruder)** for the active design! It keeps full plug-and-play compatibility with the stock Prusa Core One Nextruder cables while redesigning the PCB outline, mounting, and part cooling from the ground up — fixing the electrical issues found here (bidirectional TVS, 8 A fuse, 1 kΩ hotend pull-up, USB-C + `BOOT`/`RESET` buttons, spare GPIO/I²C header, lower JLCPCB PCBA cost) alongside a verified Sovol Zero CNC mount, support-free `5015`/`5020` part cooling, and Klipper/Kalico config.
 
-It is initially being developed for a Sovol Zero, but the PCB and toolhead configuration are printer-agnostic and only the mechanical X-carriage mount differs per printer.
+Custom CAN bus replacement PCB for the Prusa CORE One / MK4S Nextruder LoveBoard, originally exploring a drop-in LoveBoard-outline board to run a stock Nextruder on Klipper or Kalico over CAN.
 
-Instead of the stock 20+ wire umbilical and MCU-less pass-through board, this PCB puts an STM32G0B1, TMC2209, CS1237, LIS2DW12, TJA1051, and 24V-to-5V buck directly on the toolhead while keeping the stock Molex connector pinouts so Nextruder parts plug in without re-crimping.
+## Historical status & why development moved
 
-## Status
+This earlier iteration tried to stay inside the stock Prusa LoveBoard outline and reuse the stock Prusa rear printhead cover. During review and CAD fit-checking, several issues turned up that were much cleaner to solve without being constrained to the stock LoveBoard footprint:
 
-⚠️⚠️ __Work in progress! Do not order any PCBs or print anything yet, things are fully untested and changing!__ ⚠️⚠️
+- **Schematic & PCB issues:** unidirectional TVS diode on the input side of the reverse-polarity FET (fixed with a bidirectional `SMBJ26CA` in `klipper-nextruder`), 30 V aux-fan FET below the TVS clamp, `P1` Micro-Fit orientation, and routing/layout constraints requiring a full reroute.
+- **Mechanical & CAD issues:** Core One vs. Core One L rear printhead cover mismatch, part-cooling shroud interference with the mount, and suboptimal blower/nut fixation.
 
-⚠️⚠️⚠️⚠️ WORKED PAUSED IN FAVOUR FOR https://github.com/Johboh/klipper-nextruder! ⚠️⚠️⚠️⚠️
-
-- Schematic (`hardware/v1`): drafted in KiCad 10.0.8, passes ERC with 0 errors/warnings.
-- PCB layout (`hardware/v1`): single-sided `F.Cu` SMT placement (`160` SMT parts) + `7` manual THT headers (`J7` on `F.Cu` + `6` outward-facing headers on `B.Cu` inside the `+8.90 mm` rear cover cavity) and full 4-layer routing complete (`In1.Cu` 100% solid unbroken `GND` plane, locked `1 oz` high-current power buses, `F.Cu`/`In2.Cu`/`B.Cu` signals), passing KiCad 10 DRC with **0 errors**, **0 unconnected items**, and **0 schematic parity errors**.
-- Firmware / Klipper & Kalico config (`config/`): Katapult + Klipper/Kalico `make menuconfig` guide ([config/README.md](config/README.md)) and netlist-verified sample toolhead config ([config/toolhead.cfg](config/toolhead.cfg)) added.
-- Mechanical CAD (`cad/`):
-  - **Generic Nextruder parts ([`cad/README.md`](cad/README.md)):** Modified `C1L_PRINTHEAD_COVER_REAR_E1_v5` rear cover (`STEP` / `STL`) with precision cutouts for `can-loveboard v1`, plus a 2-piece support-free printable `5015` 5V part cooling mount and dual-side nozzle shroud (`cad/cooling_5015/`).
-  - **Sovol Zero mount ([`cad/sovol_zero/README.md`](cad/sovol_zero/README.md)):** 2-piece CNC aluminum Sovol Zero -> Nextruder carriage in **`5.0 mm`** (`mount_5mm/`) and **`8.0 mm`** (`mount_8mm/`) uniform plate variants (individual + single-plate nested STEPs, 3D-printable fit-test / no-CNC PCCF STLs, raised X-endstop well above the nozzle, verified `0` hole clashes and `0` 3D collisions across X-homing and all 4 bed corners) and full colored 3D assembly example (`assembly_example/`).
-
-Not yet fabricated or tested on a printer.
+All of these are addressed in **[`Johboh/klipper-nextruder`](https://github.com/Johboh/klipper-nextruder)**. None of the boards in `can-loveboard` were fabricated or tested on a printer.
 
 | Top (`F.Cu` / Inward Nextruder Side) | Bottom (`B.Cu` / Outward Rear Cover Side) |
 | :---: | :---: |
 | ![CAN Bus LoveBoard v1 Top](hardware/v1/bom/can-loveboard_v1_pcb_top.png) | ![CAN Bus LoveBoard v1 Bottom](hardware/v1/bom/can-loveboard_v1_pcb_bottom.png) |
-
-## Known issues
-- PCB issues identified (will document elsewhere or just fix)
-- Cooling shroud is intefearing with mount.
-- Cooling solution has poor fixation with nuts.
-- We are mixing up the Core one vs core One L parts for the printhead cover. They are different and won't fit each other. We will instead provide a modified Core One (not L) PRINTHEAD COVER REAR R2 and LOVEBOARD MOUNT R2 (with built in spaces). This will have a top cable outlet, instead of angled as of now.
-- ⚠️⚠️⚠️⚠️ PCB NEEDS REROUTING!
-- The TVS diode is also not correct, and doesn't protect against shorts.
 
 ## Overview
 
